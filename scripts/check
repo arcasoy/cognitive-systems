@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$ROOT"
+python3 scripts/generate-evidence.py --check
+python3 scripts/check-equation-algebra.py
+python3 scripts/check-paper-equations.py
+./scripts/lake build
+./scripts/lean Proof/QuantityChecks.lean > /dev/null
+python3 scripts/check-axioms.py

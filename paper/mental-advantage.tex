@@ -1,0 +1,183 @@
+\newpage
+\section{Measuring savings per correct result}
+The effort ratio in the main paper compares the demands of individual operations. A different comparison shows how much work, time or physical energy a method saves over a whole task.
+
+For a given resource $R$, compare the positive costs $C_0$ and $C_1$ per correct result at matched quality. The saving factor is $\namedSaving$. Subscript 0 denotes the reference method and 1 the new method. A value above one indicates a saving.
+
+\textbf{Mental work.} When both methods use the same positive number of arcs $\Delta a$ per task at positive constant efforts, the work ratio reduces to the effort ratio.
+\[
+ \commonAdvanceGain.
+\]
+
+\subsection*{Time and physical energy}
+
+Mental work and physical energy have the same saving factor if both methods use the same number of joules per unit of mental work. Testing that assumption requires independent measurements of both quantities.
+
+For example, give each sorting method equivalent lists one at a time and match accuracy. Include failures and retries in the totals. For $N>0$ correct lists in $T>0$ seconds, mean time per correct list is $\latencyDefinition$ and throughput is $\throughputDefinition$. At a fixed measurement boundary, $E_{\rm phys,in}$ joules of input give a cost of $\energyPerOutput$ per correct list. If none pass, report the totals and zero successes. Integrating input power gives
+\[
+ \inputAccounting.
+\]
+Since $\reciprocalLatency$ and $\energyFromLatency$, the saving factors are
+\[
+ \timeEnergyGains.
+\]
+Suppose one method takes six seconds at 6 W and another takes four at 8 W. Both succeed on the first try. They use 36 J and 32 J respectively, giving $\sortingTimeGain$ and $\sortingEnergyGain$. The faster method draws more power but uses less energy per list.
+
+\subsection*{How savings combine}
+
+Let $t_0,t_A,t_B,t_{AB}>0$ be seconds per correct list at baseline, with each change alone, and with both. For successive changes the intermediate times cancel.
+\[
+ \sequentialGains.
+\]
+The separate gains $t_0/t_A$ and $t_0/t_B$ multiply to the joint gain exactly when $\jointBalance$. For example, suppose either change cuts 12 seconds to 8 by removing the same step. Together they still take 8 seconds. The joint gain is $1.5$. Multiplying the separate gains gives $2.25$ because it counts the same saving twice.
+\lean{MentalAdvantage}{joint_advantage_eq_product}\lean{MentalAdvantage}{overlap_example}
+
+Introduce changes one at a time and record costs $C_0,C_1,\ldots,C_k$ in the same units. The savings $C_{j-1}-C_j$ sum to $C_0-C_k$. The share credited to each change can depend on the order. The total remains measurable even when some causes are unknown.
+
+\textbf{Learning costs.} Acquiring a shortcut also takes time. For a stable saving $s$ seconds per use and acquisition time $A$, strict net savings begin when the number of uses $n$ satisfies $\strictRecovery$. A rule that takes a minute to learn and saves two seconds per list first yields a net time saving on list 31.
+
+\newpage
+\begingroup\setlength{\parskip}{1pt}
+\section{Mental advantage and inherited methods}
+\status{Checked deductions under specified resource and timing assumptions.}
+The ideal transmission ratio $r$ corresponds to the voltage ratio $K$ in the electrical example.
+
+\textbf{Ports.} Let $u$ and $v$ be input and output flow, $F,J,r>0$,
+$L<rF$, $\linearSourcePremise$ and $\reciprocalFlow$.
+Solving gives $\solvedSourceFlow$, so $\forwardFlow$ and the time to deliver $Q>0$ is
+$(Q/J)r^2/(r-L/F)$. For distal mechanical work the required energy is
+$\loadWorkMechanical$ for force times distance. Electrical output work is $\loadWorkElectrical$ for constant voltage times charge.
+\lean{MentalAdvantage}{transmission_time_from_ports}
+
+\textbf{Applying the same law to the lift.} Substitute stall torque, unloaded speed, drum torque and drum angle for source capacity, free flow, load and quantity. Divide load torque by $r$ to get motor torque. The linear motor law and the speed reduction give
+\[
+ \drumRate.
+\]
+Here $\omega_0$ is unloaded motor speed. Divide drum angle by positive drum speed to obtain the completion time. In the general notation above, minimizing over feasible $r\geq1$ gives
+\[
+ \transmissionTime.
+\]
+For the ideal transmission the mechanical advantage that minimizes lift time is $\bestGear$. Assume steady rotation. Motor speed falls linearly from its unloaded value to zero at stall torque. Multiplying torque by angular speed gives peak power at half stall torque,
+\[
+ \motorPeak.
+\]
+\textbf{Where the faster setting changes.} Subtract the reduced drum speed from the direct drum speed. For a reduction greater than one and positive stall torque,
+\[
+ \transmissionGap.
+\]
+When both settings lift, the faster drum completes the same rotation sooner. With a load of 100 newton meters and a four-to-one reduction, the final factor changes sign at 125 newton meters of stall torque. At that point each setting delivers 80 watts to the load and transfers 100 joules in 1.25 seconds.
+\lean{GoverningLaws}{transmission_crossing}\lean{GoverningLaws}{lift_crossing_values}
+
+\textbf{Beyond a linear response.} Suppose all motors share a continuous speed curve when torque is expressed as a fraction of stall torque and speed as a fraction of unloaded speed. Assume positive speed below stall and zero speed at stall. Near zero load, direct drive wins because reduction costs extra turns. Near direct stall, reduction still lifts while direct speed approaches zero. Continuity guarantees at least one tie with both settings feasible. Its location and uniqueness depend on the curve. Applying this argument to mental systems would require evidence for the corresponding response to effort.
+\lean{GoverningLaws}{continuous_rate_tie}
+
+\newpage
+\subsection*{When a method carries a time penalty}
+\textbf{Resource-specific cost.} For one named resource define $\costFactor$ for positive baseline and adapted costs
+on the same accepted output. Dividing both costs by $W>0$ cancels from the
+ratio. Multiplication by $A$ shows that $\savingAboveOne$ exactly when $\lowerCost$.
+For any positive intermediate cost $I$,
+$\costChain$ by cancellation.
+\lean{MentalAdvantage}{advantage_per_unit}\lean{MentalAdvantage}{advantage_iff_saving}
+\lean{MentalAdvantage}{conditional_advantages_compose}
+
+For a common output $N>0$ and positive elapsed times, the same ratio gives
+$\throughputGain$.
+\lean{MentalAdvantage}{time_advantage_eq_rate_gain}
+
+\textbf{Transfer.} Let $\serialDefinition$ seconds per accepted unit.
+For nonnegative common demands $x,y$, positive savings $d$ in operations,
+and additional traffic $e>0$, subtracting stage times gives
+$\serialDifference$. Multiplying by $\positiveRateProduct$ gives the sign
+of $ec-db$. Dividing by $\positiveTrafficProduct$ yields the three rankings in terms of
+$c/b$ and $d/e$. Applying these rankings on either side of the threshold
+at fixed bandwidth proves the transfer claim. Scaling both rates by a
+common positive factor divides each time by that factor.
+\lean{MentalAdvantage}{inherited_gap}\lean{MentalAdvantage}{inherited_rankings}
+\lean{MentalAdvantage}{transfer_across_threshold}
+For nonnegative common demands and positive additional traffic, the inherited time is positive.
+Apply the cost definition on each system to obtain $\belowThresholdGain$ below the threshold
+and $\aboveThresholdGain$ above it, with the same reference procedure on both.
+\lean{MentalAdvantage}{inherited_advantage_crosses_one}\lean{MentalAdvantage}{proportional_scaling}
+
+\textbf{Limits.} Direct substitution gives two procedures with the same
+initial $\equalInitialTime$ and opposite strong-system rankings against a common
+baseline. Replacing a sum with the maximum of the two stage times can
+also reverse a predicted ranking. For demands $(6,2)$ and $(8,1)$ at compute rate 3 and bandwidth 1, serial times
+are $4$ and $11/3$ seconds. With full overlap they are $2$ and $8/3$ seconds.
+\href{https://doi.org/10.1145/1498765.1498785}{Williams, Waterman and Patterson, Roofline}.
+\lean{MentalAdvantage}{equal_initial_advantage_opposite_transfer}
+\lean{MentalAdvantage}{overlap_reverses_ranking}
+
+\endgroup
+
+\newpage
+\subsection*{The time tradeoff between sorting and memory lookup}
+
+Section 4 compares two ways of doing equal mental work. Here I drop that assumption. A shortcut can save comparisons by making a computer wait for data instead. I can predict a change in \emph{time} advantage without assigning a mental effort to either action.
+
+Suppose a computer repeatedly sorts familiar three-name lists. A one-byte identifier selects a list whose names are already available locally. The computer can sort it again or fetch the saved order from slower memory. For Cy, Ana, Bo the saved order is second, third, first. Store each position in one byte. Both methods read the identifier. Only the lookup transfers three extra bytes.
+
+Assume the table is already built, every answer is correct and the following operation counts are illustrative. The third method simply removes redundant checks from the original routine. It needs no saved answer.
+
+\textbf{An additional timing assumption.} Apply the amount-divided-by-rate rule of Section 1 twice. Processing $x$ operations at $c$ operations per second takes one interval. Moving $y$ bytes at $b$ bytes per second takes another. Assume positive rates and no overlap or other delay. Only then do these intervals give the whole time by addition.
+\[
+ \serialStageTime.
+\]
+\lean{GoverningLaws}{stage_duration}\lean{GoverningLaws}{serial_from_rates}
+
+Keep memory at one byte per second. Raise the processing rate from one to four operations per second.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Operations & Bytes moved & Original time & Upgraded time\\\midrule
+Reference & 8 & 1 & 9 s & 3 s\\
+Look up results & 2 & 4 & 6 s & 4.5 s\\
+Skip redundant comparisons & 5 & 1 & 6 s & 2.25 s\\\bottomrule
+\end{tabular}
+\end{center}
+
+The lookup always saves six operations and adds three seconds of waiting. At first those operations take six seconds. After the upgrade they take only 1.5 seconds. The methods tie at two operations per second, when computing the answer and fetching it each cost three seconds beyond the shared work.
+
+More generally, if the lookup saves $d>0$ operations and adds $e>0$ bytes, the common costs cancel.
+\[
+ \serialTimeGap.
+\]
+The tie occurs at $\transferTie$. If the two stages overlap, this subtraction needs a different timing model.
+\begin{center}
+\includegraphics[width=0.70\linewidth]{transfer-times.pdf}
+\end{center}
+
+Using Section 4's time ratio, both shortcuts start at $\oldTimeGain$. After the upgrade the lookup gives $\inheritedTimeGain$, while skipping redundant comparisons gives $\retunedTimeGain$. The initial saving alone cannot establish which shortcut will keep helping.
+\lean{GoverningLaws}{example_transfer_times}\lean{GoverningLaws}{serial_difference}
+
+\newpage
+\subsection*{How hardware limits completion time}
+
+Divide meters by meters per second to time a pull. Divide bytes by bytes per second to time a transfer. Each resource requires a measure of the amount needed and the rate available.
+
+\textbf{Time per correct list.} Hold the sorting method and accuracy standard fixed. Count failed attempts and retries in the totals. Suppose each correct list requires at least $\varepsilon_{\min}$ joules at boundary $B$, $n_{\rm op}$ operations and $m$ bytes of transfers. Let $P_{\max}$ watts, $c$ operations per second and $b$ bytes per second be positive upper limits. In $T$ seconds with $N>0$ correct lists,
+\[
+ \resourceBudgets.
+\]
+Divide each inequality by its rate limit and the number of correct lists. Mean time per correct list, $\latencyDefinition$, must satisfy all three bounds.
+\[
+ \boxed{\serviceTimeFloor}.
+\]
+If transfers alone require three seconds, the list takes at least three seconds, even if all computation overlaps with transfers. When the stages run in sequence, their times add.
+\lean{GoverningLaws}{budget_floor}\lean{MentalAdvantage}{time_per_output_floor}
+
+\textbf{Estimating input power.} Over $T>0$ seconds, energy per correct list times correct lists per second gives mean input power by cancellation, $\meanPowerIdentity$. To predict that power from activity, assume a steady background draw $P_0$ and count each kind of event $i$, such as a comparison or a fetch. Let $n_i$ be its count and $e_i$ its fixed additional energy. Under this additive assumption,
+\[
+ \eventPowerBudget.
+\]
+Estimate the costs on one set of lists and test the prediction against a meter on fresh lists. Relating physical input to mental effort requires separate calibration.
+\lean{MentalAdvantage}{average_power_from_task_flow}\lean{GoverningLaws}{event_mean_power}
+
+\subsection*{Measured GPU input power}
+
+\href{https://github.com/ml-energy/leaderboard/blob/2bdd0070186956688e1f842dc28077980fe64013/public/data/models/meta-llama__Llama-3.1-405B-Instruct-FP8__lm-arena-chat.json}{ML.ENERGY, LM Arena chat runs} reports the combined draw of four NVIDIA B200 GPUs serving Llama 3.1 405B Instruct in FP8. The chat limit sets the maximum number of simultaneous sequences. A token is a unit of generated text. Total output counts tokens across all chats, while the median gap measures the wait between successive tokens within a reply.
+
+\begin{center}\small\input{gpu-rates.tex}\end{center}
+
+At the higher chat limit the GPUs produced more tokens per second in total and used fewer joules per token. The median wait between tokens grew. Mean reply lengths also differed. These runs give a scale for electrical input power. Comparing the energy cost of a task requires matched output quality and joules per correct result, including failures and retries. Inferring mental effort would also require a mapping from physical input to mental work and an independent count of mental operations.

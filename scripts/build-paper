@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$ROOT"
+./scripts/check
+python3 scripts/generate-paper-metadata.py
+mkdir -p paper/build
+tectonic --keep-logs --outdir paper/build paper/proof-notes.tex
+tectonic --keep-logs --outdir paper/build paper/technical-supplement.tex

@@ -1,0 +1,74 @@
+# Math in manuscript order. Each header identifies its status and basis.
+
+@premise Impedance.viaRatio Impedance.delivered
+R_L>0
+K>0
+
+@deduction Manuscript.reflectedLoad
+\reflectedLoad
+
+@definition Impedance.viaRatio Impedance.delivered
+V_0
+
+@premise Impedance.viaRatio Impedance.delivered
+R_s>0
+
+@deduction Manuscript.loadPower
+\loadPower.
+
+@premise Impedance.reflected_resistance Impedance.mismatch_gap
+K\ne0
+
+@deduction Manuscript.reflectionRatio
+\reflectionRatio
+
+@premise Impedance.reflected_resistance Impedance.mismatch_gap
+S,R_s>0
+
+@deduction Manuscript.impedanceLoss
+\impedanceLoss.
+
+@premise Impedance.mismatch_strict
+V_0>0
+S\ne R_s
+
+@premise Impedance.matched_ratio
+R_L=R_sK^2
+K\ne0
+
+@deduction Manuscript.matchedPower
+\matchedPower
+
+@deduction Impedance.voltage_scaling
+c
+c^2
+c^2
+
+@deduction Manuscript.optimalResistiveRatio
+\optimalResistiveRatio
+
+@premise GoverningLaws.matched_positive_ratio Impedance.matched_ratio Impedance.matching_maximum
+K\ge1
+
+@premise Impedance.resistance_upgrade_example
+V_0=20
+R_L=4
+R_s=4
+K=1
+
+@example Impedance.resistance_upgrade_example
+R_s
+
+@premise Impedance.resistance_upgrade_example
+K=1
+K=2
+
+@deduction Manuscript.impedanceFactor
+\impedanceFactor
+
+@deduction Manuscript.timeFromEnergy
+\timeFromEnergy
+
+@deduction Impedance.resistance_upgrade_example ElectricalChain.energy_over_power
+25/16
+K

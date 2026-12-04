@@ -1,0 +1,137 @@
+\newpage
+\section{How resource limits affect strategy}
+\status{Conditional electrical model verified; causal AI mapping remains open.}
+A strategy suited to one resource regime can constrain another. The proposed explanation is that some human-derived procedures behave like an electrical conversion ratio. This claim concerns specified procedures, not all knowledge.
+
+Sutton's essay describes the success of scalable search and learning over methods tied to domain-specific knowledge\cite{sutton}. Its resource argument concerns available computation and its falling cost; it is not a derivation from watts or a measured neural source curve.
+
+\subsection*{Relevant empirical relationships}
+\textbf{Search-strategy crossover.} Snell et al.'s Figure 3 reports beam search leading at low generation budgets but falling below best-of-$N$ as budgets grow\cite{snell}. This is close to the predicted ranking reversal. The proposed explanation there is verifier over-optimization, not electrical conversion. Their difficulty assessment also has costs excluded from the reported comparison.
+
+\textbf{Inductive bias and data scale.} Vision Transformer experiments find that the relative benefit of convolutional structure changes with pretraining scale\cite{vit}. This supports a resource-dependent method choice, not a causal electrical-power claim.
+
+\textbf{Human demonstrations.} AlphaGo Zero's result supports the possibility of successful learning without human examples\cite{silver}. Multiple algorithmic changes prevent interpreting it as an isolated test of removing knowledge.
+
+\subsection*{Source-linked descriptive arithmetic}
+\begin{center}\small\input{ai-values.tex}\end{center}
+For the reported Table 2 summaries\cite{vit}, the accuracy gap is in percentage points and the training comparison is a ratio of core-days. Lean checks
+\[
+ \visionSummary.
+\]
+For Figure 4's reported generation budgets\cite{snell}, it checks $\generationBudget$.
+\lean{AIEvidence}{vit_accuracy_gap}
+\lean{AIEvidence}{vit_training_resource_ratio}
+\lean{AIEvidence}{adaptive_generation_ratio}
+These calculations do not reproduce statistical tests, establish matched recipes, or identify watts. The accuracy standard deviations in the source are across three fine-tuning runs, not bounds on the hypothesized mechanism. No plotted accuracy values were invented or digitized.
+
+
+\begin{theorem}[Separate energy--latency crossover]
+For $P,h>0$, $\timeWithOverhead$ if and only if $\capacityThreshold$.
+\end{theorem}
+\begin{proof}Apply the fixed-overhead accounting theorem.\end{proof}
+\lean{ElectricalChain}{energy_latency_crossover}
+This separate model requires evidence of persistent delay $h$ and matched output quality. It is not inferred from metabolic savings.
+
+\newpage
+\section{The full electrical chain in Lean}
+\status{A source--converter--load model with stated physical assumptions.}
+Use $L,V_0,J,Q,K>0$ as defined above. Each link has a distinct role:
+\begin{enumerate}
+\item \textbf{Energy fixes the electrical task:} transfer charge $Q$ at constant voltage $L$, requiring $\chargeWork$.
+\item \textbf{Power sets time:} $\chargeTimePower$ for positive steady current.
+\item \textbf{Voltage determines feasibility:} the source follows $\sourceVoltage$; positive output current requires $\forwardLoadBound$.
+\item \textbf{Conversion changes the demand seen by the source:} $\converterVoltage$, $\converterCurrent$. More voltage gain comes with less output current for a given input current.
+\item \textbf{The source curve sets the best ratio:} maximizing delivered power at this fixed task energy minimizes completion time.
+\item \textbf{An inherited ratio can limit a higher-capacity source:} excess conversion reduces output current even when sufficient voltage is available without it.
+\end{enumerate}
+
+\begin{theorem}[Energy, voltage and port-power balance]
+Writing $\sourceCurrent$ and $\loadCurrent$, one has
+\[
+ \converterBalance.
+\]
+\end{theorem}
+\begin{proof}Substitute and cancel nonzero factors. The converter transfers input charge $KQ$ during the task; it does not create energy.\end{proof}
+\lean{ElectricalChain}{energy_conserved}\lean{ElectricalChain}{voltage_balance}\lean{ElectricalChain}{power_conserved}
+
+\begin{theorem}[Feasibility and voltage threshold]
+$\converterFeasible$ if and only if $\forwardLoadBound$. At $L=KV_0$, $\zeroCurrent$. If $V_0\le L<KV_0$, unity ratio cannot supply positive current but the converted system can.
+\end{theorem}
+\begin{proof}Use $\solvedLoadCurrent$ with positive denominators.\end{proof}
+\lean{ElectricalChain}{positive_current_iff}\lean{ElectricalChain}{zero_current_at_threshold}\lean{ElectricalChain}{conversion_restores_feasibility}
+At zero current a positive-charge task does not finish. Lean's totalized division at zero is not a physical zero-time prediction. Negative-current extensions are excluded.
+
+\newpage
+\section{Delivered power, optimal conversion and completion time}
+\begin{theorem}[Power and time from the electrical definitions]
+In the feasible region,
+\[
+ \deliveredPowerTime.
+\]
+\end{theorem}
+\begin{proof}Use $\outputPower$ and $\outputChargeTime$.\end{proof}
+\lean{ElectricalChain}{delivered_power_formula}\lean{ElectricalChain}{delivered_power_positive}
+\lean{ElectricalChain}{energy_over_power}\lean{ElectricalChain}{completion_time_formula}
+
+\begin{theorem}[Feasible constrained optimum]
+For $\positiveLoad$, the ratio $\optimalSetting$ is feasible and minimizes $T$ on $K\ge1$, $K>a$.
+\end{theorem}
+\begin{proof}Use unity-ratio optimality for $2a\le1$ and the minimum at $2a$ otherwise.\end{proof}
+\lean{ElectricalChain}{optimal_ratio_feasible}\lean{ElectricalChain}{constrained_optimum}\lean{ElectricalChain}{physical_optimum}
+
+\begin{theorem}[Inherited conversion limits a capable source]
+If $2L/V_0\le1$ and $K>1$, then $\electricalSlowdown$.
+\end{theorem}
+\begin{proof}Apply strict increase above the normalized optimum.\end{proof}
+\lean{ElectricalChain}{inherited_conversion_slower}
+
+\begin{theorem}[Controlled high-voltage approximation]
+Let $\lightLoadEstimate$ and $\feasibleLoad$. Then
+\[
+ \lightLoadGap.
+\]
+If $a\le\epsilon K$ and $\epsilon<1$, then
+\[
+ \lightLoadBound.
+\]
+\end{theorem}
+\begin{proof}Subtract $B$ and bound the remaining positive fraction.\end{proof}
+\lean{ElectricalChain}{light_load_error}\lean{ElectricalChain}{light_load_error_bound}
+The bound makes $KQ/J$ a controlled approximation when $a/K$ is small. At fixed $J,Q,K$, additional voltage eventually gives diminishing time improvement. Retuning $K$ still changes the limiting time. This is an electrical statement about charge delivery, not yet a cognitive-throughput law.
+
+\newpage
+\section{How higher available power meets an inherited ratio}
+The source's maximum available terminal power is
+\[
+ \availableSourcePower.
+\]
+It is an upper bound across terminal operating points; a constrained converter/load need not attain it. It is not the source's consumed power or a maximum-efficiency condition. Source dissipation is $R_sI_{\rm in}^2$.
+
+\begin{theorem}[Voltage capacity and current capacity act differently]
+Increasing $V_0$ at fixed load cannot increase $K_*$. Increasing $J$ alone by a positive factor $c$ gives
+\[
+ \sourceScaling.
+\]
+without changing $K_*$.
+\end{theorem}
+\begin{proof}The normalized demand $L/V_0$ decreases with voltage. The time scale is proportional to $1/J$; $K_*$ has no $J$ term.\end{proof}
+\lean{ElectricalChain}{optimal_ratio_monotone}\lean{ElectricalChain}{higher_voltage_reduces_optimal_ratio}
+\lean{ElectricalChain}{current_scaling}\lean{ElectricalChain}{peak_power_current_scaling}
+
+\begin{theorem}[Checked illustrative capacity mismatch]
+Fix $L=10$ V, $Q=1$ C and $J=4$ A. The following values follow exactly from the circuit definitions:
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Source / setting & $V_0$ & Available power & $K$ & Task time\\\midrule
+Lower capacity, optimal & 5 V & 5 W & 4 & 2 s\\
+Higher capacity, inherited & 20 V & 20 W & 4 & $8/7$ s\\
+Higher capacity, retuned & 20 V & 20 W & 1 & $1/2$ s\\\bottomrule
+\end{tabular}
+\end{center}
+The higher-capacity source delivers $35/4$ W with inherited conversion, versus 20 W retuned. Its inherited-to-retuned time ratio is about 2.29, since $\roundedPenalty$.
+\end{theorem}
+\begin{proof}Substitute these exact illustrative values into the definitions.\end{proof}
+\lean{ElectricalChain}{capacity_mismatch_example}\lean{ElectricalChain}{inherited_time_penalty_example}
+Both sources face the same 10 J output task. The higher-capacity source is faster even with the old ratio, but leaves performance unrealized. Here $J$ is fixed while $\sourceResistance$ changes from 1.25 to 5 ohms. This is one specified capacity upgrade, not a claim that every higher-power source has greater resistance.
+

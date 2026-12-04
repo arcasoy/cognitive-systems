@@ -1,0 +1,6 @@
+.lake/
+.tools/
+.DS_Store
+*.olean
+*.ilean
+paper/build/

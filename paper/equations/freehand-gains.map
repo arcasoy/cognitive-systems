@@ -1,0 +1,8 @@
+@definition Manuscript.standardHarnessGain
+K_{\mathrm{ment},t}
+@deduction Manuscript.minutesPerAccepted Manuscript.standardHarnessGain Manuscript.harnessTimePenalty AIEvidence.freehand_gpt AIEvidence.freehand_reversal
+table | GPT-6 Sol & 55.3 & 55.8 & 1.01 & 0.9\% shorter
+table | GPT-6 Astra & 34.8 & 32.7 & 0.94 & 6.3\% longer
+@deduction Manuscript.minutesPerAccepted Manuscript.standardHarnessGain Manuscript.harnessTimePenalty AIEvidence.freehand_claude AIEvidence.freehand_reversal
+table | Claude Sonnet 5.5 & 65.9 & 75.1 & 1.14 & 12.3\% shorter
+table | Claude Opus 5.5 & 79.4 & 63.5 & 0.80 & 25.1\% longer

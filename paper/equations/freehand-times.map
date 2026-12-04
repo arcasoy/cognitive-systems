@@ -1,0 +1,7 @@
+# First pair from Tables 5 and 7. Last pair divides minutes per attempt by pass fraction.
+@deduction Manuscript.minutesPerAccepted AIEvidence.freehand_gpt
+table | GPT-6 Sol & 19.3 & 16.3 & 55.3 & 55.8
+table | GPT-6 Astra & 19.0 & 18.7 & 34.8 & 32.7
+@deduction Manuscript.minutesPerAccepted AIEvidence.freehand_claude
+table | Claude Sonnet 5.5 & 27.4 & 26.2 & 65.9 & 75.1
+table | Claude Opus 5.5 & 43.6 & 39.3 & 79.4 & 63.5

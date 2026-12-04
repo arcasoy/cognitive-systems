@@ -1,0 +1,472 @@
+# Math in manuscript order. Each header identifies its status and basis.
+# scripts/plot-lift.py takes the two lifts in lift.pdf from the rope travel,
+# force and work rows below (GoverningLaws.paired_rates, Manuscript.liftTransfer).
+
+@law GoverningLaws.coordinate_integral GoverningLaws.portPower GoverningLaws.flow
+x
+\dot x
+F
+
+@definition Manuscript.linearWork
+\linearWork
+
+@definition Manuscript.linearPower
+\linearPower
+
+@law GoverningLaws.coordinate_integral GoverningLaws.portPower GoverningLaws.flow
+\theta
+\dot\theta
+M
+
+@definition Manuscript.rotaryWork
+\rotaryWork
+
+@definition Manuscript.rotaryPower
+\rotaryPower
+
+@law GoverningLaws.coordinate_integral GoverningLaws.portPower GoverningLaws.flow
+q
+\dot q
+V
+
+@definition Manuscript.electricalWork
+\electricalWork
+
+@definition Manuscript.electricalPower
+\electricalPower
+
+@law GoverningLaws.coordinate_integral GoverningLaws.portPower GoverningLaws.flow
+\mathcal V
+\dot{\mathcal V}
+\Delta p
+
+@definition Manuscript.hydraulicWork
+\hydraulicWork
+
+@definition Manuscript.hydraulicPower
+\hydraulicPower
+
+@law GoverningLaws.coordinate_integral GoverningLaws.portPower GoverningLaws.flow
+a
+\dot a
+E
+
+@definition Manuscript.mentalWork
+\mentalWork
+
+@definition Manuscript.mentalPower
+\mentalPower
+
+@notation GoverningLaws.Reading
+\arcunit
+
+@deduction Manuscript.startArc MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\startArc
+
+@deduction Manuscript.startCount MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\startCount
+
+@deduction Manuscript.directArc MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\directArc
+
+@deduction Manuscript.directCount MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\directCount
+
+@deduction Manuscript.middleArc MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\middleArc
+
+@deduction Manuscript.middleCount MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\middleCount
+
+@deduction Manuscript.pairArc MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\pairArc
+
+@deduction Manuscript.pairCount MentalSystem.sorting_example MentalSystem.one_arc_per_operation
+\pairCount
+
+@notation GoverningLaws.Reading
+x
+a
+
+@definition Manuscript.liftDisplacement
+\liftDisplacement
+
+@definition Manuscript.taskDisplacement
+\taskDisplacement
+
+@definition Manuscript.liftMeanVelocity
+\displaystyle\liftMeanVelocity
+
+@definition Manuscript.taskMeanVelocity
+\displaystyle\taskMeanVelocity
+
+@definition Manuscript.liftVelocity
+\displaystyle\liftVelocity
+
+@definition Manuscript.taskVelocity
+\displaystyle\taskVelocity
+
+@definition Manuscript.liftAcceleration GoverningLaws.steady_acceleration GoverningLaws.acceleration_of_linear_velocity
+\displaystyle\liftAcceleration
+
+@definition Manuscript.taskAcceleration
+\displaystyle\taskAcceleration
+
+@notation GoverningLaws.meanFlow
+T
+
+
+
+@notation GoverningLaws.Reading
+F
+E
+
+@definition Manuscript.linearWork
+\linearWork
+
+@definition Manuscript.mentalWork
+\mentalWork
+
+@deduction Manuscript.liftFixedWork
+\liftFixedWork
+
+@deduction Manuscript.taskFixedWork
+\taskFixedWork
+
+@definition Manuscript.liftInstantPower
+\liftInstantPower
+
+@definition Manuscript.taskInstantPower
+\taskInstantPower
+
+@deduction Manuscript.liftMeanPower
+\displaystyle\liftMeanPower
+
+@deduction Manuscript.taskMeanPower
+\displaystyle\taskMeanPower
+
+@definition MentalSystem.discreteWork
+i
+\Delta a_i
+E_i
+
+@definition Manuscript.discreteMentalWork
+\discreteMentalWork.
+
+@deduction MentalSystem.constant_effort_work
+E
+
+@deduction Manuscript.totalMentalDisplacement
+\displaystyle\totalMentalDisplacement
+
+@deduction Manuscript.constantMentalWork
+\displaystyle\constantMentalWork
+
+@example Manuscript.sortDirectEffort MentalSystem.fixed_sorting_work
+\displaystyle\sortDirectEffort
+
+@example Manuscript.sortPairEffort MentalSystem.fixed_sorting_work
+\displaystyle\sortPairEffort
+
+@example Manuscript.sortBalance GoverningLaws.sorting_balance MentalSystem.sorting_work_sums MentalSystem.sorting_split
+\sortBalance
+
+@deduction Manuscript.liftRate
+\displaystyle\liftRate
+
+@deduction Manuscript.taskRate
+\displaystyle\taskRate
+
+@deduction Manuscript.liftRateChange
+\displaystyle\liftRateChange
+
+@deduction Manuscript.taskRateChange
+\displaystyle\taskRateChange
+
+@deduction Manuscript.liftDurationChange
+\displaystyle\liftDurationChange
+
+@deduction Manuscript.taskDurationChange
+\displaystyle\taskDurationChange
+
+# One fixed workload. The direct trace has one operation and the pairwise trace has two.
+@example GoverningLaws.paired_rates GoverningLaws.sorting_balance GoverningLaws.sorting_equal_rate
+table | Rope travel (m) & Decisions (arcs) & 1 & 2 & 2
+table | Force (N) & Effort (work/arc) & 100 & 50 & 50
+table | Work (J) & Mental work (units) & 100 & 100 & 100
+table | Power (W) & Power (units/s) & 50 & 50 & 25
+table | Rope speed (m/s) & Decision rate (arcs/s) & 0.5 & 1 & 0.5
+table | Seconds per lift & Seconds per list & 2 & 2 & 4
+
+@deduction Manuscript.pulleyGain
+\pulleyGain.
+
+@deduction Manuscript.voltageGain
+\voltageGain.
+
+@deduction Manuscript.sortingEffortGain GoverningLaws.sorting_balance
+\sortingEffortGain.
+
+@deduction Manuscript.forceOutput
+\forceOutput
+
+@example Manuscript.forceOutput Manuscript.liftTransfer GoverningLaws.lift_and_transformer
+table | $\forceOutput$ & 50 N through 2 m & 100 N through 1 m & 100 J
+
+@deduction Manuscript.torqueOutput
+\torqueOutput
+
+@example Manuscript.torqueOutput GoverningLaws.gear_work GoverningLaws.geared_lift_example
+table | $\torqueOutput$ & 50 N\,m through 2 rad & 100 N\,m through 1 rad & 100 J
+
+@deduction Manuscript.voltageOutput
+\voltageOutput
+
+@example Manuscript.voltageOutput Manuscript.transformerTransfer GoverningLaws.lift_and_transformer
+table | $\voltageOutput$ & 50 V at 2 A & 100 V at 1 A & 100 J
+
+@deduction Manuscript.mentalOutput
+\mentalOutput
+
+@example Manuscript.mentalOutput Manuscript.mentalTransfer GoverningLaws.sorting_balance MentalSystem.sorting_example
+table | $\mentalOutput$ & 50 per arc over 2 arcs & 100 per arc over 1 arc & 100 mental work units
+
+# The first equality expresses the assumed work balance at constant effort.
+# Only under that premise does the effort gain also equal the displacement ratio.
+@deduction Manuscript.equalMentalWork
+\displaystyle\equalMentalWork
+
+@deduction Manuscript.equalWorkGain GoverningLaws.effort_ratio_of_equal_work
+\displaystyle\equalWorkGain
+
+@notation GoverningLaws.gain_increases_at_fixed_output
+E_{\rm out}
+
+@deduction Manuscript.abstractionGain GoverningLaws.gain_increases_at_fixed_output
+\abstractionGain.
+
+@notation GoverningLaws.taskCapacity GoverningLaws.constantWork
+\Delta a
+B
+N_*
+
+@deduction Manuscript.mentalTaskCapacity GoverningLaws.capacity_from_gain GoverningLaws.tasks_fit_iff
+\mentalTaskCapacity.
+
+@notation GoverningLaws.mental_budget_examples
+E_{\rm in}
+K_{\rm ment}
+
+# The paragraph following the table adds a per-operation limit of 50.
+@example GoverningLaws.mental_budget_examples GoverningLaws.capacity_increases_at_fixed_travel GoverningLaws.easier_steps_enable_task GoverningLaws.mental_effort_limit_example
+table | Original & 100 & 1 & 1 & 100 & 10
+table | Half the effort & 50 & 1 & 2 & 50 & 20
+table | Half the effort, twice the arcs & 50 & 2 & 2 & 100 & 10
+
+@notation GoverningLaws.work_capacity
+p
+\Delta a
+E_{\max}
+
+@deduction Manuscript.boundedMentalWork
+\boundedMentalWork.
+
+# Unit-cost operations, one arc per round. Single-processor time assumes no idle rounds.
+# The span corresponds to unlimited-processor time for an earliest valid schedule.
+@notation GoverningLaws.work_span_laws GoverningLaws.counted_work
+p
+T_p
+\Delta a
+T_1
+W_{\rm ment}
+p
+E_{\max}
+T_\infty
+S
+
+@deduction Manuscript.parallelWorkTime Manuscript.boundedMentalTravel
+\displaystyle\parallelWorkTime
+\displaystyle\boundedMentalTravel
+
+@deduction Manuscript.parallelSpanTime Manuscript.spanDisplacement
+\displaystyle\parallelSpanTime
+\displaystyle\spanDisplacement
+
+@deduction Manuscript.parallelBatchTime Manuscript.mentalBatchLimit
+\displaystyle\parallelBatchTime
+\displaystyle\mentalBatchLimit
+
+@notation GoverningLaws.ordered_batches
+p
+
+@deduction Manuscript.batchSlots
+\batchSlots.
+
+# Only the upper bound refers to the constructed schedule. GoverningLaws.verdict_schedule
+# checks the example, including the operation that combines the comparison results.
+@notation GoverningLaws.brent_batches
+T_p
+
+@deduction Manuscript.cpuRunTime Manuscript.mentalRunTime
+\displaystyle\cpuRunTime
+\displaystyle\mentalRunTime
+
+@deduction Manuscript.computerSpeedup Manuscript.mentalSpeedup
+\displaystyle\computerSpeedup
+\displaystyle\mentalSpeedup
+
+@deduction Manuscript.computerRoofline Manuscript.rooflineBound
+\displaystyle\computerRoofline
+\displaystyle\rooflineBound
+
+# GoverningLaws.performance_examples checks the time, speedup and bandwidth illustrations.
+@notation GoverningLaws.cpu_time
+\Delta a
+f_{\rm clk}
+
+@notation GoverningLaws.amdahl_time
+f
+k
+
+@deduction Manuscript.amdahlTime
+\amdahlTime.
+
+@deduction Manuscript.amdahlCeiling
+\amdahlCeiling.
+
+@notation GoverningLaws.traffic_ceiling GoverningLaws.roofline
+P_{\rm peak}
+b
+B
+I
+
+@deduction Manuscript.trafficCeiling
+\trafficCeiling.
+
+@source paper/evidence/published-values.json#ernestine1993
+0.63
+0.65
+
+@notation GoverningLaws.constantWork GoverningLaws.gain_increases_at_fixed_output
+\Delta a
+E_{\rm in}
+
+@source paper/evidence/published-values.json#gickHolyoak1983
+45\%
+21\%
+
+@premise LearningBridge.localResistance
+L
+A
+\rho
+
+@definition Manuscript.localResistanceLaw LearningBridge.shorter_wider
+\localResistanceLaw.
+
+@definition Manuscript.mentalWorkAndPower Manuscript.mentalWork Manuscript.mentalPower
+\mentalWorkAndPower.
+
+@source https://haier.squarespace.com/s/regional-glucose-metabolic-changes-after-learning-a-complex-visuospatia-motor-task.pdf
+p=0.057
+
+@definition Manuscript.liftInstantPower
+\liftInstantPower
+
+@definition Manuscript.taskInstantPower
+\taskInstantPower
+
+@deduction Manuscript.liftEffortFromPower GoverningLaws.effort_from_power
+\displaystyle\liftEffortFromPower
+
+@deduction Manuscript.mentalEffortFromPower GoverningLaws.effort_from_power
+\displaystyle\mentalEffortFromPower
+
+# Both methods share a positive conversion factor from mental work to task energy.
+@deduction Manuscript.calibratedEffortGain
+\calibratedEffortGain.
+
+# Same task, common arc scale and positive reference. Constant effort on each
+# path and equal delivered mean power are premises, independent of meter input.
+@deduction Manuscript.equalPowerPrediction GoverningLaws.constant_mean_power GoverningLaws.less_effort_at_equal_mean_power GoverningLaws.gain_increases_at_fixed_output
+\equalPowerPrediction.
+
+@notation GoverningLaws.transmission_advantage
+r
+
+@deduction Manuscript.transmissionAdvantage
+\transmissionAdvantage
+
+@notation GoverningLaws.transmission_advantage
+K_{\rm mech}
+
+@example GoverningLaws.geared_lift_example GoverningLaws.fastest_gear GoverningLaws.motor_peak GoverningLaws.transmission_comparison GoverningLaws.transmission_advantage
+table | 50 W & Direct drive & 1 & 100 & 1 & Cannot lift
+table | 50 W & Four to one & 4 & 25 & 4 & 2
+8/7
+table | 200 W & Four to one & 4 & 25 & 4 & $8/7$
+1/2
+table | 200 W & Direct drive & 1 & 100 & 1 & $1/2$
+
+# Both panels of transmission-power.pdf use the same motor law.
+@deduction GoverningLaws.transmission_crossing GoverningLaws.lift_crossing_values
+110
+1.29
+2.75
+125
+1.25
+
+@deduction Manuscript.inheritedLiftPenalty GoverningLaws.motor_curve GoverningLaws.lift_load_line GoverningLaws.lift_operating_points
+\inheritedLiftPenalty.
+
+@deduction Manuscript.sortSlower GoverningLaws.sorting_slower_iff
+\sortSlower
+
+@notation GoverningLaws.meanFlow
+\bar v_{\rm ment}
+
+@deduction Manuscript.taskDurationChange GoverningLaws.shared_rate_change
+\taskDurationChange.
+
+@deduction Manuscript.effortTimeRatio
+\displaystyle\effortTimeRatio
+
+@deduction Manuscript.effortSlowdown
+\displaystyle\boxed{\effortSlowdown}
+
+@notation GoverningLaws.method_power_bound
+P_{\rm available}
+v_{\max}
+
+@deduction Manuscript.methodEffort
+\methodEffort
+
+@deduction Manuscript.taskMeanPower
+\taskMeanPower
+
+@deduction Manuscript.methodPower Manuscript.methodTime GoverningLaws.method_power_bound GoverningLaws.method_time_bound GoverningLaws.fixed_rate_floor
+\displaystyle\boxed{\methodPower}
+\displaystyle\boxed{\methodTime}
+
+# Weighted means from paper/evidence/published-values.json#pontzer2012
+@deduction Empirical.brain_body_scale
+107
+
+@source paper/evidence/published-values.json#levyCalvert2021
+17
+
+@deduction Empirical.brain_body_scale
+16\%
+
+# Contact monitoring minus word monitoring, in seconds (saving on left, penalty on right).
+@deduction Empirical.attention_reversal
+1.20
+1.83
+
+@source https://doi.org/10.1038/s41586-022-05172-4
+8{,}192\times8{,}192
+
+@notation MentalAdvantage.advantage
+\tau
+
+@deduction Manuscript.standardHarnessGain
+\standardHarnessGain.

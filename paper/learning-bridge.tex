@@ -1,0 +1,112 @@
+\newpage
+\section{Learning as a proposed transmission: the setup}
+\status{Broad hypothesis; electrical correspondence checked, neural mechanism open.}
+The proposed claim is that learning reorganizes how a mental system delivers its limited resources to a task, functioning as a transmission. The question is whether this learned advantage obeys the same compensating tradeoff as a physical transmission, and therefore inherits its capacity-dependent optimum.
+
+Electrical port power and transferred energy satisfy\cite{electricalwork}
+\[
+ \electricalPortIntegral.
+\]
+At constant voltage, $\steadyChargeWork$; at constant voltage and current, $\steadyInputEnergy$. The electrical row instantiates the port integral in \nolinkurl{GoverningLaws.pathWork}. Task completion rate needs an independently established mapping to transferred charge and current.
+
+Treat $B=20$ W as an illustrative budget only. Published estimates of brain consumption do not establish 20 W as a universal theoretical maximum or as power wholly available for one task\cite{brainbudget}.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Hypothetical state & Energy & Time & Average power & Share of $B$\\
+\midrule
+Before learning & 10 J & 1 s & 10 W & $1/2$\\
+After learning & 2 J & 0.5 s & 4 W & $1/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The power saving is 6 W; the budget-share difference is $0.3$; the power advantage is $2.5$. These are different quantities. No row contains measured brain data.
+\begin{theorem}[Illustrative budget arithmetic]
+$\beforeShare$, $\afterShare$, $\powerSaving$, $\energySaving$, and $\adaptedPower$ over the reals.
+\end{theorem}
+\begin{proof}Exact rational arithmetic.\end{proof}
+\lean{LearningBridge}{hypothetical_learning_example}
+
+\begin{theorem}[Budget normalization and advantage decomposition]
+For $B,P_1\ne0$,
+\[
+ \budgetShares.
+\]
+For positive powers and times, defining $\energyTimesPower$ gives
+\[
+ \energyDecomposition.
+\]
+\end{theorem}
+\begin{proof}Cancel the common nonzero budget; factor the energy ratio.\end{proof}
+\lean{LearningBridge}{power_share_ratio}
+\lean{LearningBridge}{advantage_decomposition}
+In the example $\energyFactor$, $\powerFactor$, and $\timeFactor$. Calling one of these $K$ does not establish the inverse effort/flow relationships used in the conversion proof.
+
+\newpage
+\section{When a structural change lowers local resistance}
+
+\textbf{The physical question.} A dendritic spine receives signals at a synapse, a junction between neurons. Current can travel along the neck of the spine into the rest of the receiving neuron. A conductor model gives an estimate of the resistance along that short segment. Its unit is the ohm. Mental effort has units of mental work per arc. Relating the two requires evidence at both scales.
+
+\textbf{Model.} Approximate the neck by a uniform conductor of length $L$ in meters, cross-sectional area $A$ in square meters and resistivity $\rho$ in ohm meters, all positive. The standard resistance law gives \href{https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance}{(OpenStax, Eq.~9.9)}
+\[
+ \localResistanceLaw.
+\]
+Compare the neck before (0) and after (1) a change. Suppose resistivity stays fixed. Shortening the neck reduces the numerator. Widening it increases the denominator. If both changes occur, the model predicts
+\[
+ \localResistanceChange.
+\]
+\lean{LearningBridge}{shorter_wider}
+
+\textbf{What researchers observed.} In mouse brain slices, \href{https://pubmed.ncbi.nlm.nih.gov/24657968/}{T{\o}nnesen et al.} imaged spines before and after long-term potentiation, a lasting increase in the strength of synaptic transmission. They observed changes in neck shape in the directions used above. The resistance prediction depends on the assumed geometry and resistivity. The experiment concerned individual connections. It did not measure the resistance of a complete pathway during skill learning.
+
+\textbf{A competing explanation.} \href{https://doi.org/10.1073/pnas.1321869111}{Araya et al.} observed shorter spine necks and larger voltage responses at the cell body. Their simulations also considered synaptic conductance, which describes how readily current can cross the membrane at the synapse. Changes in that conductance could account for the larger responses. Explaining the full change by neck resistance alone required resistance values outside earlier estimates.
+
+\textbf{Evidence from practice.} \href{https://pubmed.ncbi.nlm.nih.gov/19946267/}{Xu et al.} followed the formation and persistence of spines as mice acquired a reaching skill. \href{https://pubmed.ncbi.nlm.nih.gov/10195148/}{Rioult-Pedotti et al.} compared electrical responses in motor cortex tissue from the two hemispheres after rats trained with one forelimb. These observations connect practice to structural and electrical changes. The studies examined different preparations, so combining them cannot identify a single mechanism.
+
+\textbf{A test at the task level.} A lower local resistance could coexist with unchanged or higher energy per correct action. To evaluate the proposed link, compare the same skill at matched accuracy, record changes in strategy, and estimate effort and task energy independently. A stronger electrical response with unchanged effort would leave the proposed mental advantage unsupported on that measure. A saving with unchanged local resistance would point to another mechanism.
+
+\newpage
+\section{What repetition studies establish}
+Wang et al.\ measured EEG during repeated color/direction decisions\cite{wang}. With short cue preparation, responses became faster; in the long response--stimulus/short cue--stimulus condition, P3 amplitude decreased. Among 12 participants with both measurements, the response-time and P3 slopes correlated ($r=0.628$, $p=0.029$). Other timing conditions lacked significant slope correlations. The endpoint-change correlation was borderline ($r=0.568$, $p=0.050$), strengthening after exclusion of one participant. Accuracy did not differ significantly with repetition. This supports a conditional association between repetition, electrical response and speed, not a universal energy law.
+
+A three-day Go/NoGo practice study in 11 men found earlier posterior-parietal MEG responses (approximately 176 to 160 ms) and shorter reaction times\cite{megpractice}. The first visual response did not significantly change. Haier et al.\ found decreased regional cortical glucose metabolism after Tetris practice alongside improved game performance\cite{haier}. These studies measure distinct quantities; combining them does not create a joint measurement of joules per identical task.
+
+Scalp EEG amplitude depends on source geometry and synchronization\cite{eegphysics}; it cannot be multiplied by task rate to obtain metabolic watts. The earlier 61 to 11 ms result is reduced dual-task interference\cite{poldrack}, not total completion time or an energy ratio.
+
+\begin{theorem}[When faster execution also uses less power]
+For $E_{\rm in,0},t_0,t_1>0$,
+\[
+ \lowerPowerCondition.
+\]
+\end{theorem}
+\begin{proof}Multiply by the positive denominators on each side. Both conditions reduce to $\crossMultipliedPower$.\end{proof}
+\lean{LearningBridge}{lower_task_power_iff}
+At fixed task energy, faster execution requires higher average task power. Learning may reduce energy itself: matching the task and answer does not require matching joules consumed. Any task allocation must use a consistent physical boundary and baseline, including retries and matched output quality.
+
+A transmission can change source losses by moving the electrical source to a different operating point, even while conserving power across the ideal transmission itself. Such an explanation must distinguish input energy consumed from useful output work. The example does not measure that distinction.
+
+\begin{theorem}[Energy savings alone need not reverse at high power]
+For $E_{\rm in,1}<E_{\rm in,0}$ and $P>0$, $\fixedPowerSaving$.
+\end{theorem}
+\begin{proof}Divide the strict inequality by positive $P$.\end{proof}
+\lean{LearningBridge}{energy_saving_alone_persists}
+This is a countermodel to inevitable harm from learning at high power. It assumes both procedures can use the same delivered power without added overhead. A separate fixed latency can reverse their ranking, as the earlier energy--latency crossover proves; that latency must be established independently.
+
+
+\newpage
+\section{New empirical lead: learning and neuronal glucose use}
+\status{Xue et al., July 2026 preprint; not peer reviewed.}
+Intracellular glucose fluorescence was measured during learning\cite{xue2026}. Hippocampal glucose depletion diminished during maze learning. The following summaries are generated from the same source record as the Lean constants:
+\begin{center}\small\input{glucose-values.tex}\end{center}
+During reaching, bulk M1 calcium activity did not significantly change. Signals were aligned to successful reaches; failed attempts and learning costs are not a full energy budget. The association uses the authors' mixed-effects analysis; the reported $p$ value is not recomputed here.
+
+\begin{theorem}[Arithmetic on reported behavioral summaries]
+The printed success percentages differ by 30 percentage points and have ratio $5/2$. If $t_b>60$ s and $0<t_a<20$ s, then $\mazeTimeBound$.
+\end{theorem}
+\begin{proof}Subtract and divide the printed percentages; multiply the time inequality by $t_a>0$.\end{proof}
+\lean{GlucoseEvidence}{reported_success_change}\lean{GlucoseEvidence}{maze_time_ratio_bound}
+Fluorescence slope and normalized area are metabolic proxies, not calibrated joules, watts, voltage or current. No numerical glucose-saving factor or electrical $K$ is extracted. Changing maze paths also changes physical travel. Lean checks summary arithmetic and conditional bounds, not the experiment or its statistical model.
+
+\subsection*{The empirical bridge still to establish}
+The learning hypothesis is that experience changes effective electrical source--load organization in a way that can be represented by an independently measurable $K$. To transfer the conversion theorem, identify the relevant ports or effective variables, verify their reciprocal transformation and source curve, and predict time at new capacities. Lower energy use could reflect fewer costly events or a reduction in losses at the source. Distinguishing these mechanisms requires further measurements.
+
