@@ -4,8 +4,6 @@
 
 [Read the paper (PDF)](https://github.com/arcasoy/mental-systems/releases/download/v1.0/Mental-Systems-v1.0.pdf) · [Technical supplement (PDF)](https://github.com/arcasoy/mental-systems/releases/download/v1.0/Mental-Systems-Supplement-v1.0.pdf) · [Release and source](https://github.com/arcasoy/mental-systems/releases/tag/v1.0)
 
-A transmission can help one motor lift a load and slow a more powerful motor lifting the same load. A similar reversal occurs in mental tasks. Guidance that helps a novice can hinder an expert.
-
 I propose that the relationships among effort, displacement, work and power in mechanical and electrical systems extend to mental systems, including humans, other animals and artificial intelligence. From these relationships I derive **mental advantage** and the conditions under which reducing effort per operation increases the time required to complete a task.
 
 The proposal makes a testable prediction. Measure how operation rate varies with effort for one method. Given the operations required by a second method, the same relationship should help predict which method will be faster on unfamiliar tasks at matched accuracy.
