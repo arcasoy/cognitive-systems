@@ -1,0 +1,7 @@
+# Tiers follow Figure 5. Score gaps compare Freehand with standard in percentage points.
+@source papers/mental-systems/evidence/published-values.json#freehand2026v1 AIEvidence.freehand_gpt AIEvidence.freehand_reversal
+table | GPT-6 Sol & Lower & Codex & 34.9\% & 29.2\% & -5.7
+table | GPT-6 Astra & Higher & Codex & 54.6\% & 57.1\% & +2.5
+@source papers/mental-systems/evidence/published-values.json#freehand2026v1 AIEvidence.freehand_claude AIEvidence.freehand_reversal
+table | Claude Sonnet 5.5 & Lower & Claude Code & 41.6\% & 34.9\% & -6.7
+table | Claude Opus 5.5 & Higher & Claude Code & 54.9\% & 61.9\% & +7.0

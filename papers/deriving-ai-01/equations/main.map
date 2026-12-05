@@ -1,0 +1,149 @@
+# Math in article order. Definitions and observation premises remain distinct from deductions.
+@source https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf
+n
+@source https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf
+\operatorname{nll}(n)=C\left(1+\frac{n}{n_c}\right)^{-\alpha}+K.\tag{A}
+@source https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf
+n
+@source https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf
+C
+@source https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf
+n_c
+@source https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf
+\alpha
+@source https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf
+K
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+e
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+f
+@deduction DerivingAIEquations.derivingPortPower
+\derivingPortPower
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+E
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+z
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+k_m
+@deduction DerivingAIEquations.derivingStorage
+\derivingStorage
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+k_m
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+R
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+f
+@deduction DerivingAIEquations.derivingDissipation
+\derivingDissipation
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+F=kx
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+F=bv
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+\tau=\kappa\theta
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+\tau=b_\theta\omega
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+V=Q/C_e
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+V=R_e I
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+\Delta p=\mathcal V/C_h
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+\Delta p=R_h Q_h
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+E=k_m z
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+E=Rf
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+k_m
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+k
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+R
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+b
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+\dot z=-f
+@deduction DerivingAIEquations.derivingBalance
+\derivingBalance
+@deduction DerivingAIEquations.derivingResponse
+\derivingResponse
+@deduction DerivingAIEquations.derivingWorkLoss
+\derivingWorkLoss
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+a
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+z
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+v_a=da/dt>0
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+\delta>0
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+a=0
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+a=v_a t=\delta n
+@deduction DerivingAIEquations.derivingExamples
+\derivingExamples
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+z(n)
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+n
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+R/k_m
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+\lambda
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+K
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+C
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+\alpha,n_c>0
+@deduction DerivingAIEquations.derivingDensity
+\derivingDensity
+@deduction DerivingAIEquations.derivingNormalized
+\derivingNormalized
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+n\geq0
+@deduction DerivingAIEquations.derivingMixture
+\derivingMixture
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+n_c+n
+@deduction DerivingAIEquations.derivingLoss
+\derivingLoss
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+K+C
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+K
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+\alpha/n_c
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+\alpha/n_c^2
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+\alpha
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+n_c
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+C
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+n
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+C(n_c/n)^\alpha
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+R/k_m
+@premise LinearElements.Storage LinearElements.Resistance ManyShotLearning.loss
+s>0
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+v_a
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+\delta
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+s
+@deduction DerivingAIEquations.derivingScale
+\derivingScale
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+\alpha
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+C
+@notation LinearElements.StorageDisplacement LinearElements.Storage LinearElements.Resistance ManyShotLearning.ratePerExample RelaxationSpectrum.density ManyShotLearning.loss
+K

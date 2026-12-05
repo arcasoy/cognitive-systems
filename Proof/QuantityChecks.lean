@@ -1,6 +1,7 @@
 module
 
 import Proof.Manuscript
+import Proof.Correspondence
 
 open Proof.GoverningLaws
 
@@ -80,7 +81,7 @@ example : matchesExample pulleyPort ∧ matchesExample transformerPort ∧
     sortingLoad, sortTravel, Proof.MentalSystem.advance, Proof.MentalSystem.sortingTask,
     Proof.MentalSystem.direct, Proof.MentalSystem.pairwise]
 
--- Research checks for paper/evidence/computer-science.md.
+-- Research checks for papers/mental-systems/evidence/computer-science.md.
 -- Recounting the same trace in finer units preserves work and mean power.
 -- A mixed-unit comparison manufactures a gain. Converting both sides cancels it.
 example (ref input : Reading .mental .effort) (a : Reading .mental .coordinate)
@@ -159,3 +160,19 @@ example (k : ℝ) (hk : 0 < k) :
   apply (div_lt_iff₀ (by positivity)).mpr
   have h : 0 < (1/2 : ℝ)/k := by positivity
   linarith
+
+
+-- A relaxing internal state is not the cumulative processing coordinate a.
+section
+open Proof.LinearElements
+variable (s : Storage .mental) (r : Resistance .mental)
+variable (z : StorageDisplacement .mental) (a : Reading .mental .coordinate)
+variable (f : Reading .mental .flow) (electrical : StorageDisplacement .electrical)
+#check (restoring s z : Reading .mental .effort)
+#check (storedWork s z : Reading .mental .work)
+#check (resisting r f : Reading .mental .effort)
+#check_failure restoring s a
+#check_failure restoring s electrical
+#check_failure (storedWork s z : Reading .mental .power)
+#check_failure resisting r a
+end

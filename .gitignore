@@ -3,4 +3,7 @@
 .DS_Store
 *.olean
 *.ilean
-paper/build/
+papers/*/build/
+
+/output/
+/tmp/

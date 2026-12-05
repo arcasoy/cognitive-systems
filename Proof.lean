@@ -15,3 +15,7 @@ public import Proof.GlucoseEvidence
 public import Proof.MentalAdvantage
 public import Proof.GoverningLaws
 public import Proof.Manuscript
+
+public import Proof.Correspondence
+public import Proof.ManyShotLearning
+public import Proof.DerivingAIEquations

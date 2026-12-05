@@ -7,7 +7,7 @@ public import Proof.Empirical
 public import Proof.AIEvidence
 public import Proof.Amortization
 
--- Generated from paper/equations/algebra.txt.
+-- Generated from papers/mental-systems/equations/algebra.txt.
 @[expose] public section
 namespace Proof.Manuscript
 open GoverningLaws

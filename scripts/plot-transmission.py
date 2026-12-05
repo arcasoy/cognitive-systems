@@ -74,4 +74,4 @@ label(drum, 72, 23, "Direct drive\ncannot lift", blue)
 assert np.isclose(delivered(tie, 1), delivered(tie, reduction))
 assert np.allclose(delivered(np.array([50, tie, 200]), reduction), [50, 80, 87.5])
 assert np.isnan(delivered(100, 1)) and delivered(200, 1) == 200
-fig.savefig(root / "paper/transmission-power.pdf", metadata={"CreationDate": None})
+fig.savefig(root / "papers/mental-systems/transmission-power.pdf", metadata={"CreationDate": None})

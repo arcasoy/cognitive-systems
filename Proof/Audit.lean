@@ -477,3 +477,43 @@ import Proof
 #print axioms Proof.Manuscript.methodEffort
 #print axioms Proof.Manuscript.methodPower
 #print axioms Proof.Manuscript.methodTime
+
+#print axioms Proof.Correspondence.work_preserved
+#print axioms Proof.Correspondence.power_preserved
+#print axioms Proof.Correspondence.storage_law_preserved
+#print axioms Proof.Correspondence.resistance_law_preserved
+#print axioms Proof.Correspondence.relaxation_rate_preserved
+#print axioms Proof.Correspondence.domain_relaxation
+#print axioms Proof.DerivingAIEquations.derivingPortPower
+#print axioms Proof.DerivingAIEquations.derivingBalance
+#print axioms Proof.DerivingAIEquations.derivingResponse
+#print axioms Proof.DerivingAIEquations.derivingWorkLoss
+#print axioms Proof.DerivingAIEquations.derivingExamples
+#print axioms Proof.DerivingAIEquations.derivingDensity
+#print axioms Proof.DerivingAIEquations.derivingNormalized
+#print axioms Proof.DerivingAIEquations.derivingMixture
+#print axioms Proof.DerivingAIEquations.derivingLoss
+#print axioms Proof.LinearElements.storedWork_nonnegative
+#print axioms Proof.LinearElements.storage_derivative
+#print axioms Proof.LinearElements.resistance_dissipation
+#print axioms Proof.LinearElements.relaxation_balance
+#print axioms Proof.LinearElements.relaxation_rate
+#print axioms Proof.LinearElements.relaxation_work
+#print axioms Proof.LinearElements.response_initial
+#print axioms Proof.LinearElements.response_derivative
+#print axioms Proof.LinearElements.response_balance
+#print axioms Proof.ManyShotLearning.response_by_examples
+#print axioms Proof.ManyShotLearning.bounded_power_law
+#print axioms Proof.ManyShotLearning.initial_loss
+#print axioms Proof.ManyShotLearning.resistance_scaling
+#print axioms Proof.RelaxationSpectrum.gamma_mixture
+#print axioms Proof.RelaxationSpectrum.density_normalized
+
+#print axioms Proof.DerivingAIEquations.derivingStorage
+#print axioms Proof.DerivingAIEquations.derivingDissipation
+#print axioms Proof.DerivingAIEquations.derivingScale
+#print axioms Proof.ManyShotLearning.scaled_curve
+
+#print axioms Proof.Correspondence.coordinate_roundtrip
+#print axioms Proof.Correspondence.effort_roundtrip
+#print axioms Proof.Correspondence.coordinate_flow

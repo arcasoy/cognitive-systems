@@ -1,0 +1,116 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.58in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/]
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{FC6238}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\step}[1]{\par\vspace{5pt}{\bfseries #1}\par\vspace{1pt}}
+
+\input{checked-algebra.tex}
+\begin{document}
+{\fontsize{32}{35}\selectfont\bfseries Deriving AI\par}
+{\fontsize{19}{22}\selectfont\color{accent}01 / Many-shot learning\par}
+\vspace{6pt}
+Anthropic reports a bounded power law for how a language model's response changes as examples are added to its prompt. This note derives that functional form through the Mental Systems correspondence: storage and resistance define a mental relaxation process; a collection of those processes produces the reported curve.
+
+\step{The equation to recover}
+In \textit{Many-shot Jailbreaking}, Appendix H.1, Anil et al. write:
+
+{\itshape “The bounded power law provides an accurate description even for small $n$, as shown in Figure 13.”}
+\begin{equation}
+\operatorname{nll}(n)=C\left(1+\frac{n}{n_c}\right)^{-\alpha}+K.\tag{A}
+\end{equation}
+Here $n$ counts in-context demonstrations and nll is negative log-likelihood of target completions. The authors fit positive $C$, $n_c$, $\alpha$ and $K$ to data [1]. Lower nll means the target completion becomes more probable; it need not mean the answer is more correct.
+
+\step{The Mental Systems correspondence}
+Mental Systems places mental effort and processing within the effort--flow description used for other dynamical systems [2]. Generalized effort $e$ and flow $f$ satisfy
+\[\derivingPortPower\]
+The domain changes the meaning and units of the variables. Mechanical translation uses force and velocity; rotation uses torque and angular velocity; electrical systems use voltage and current; hydraulic systems use pressure difference and volume flow. Mental Systems uses effort $E$ and the rate of processing measured in arcs.
+
+\textbf{Working premise.} We apply the full dynamical correspondence proposed for Mental Systems: component relations and their interconnections transfer along with the work and power equations. Thus a storage element and a resistance have mental counterparts. We use this premise to construct the model, rather than assume the final learning curve.
+
+\step{What a mental spring and damper mean}
+A spring stores work as displacement changes. Its mental counterpart is a storage element with an internal displacement $z$ measured in arcs and positive mental stiffness $k_m$. Its restoring effort and stored work are $\derivingStorage$. Larger $k_m$ means more restoring effort for the same displacement.
+
+A damper resists motion in proportion to flow. Its mental counterpart has positive mental resistance $R$ and release flow $f$. Its effort and dissipated power obey $\derivingDissipation$. These definitions specify mathematical components; they do not identify a particular neuron, representation or anatomical structure.
+
+\newpage
+{\fontsize{19}{22}\selectfont\bfseries From the mapped elements to relaxation\par}
+\step{1. Write the same component laws in each domain}
+The following are equivalent linear storage--resistance models. Each storage coordinate decreases as work is released through the resistance.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{lll}
+\hline
+Domain & Storage relation & Resistance relation\\
+\hline
+Translation & $F=kx$ & $F=bv$\\
+Rotation & $\tau=\kappa\theta$ & $\tau=b_\theta\omega$\\
+Electrical & $V=Q/C_e$ & $V=R_e I$\\
+Hydraulic & $\Delta p=\mathcal V/C_h$ & $\Delta p=R_h Q_h$\\
+Mental & $E=k_m z$ & $E=Rf$\\
+\hline
+\end{tabular}
+\end{center}
+Here the electrical storage element is a capacitor, and hydraulic compliance stores displaced fluid volume. Mental stiffness $k_m$ corresponds to spring stiffness $k$, and resistance $R$ to damping $b$. We consider unforced, linear relaxation without inertia. For the mental element, $\dot z=-f$, so
+\[\derivingBalance\]
+The solution and its work balance are
+\[\derivingResponse\]
+\[\derivingWorkLoss\]
+Exponential decay therefore follows from the transferred storage and resistance laws. It is not separately imposed on the learning curve.
+
+\step{2. Express the response in processing arcs}
+The cumulative processing coordinate $a$ counts processing steps. The internal coordinate $z$ records a relaxing state; it can decrease while the processing count increases. Keeping these distinct preserves the paper's distinction between processing history and output state.
+
+For this model, take constant processing rate $v_a=da/dt>0$ and $\delta>0$ arcs per example. Starting at $a=0$, we have $a=v_a t=\delta n$. Substitution gives
+\[\derivingExamples\]
+Here $z(n)$ abbreviates the internal state after $n$ examples. The exponential is the same response expressed on the example-count axis. Using examples as a clock is a model of in-context processing, not a claim that the model's weights change between examples.
+
+\step{3. Specify the population and the measured quantity}
+Different storage--resistance elements have different relaxation times $R/k_m$, hence different $\lambda$. We choose a gamma distribution for their nonnegative, amplitude-weighted rates. Finally, we take excess nll above $K$ to be proportional to the weighted remaining displacement, with initial excess $C$. The distribution and observation rule specify this particular mental system; other choices describe different responses.
+
+\newpage
+{\fontsize{19}{22}\selectfont\bfseries Recovering the fitted equation\par}
+\step{4. Sum the relaxation modes}
+For $\alpha,n_c>0$, the normalized distribution of rates is
+\[\derivingDensity\]
+\[\derivingNormalized\]
+The weights describe contributions to the measured loss, not necessarily the number of physical components. For $n\geq0$,
+\[
+\derivingMixture
+\]
+The integral is evaluated using the gamma integral, with the positive rate parameter $n_c+n$. The normalization cancels, giving
+\[
+\derivingLoss
+\]
+This is exactly Eq. (A), including its offset and finite value at zero examples.
+
+\step{What the parameters mean in this model}
+At zero examples, the loss is $K+C$; after indefinitely many examples it approaches $K$. The rate distribution has mean $\alpha/n_c$ and variance $\alpha/n_c^2$. Thus $\alpha$ and $n_c$ describe the population's relaxation rates, while $C$ sets the initial excess loss. For large $n$, the excess behaves as $C(n_c/n)^\alpha$. Fast modes fade first; slower modes account for the long tail.
+
+The model also specifies how the curve changes when its components change. If all relaxation times $R/k_m$ are multiplied by $s>0$, with $v_a$, $\delta$ and the weights fixed, all rates divide by $s$. Writing the example-count scale as a subscript, $\derivingScale$, with the same $\alpha$, $C$ and $K$. Establishing such a component change independently would provide a test of the interpretation beyond refitting the original curve.
+
+\step{Conclusion}
+The Mental Systems correspondence provides a route from storage and resistance laws to the equation fitted by Anthropic. A mental storage element relaxing through a mental resistance produces exponential decay. A gamma-weighted population of those elements produces the bounded power law exactly. This gives the observed functional form a concrete dynamical interpretation within the proposed theory.
+
+The calculation establishes that the proposed correspondence admits a mental-system model with this response. Matching the curve is consistent with that account; it does not by itself prove that these elements are the mechanism inside the tested language models, or uniquely establish the correspondence.
+
+\vspace{3pt}\hrule\vspace{3pt}
+{\fontsize{8}{9}\selectfont
+[1] Anil et al., \textit{Many-shot Jailbreaking} (2024), Appendix H.1, Eq. 6, p. 28.
+\href{https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf\#page=28}{Source}. The paper also develops theoretical accounts elsewhere.\par
+[2] Mental Systems, repository manuscript: “The proposed correspondence” and “The arc coordinate and its work laws.” This note develops the storage--resistance model under the full-correspondence premise stated on page 1.\par
+The displayed derivation is generated from checked Lean statements. LinearElements, Correspondence, RelaxationSpectrum and ManyShotLearning contain the underlying proofs; model applicability remains an empirical question.\par}
+\end{document}

@@ -1,0 +1,104 @@
+derivingPortPower | (E f : ℝ)
+P | P | (portPower (d := .mental) ⟨E⟩ ⟨f⟩).value
+e | e | E
+f | f | f
+= P == e*f
+by rfl
+
+derivingBalance | (k_m R z f dz : ℝ) (hStorage : k_m*z = R*f) (hRelease : dz = -f)
+k | k_m | k_m
+R | R | R
+z | z | z
+dz | \dot z | dz
+= R*dz + k*z == 0
+by exact LinearElements.relaxation_balance k_m R z f dz hStorage hRelease
+
+derivingResponse | (k_m R z0 t : ℝ) (hR : 0 < R)
+z | z(t) | LinearElements.response k_m R z0 t
+z0 | z(0) | z0
+ex | e^{-(k_m/R)t} | Real.exp (-(k_m/R)*t)
+dz | \dot z(t) | deriv (LinearElements.response k_m R z0) t
+R | R | R
+k | k_m | k_m
+= z == z0*ex
+= R*dz+k*z == 0
+by exact ⟨rfl, LinearElements.response_balance k_m R z0 t hR⟩
+
+derivingWorkLoss | (k_m R z dz : ℝ) (hR : 0 < R) (balance : R*dz+k_m*z=0)
+k | k_m | k_m
+z | z | z
+dz | \dot z | dz
+R | R | R
+= k*z*dz == -(k*z)**2/R
+= k*z*dz <= 0
+by exact LinearElements.relaxation_work k_m R z dz hR balance
+
+derivingExamples | (k_m R z0 δ v_a n : ℝ)
+z | z(n) | LinearElements.response k_m R z0 (δ*n/v_a)
+z0 | z(0) | z0
+ex | e^{-\lambda n} | Real.exp (-(ManyShotLearning.ratePerExample k_m R δ v_a*n))
+lam | \lambda | ManyShotLearning.ratePerExample k_m R δ v_a
+D | \delta | δ
+k | k_m | k_m
+v | v_a | v_a
+R | R | R
+= z == z0*ex
+= lam == D*k/(v*R)
+by exact ⟨ManyShotLearning.response_by_examples k_m R z0 δ v_a n, rfl⟩
+
+derivingDensity | (α n_c lam : ℝ)
+rho | \rho(\lambda) | RelaxationSpectrum.density α n_c lam
+nc | n_c^{\alpha} | n_c ^ α
+G | \Gamma(\alpha) | Real.Gamma α
+lp | \lambda^{\alpha-1} | lam ^ (α-1)
+ex | e^{-n_c\lambda} | Real.exp (-(n_c*lam))
+= rho == nc/G*lp*ex
+by rfl
+
+derivingNormalized | (α n_c : ℝ) (hα : 0 < α) (hc : 0 < n_c)
+I | \int_0^\infty\rho(\lambda)\,d\lambda | ∫ lam : ℝ in Set.Ioi 0, RelaxationSpectrum.density α n_c lam
+= I == 1
+by exact RelaxationSpectrum.density_normalized α n_c hα hc
+
+derivingMixture | (α n_c n : ℝ) (hα : 0 < α) (hc : 0 < n_c) (hn : 0 ≤ n)
+I | \int_0^\infty\rho(\lambda)e^{-\lambda n}\,d\lambda | RelaxationSpectrum.residual α n_c n
+result | \left(1+\frac{n}{n_c}\right)^{-\alpha} | (1+n/n_c)^(-α)
+= I == result
+by exact RelaxationSpectrum.gamma_mixture α n_c n hα hc hn
+
+derivingLoss | (C K α n_c n : ℝ) (hα : 0 < α) (hc : 0 < n_c) (hn : 0 ≤ n)
+L | \operatorname{nll}(n) | ManyShotLearning.loss C K α n_c n
+C | C | C
+K | K | K
+curve | \left(1+\frac{n}{n_c}\right)^{-\alpha} | (1+n/n_c)^(-α)
+I | \int_0^\infty\rho(\lambda)e^{-\lambda n}\,d\lambda | RelaxationSpectrum.residual α n_c n
+= L-K == C*I
+= L == C*curve+K
+by constructor; simp [ManyShotLearning.loss]; exact ManyShotLearning.bounded_power_law C K α n_c n hα hc hn
+
+derivingStorage | (s : LinearElements.Storage .mental) (z : LinearElements.StorageDisplacement .mental)
+inline
+E | E | (LinearElements.restoring s z).value
+k | k_m | s.k
+z | z | z.z
+U | U | (LinearElements.storedWork s z).value
+= E == k*z
+= U == k*z**2/2
+by exact ⟨rfl, rfl⟩
+
+derivingDissipation | (r : LinearElements.Resistance .mental) (f : Reading .mental .flow)
+inline
+E | E | (LinearElements.resisting r f).value
+R | R | r.R
+f | f | f.value
+P | P_{\rm diss} | (portPower (LinearElements.resisting r f) f).value
+= E == R*f
+= P == R*f**2
+by exact ⟨rfl, (LinearElements.resistance_dissipation r f).1⟩
+
+derivingScale | (C K α n_c n s : ℝ) (hα : 0 < α) (hc : 0 < n_c) (hn : 0 ≤ n) (hs : 0 < s)
+inline
+new | L_{s n_c}(n) | ManyShotLearning.loss C K α (s*n_c) n
+old | L_{n_c}(n/s) | ManyShotLearning.loss C K α n_c (n/s)
+= new == old
+by exact ManyShotLearning.scaled_curve C K α n_c n s hα hc hn hs

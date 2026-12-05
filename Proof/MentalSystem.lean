@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Proof.Fundamentals
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -51,16 +51,18 @@ theorem work_eq_arc_integral (task : Task State) (run : Trajectory State)
     (hPower : IntervalIntegrable (power task run) volume start finish) :
     work task run start finish =
       ∫ a in task.inputPosition (run.state start)..task.inputPosition (run.state finish), load a := by
-  let position := task.inputPosition ∘ run.state
-  let primitive := fun x => ∫ a in position start..x, load a
-  have along (t : ℝ) : HasDerivAt (primitive ∘ position) (power task run t) t := by
-    have atArc : HasDerivAt primitive (load (position t)) (position t) :=
-      intervalIntegral.integral_hasDerivAt_right (hLoad.intervalIntegrable _ _)
-        hLoad.aestronglyMeasurable.stronglyMeasurableAtFilter hLoad.continuousAt
-    simpa [power, hEffort, position] using atArc.comp t (hPosition t).hasDerivAt
-  have result := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun t _ => along t) hPower
-  simpa [work, primitive, position, Function.comp_def] using result
+  have hp : power task run = (fun t => load (task.inputPosition (run.state t)) *
+      deriv (fun s => task.inputPosition (run.state s)) t) := by
+    funext t
+    simp only [power, hEffort, Function.comp_def]
+  rw [hp] at hPower
+  simpa [work, power, GoverningLaws.pathWork, GoverningLaws.portPower,
+    GoverningLaws.flow, hEffort, Function.comp_def] using
+    (GoverningLaws.coordinate_integral (d := .mental)
+      (fun t => ⟨task.inputPosition (run.state t)⟩) (fun a => ⟨load a⟩)
+      start finish hLoad hPosition (by
+        simpa [power, GoverningLaws.portPower, GoverningLaws.flow, hEffort,
+          Function.comp_def] using hPower))
 
 /-- Signed work for n observed transitions, with constant effort on each transition. -/
 noncomputable def discreteWork (task : Task State) (states : ℕ → State)

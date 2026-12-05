@@ -1,0 +1,253 @@
+# Math in manuscript order. Each header identifies its status and basis.
+
+@notation ElectricalChain.physical_optimum Manuscript.transmissionTime
+K
+r
+
+@source papers/mental-systems/evidence/published-values.json#poldrack2005
+b=61
+a=11
+
+@deduction Manuscript.trainingSummary
+\trainingSummary.
+
+@source papers/mental-systems/evidence/published-values.json#poldrack2005
+b_s=53
+a_s=27
+
+@deduction Manuscript.scanningSummary
+\scanningSummary.
+
+@source https://doi.org/10.1523/JNEUROSCI.3880-04.2005
+p=0.007
+p=0.127
+
+@source papers/mental-systems/evidence/published-values.json#koski2014
+w=0.75
+s=0.9
+
+@deduction Manuscript.extractedWorkSummary
+\extractedWorkSummary.
+
+@deduction Manuscript.workAll
+\workAll
+
+@deduction Manuscript.workSuccessful
+\workSuccessful
+
+@premise Empirical.reduction_robust_to_bounded_error
+b\ge\hat b-\epsilon
+a\le\hat a+\epsilon
+2\epsilon<\hat b-\hat a
+
+@deduction Manuscript.orderedMeans
+\orderedMeans
+
+@deduction Manuscript.boundedDifference
+\boundedDifference
+
+@deduction Empirical.reduction_robust_to_bounded_error
+\epsilon
+
+@notation Manuscript.minutesPerAccepted
+T
+A
+N
+\bar t
+p
+s
+
+@deduction Manuscript.minutesPerAccepted
+\minutesPerAccepted.
+
+@notation MentalAdvantage.advantage
+\tau
+
+@definition Manuscript.timeSavingDefinition
+\timeSavingDefinition
+
+@deduction Manuscript.standardHarnessGain
+\standardHarnessGain.
+
+@deduction Manuscript.harnessTimePenalty AIEvidence.freehand_claude
+\harnessTimePenalty.
+
+@premise Empirical.proxy_ratio_bound
+m<1
+p>7
+
+@deduction Manuscript.conditionalProxy
+\conditionalProxy
+
+@deduction Manuscript.positivePerformance
+\positivePerformance
+
+@deduction Manuscript.proxyNumerator
+\proxyNumerator
+
+@deduction Empirical.proxy_ratio_bound
+p
+
+@premise Manuscript.sourceAndConverter
+L,V_0,J,Q>0
+
+@deduction Manuscript.sourceResistance
+\sourceResistance
+
+@premise Manuscript.sourceAndConverter
+\sourceAndConverter.
+
+@definition ElectricalChain.sourceCurrent ElectricalChain.loadCurrent
+K
+k
+
+@deduction Manuscript.normalizedLoad
+\normalizedLoad
+
+@premise ElectricalChain.sourceCurrent ElectricalChain.loadCurrent
+K>a
+
+@deduction Manuscript.sourceCurrentTime
+\sourceCurrentTime.
+
+@notation MentalAdvantage.transmission_time_from_ports
+K
+r
+K
+
+@deduction Manuscript.normalizedPower
+\normalizedPower
+
+@definition Conversion.normalizedPower
+K
+
+@deduction Manuscript.sourcePowerPeak
+\sourcePowerPeak.
+
+@deduction Manuscript.loadFraction
+\loadFraction
+
+@deduction Manuscript.quadraticSquare
+\quadraticSquare
+
+@premise Conversion.power_bound Conversion.peak_power
+K=2a
+
+@deduction Manuscript.peakLoadFraction
+\peakLoadFraction
+
+@deduction Manuscript.normalizedOutputPower
+\normalizedOutputPower
+
+@deduction Manuscript.sourcePeakOutput Conversion.boost_peak_attainable Conversion.unity_power_ceiling
+\sourcePeakOutput
+
+@premise Conversion.time_gap
+a>0
+K>a
+
+@deduction Manuscript.optimumGap
+\optimumGap.
+
+@deduction Manuscript.peakTime
+\peakTime
+
+@premise Conversion.minimum_at_double_load
+Q,J>0
+
+@deduction Manuscript.minimumAtPeak
+\minimumAtPeak
+
+@premise Conversion.time_difference
+K_1>a
+K_2>a
+
+@deduction Manuscript.pairwiseGap
+\pairwiseGap.
+
+@premise Conversion.time_increases_above_optimum
+Q,J,a>0
+2a\le K_1<K_2
+
+@deduction Manuscript.aboveOptimum
+\aboveOptimum
+
+@deduction Manuscript.slowdownFactor
+\slowdownFactor.
+
+@premise Conversion.unity_ratio_optimal
+Q,J,a>0
+2a\le1
+K\ge1
+
+@deduction Manuscript.unityOptimal
+\unityOptimal
+
+@premise Conversion.unity_ratio_optimal
+K=1
+K>1
+K_1=1
+
+@deduction Manuscript.optimalSetting
+\optimalSetting
+
+@deduction ElectricalChain.constrained_optimum
+K
+
+@premise Crossover.fixed_overhead_crossover
+C,h>0
+
+@deduction Manuscript.latencyCrossover
+\latencyCrossover.
+
+@deduction Crossover.fixed_overhead_crossover
+n/C
+
+@premise Crossover.fixed_overhead_crossover
+C>0
+h>0
+
+@premise Crossover.scalable_overhead
+N>n\ge0
+C
+h
+h
+C
+C>0
+
+@deduction Manuscript.scalableCrossover
+\scalableCrossover.
+
+@deduction Crossover.scalable_overhead
+C
+
+@notation Amortization.break_even
+A,e_0,e_1,u
+
+@deduction Manuscript.acquisitionBalance
+\acquisitionBalance.
+
+@deduction Amortization.break_even
+ue_1
+
+@premise Amortization.use_threshold
+e_1<e_0
+
+@deduction Manuscript.acquisitionThreshold
+\acquisitionThreshold.
+
+@deduction Manuscript.positiveSaving
+\positiveSaving
+
+@deduction Amortization.use_threshold
+A
+u
+
+@premise Manuscript.feedbackPremise https://doi.org/10.1103/PhysRevLett.100.080403
+\feedbackPremise.
+
+@premise https://doi.org/10.1103/PhysRevLett.100.080403
+I
+
+@source https://doi.org/10.1103/PhysRevLett.102.250602
+k_BT\ln2

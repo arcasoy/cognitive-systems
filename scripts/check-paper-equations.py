@@ -11,7 +11,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = ROOT / "paper"
+PAPER = ROOT / "papers/mental-systems"
 ENTRIES = ("proof-notes.tex", "technical-supplement.tex")
 MATH_ENV = r"(?:align(?:at)?|aligned(?:at)?|equation|gather|multline|flalign|eqnarray|displaymath|math)\*?"
 TOKENS = re.compile(
@@ -75,7 +75,7 @@ def scan(path):
     return sorted(pieces, key=lambda p: p[0]), children
 
 
-def load_map(path, declarations, audited):
+def load_map(path, declarations, audited, namespace="Manuscript"):
     entries = []
     basis = None
     for i, line in enumerate(path.read_text().splitlines(), 1):
@@ -86,21 +86,21 @@ def load_map(path, declarations, audited):
             if category not in ("law", "definition", "premise", "deduction", "example", "source", "notation") or not refs:
                 raise ValueError(f"{path}:{i}: supply a category and its basis")
             for ref in refs:
-                if ref.startswith(("https://", "paper/evidence/")):
+                if ref.startswith(("https://", "papers/mental-systems/evidence/")):
                     if category not in ("source", "premise", "notation"):
                         raise ValueError(f"{path}:{i}: deduction needs a Lean basis")
-                    if ref.startswith("paper/evidence/"):
+                    if ref.startswith("papers/mental-systems/evidence/"):
                         name, _, key = ref.partition("#")
                         evidence = ROOT / name
                         if not evidence.is_file():
                             raise ValueError(f"{path}:{i}: missing evidence {ref}")
-                        if key and name == "paper/evidence/published-values.json":
+                        if key and name == "papers/mental-systems/evidence/published-values.json":
                             studies = json.loads(evidence.read_text())["studies"]
                             if key not in {study["id"] for study in studies}:
                                 raise ValueError(f"{path}:{i}: missing source record {ref}")
                 elif ref not in declarations:
                     raise ValueError(f"{path}:{i}: unknown Lean basis {ref}")
-            if category == "source" and not any(ref.startswith(("https://", "paper/evidence/")) for ref in refs):
+            if category == "source" and not any(ref.startswith(("https://", "papers/mental-systems/evidence/")) for ref in refs):
                 raise ValueError(f"{path}:{i}: supply the source of the reported quantity")
             if category in ("deduction", "example") and not any(ref in audited for ref in refs):
                 raise ValueError(f"{path}:{i}: no audited theorem for {category}")
@@ -112,7 +112,7 @@ def load_map(path, declarations, audited):
                 raise ValueError(f"{path}:{i}: write the derived relation in algebra.txt")
             formal = set(re.findall(r"\\([A-Za-z]+)", line))
             for name in formal:
-                declaration = f"Manuscript.{name}"
+                declaration = f"{namespace}.{name}"
                 if declaration in declarations and declaration not in refs:
                     raise ValueError(f"{path}:{i}: this expression requires {declaration}")
             entries.append(line)
@@ -128,15 +128,24 @@ def main():
             print(f"{line:3} {formula}")
         return
     files = sorted((ROOT / "Proof").glob("*.lean"))
-    declarations = {f"{p.stem}.{name}" for p in files for name in DECL.findall(p.read_text())}
+    namespace = lambda p: re.search(r"^namespace Proof\.(\w+)$", p.read_text(), re.M)[1] if re.search(r"^namespace Proof\.(\w+)$", p.read_text(), re.M) else p.stem
+    declarations = {f"{namespace(p)}.{name}" for p in files for name in DECL.findall(p.read_text())}
     audited = set(re.findall(r"^#print axioms Proof\.(\S+)$", (ROOT / "Proof/Audit.lean").read_text(), re.M))
-    theorems = {f"{p.stem}.{name}" for p in files for name in re.findall(r"^theorem (\w+)", p.read_text(), re.M)}
+    theorems = {f"{namespace(p)}.{name}" for p in files for name in re.findall(r"^theorem (\w+)", p.read_text(), re.M)}
     if theorems != audited:
         raise ValueError(f"update the axiom audit: {sorted(theorems ^ audited)}")
+    for name, entries, namespace in [
+        ("mental-systems", ENTRIES, "Manuscript"),
+        ("deriving-ai-01", ("main.tex",), "DerivingAIEquations"),
+    ]:
+        check_publication(ROOT / "papers" / name, entries, namespace, declarations, audited)
+
+
+def check_publication(PAPER, ENTRIES, namespace, declarations, audited):
     todo = [PAPER / name for name in ENTRIES]
     seen = set()
     total = 0
-    generated = set(re.findall(r"^theorem (\w+)", (ROOT / "Proof/Manuscript.lean").read_text(), re.M))
+    generated = set(re.findall(r"^theorem (\w+)", (ROOT / "Proof" / (namespace + ".lean")).read_text(), re.M))
     algebra = PAPER / "checked-algebra.tex"
     for line, body in enumerate(algebra.read_text().splitlines(), 1):
         if body.startswith(r"\newcommand"):
@@ -148,13 +157,22 @@ def main():
             continue
         seen.add(path)
         pieces, children = scan(path)
+        ledger = PAPER / "equations" / path.relative_to(PAPER).with_suffix(".map")
+        source_displays = set()
+        if ledger.exists():
+            category = None
+            for record in ledger.read_text().splitlines():
+                if record.startswith("@"):
+                    category = record.split()[0]
+                elif category == "@source" and record and not record.startswith("#"):
+                    source_displays.add(record)
         # Every display must come from a checked expression. Also validate the
         # inline uses in the concordance, including the five port-table rows.
         text = re.sub(r"(?<!\\)%[^\n]*", "", path.read_text())
         for display in re.finditer(r"(?<!\\)\\\[(.*?)\\\]|\$\$(.*?)\$\$|\\begin\{(" + MATH_ENV + r")\}(.*?)\\end\{\3\}", text, re.S):
             body = display[1] or display[2] or display[4] or ""
-            if not re.fullmatch(r"\s*(?:\\boxed\{)?\\(" + "|".join(sorted(generated)) + r")\}?\s*[.,]?\s*", body):
-                raise ValueError(f"{path}: write displayed math in paper/equations/algebra.txt: {body.strip()}")
+            if normalized(body) not in source_displays and not re.fullmatch(r"\s*(?:\\boxed\{)?\\(" + "|".join(sorted(generated)) + r")\}?\s*[.,]?\s*", body):
+                raise ValueError(f"{path}: write displayed math in papers/mental-systems/equations/algebra.txt: {body.strip()}")
         for line, formula in pieces:
             check_displacement_symbol(path, line, formula)
             used.update(set(re.findall(r"\\([A-Za-z]+)", formula)) & generated)
@@ -162,7 +180,7 @@ def main():
         ledger = PAPER / "equations" / path.relative_to(PAPER).with_suffix(".map")
         if not pieces and not ledger.exists():
             continue
-        expected = load_map(ledger, declarations, audited)
+        expected = load_map(ledger, declarations, audited, namespace)
         actual = [formula for _, formula in pieces]
         if actual != expected:
             from difflib import SequenceMatcher
@@ -179,7 +197,7 @@ def main():
         raise ValueError(f"unused typeset equation(s): {sorted(generated - used)}")
     if stale:
         raise ValueError(f"orphan equation records: {stale}")
-    print(f"Equation concordance: {total} math occurrences and numeric rows in both manuscripts accounted for.")
+    print(f"{PAPER.name}: equation concordance covers {total} math occurrences and numeric rows.")
 
 
 if __name__ == "__main__":

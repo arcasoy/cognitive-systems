@@ -25,4 +25,4 @@ ax.set(xlabel="Compute rate (operations/s)", ylabel="Time per correct list (s)",
 ax.grid(axis="y", alpha=0.18)
 ax.spines[["right", "top"]].set_visible(False)
 ax.legend(frameon=False, fontsize=8, loc="upper right")
-fig.savefig(root / "paper/transfer-times.pdf", metadata={"CreationDate": None})
+fig.savefig(root / "papers/mental-systems/transfer-times.pdf", metadata={"CreationDate": None})
