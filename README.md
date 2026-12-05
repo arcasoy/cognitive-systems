@@ -1,6 +1,12 @@
-<img src="assets/mental-systems.svg" alt="Mental Systems logo" width="144" align="right">
-
 # Mental Systems
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/mental-systems-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/mental-systems.svg">
+    <img src="assets/mental-systems.svg" alt="Mental Systems logo" width="144">
+  </picture>
+</p>
 
 **Alexander Arcasoy** · Main paper: Version 1.0 · Deriving AI 01: Version 1.0
 
