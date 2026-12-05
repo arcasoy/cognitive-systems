@@ -1,5 +1,7 @@
 # Editing the paper
 
+[Read the published paper](Mental-Systems.pdf) · [Read the technical supplement](Mental-Systems-Supplement.pdf) · [Version 1.0 release and downloads](https://github.com/arcasoy/mental-systems/releases/tag/v1.0)
+
 Use American English throughout the manuscript and supplement, including *meter* and *liter*. Preserve original spelling in publication titles and quotations. SI symbols are unchanged.
 
 Keep observations, assumptions and deductions distinct. Cite primary measurements with units, baseline, matched quality, failures and contrary results. Lean verifies consequences of assumptions. Testing their application to brains or AI requires independent evidence.

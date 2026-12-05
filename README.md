@@ -2,7 +2,7 @@
 
 **Alexander Arcasoy** · Main paper: Version 1.0 · Deriving AI 01: Version 1.0
 
-[Read the paper (PDF)](https://github.com/arcasoy/mental-systems/releases/download/v1.0/Mental-Systems-v1.0.pdf) · [Technical supplement (PDF)](https://github.com/arcasoy/mental-systems/releases/download/v1.0/Mental-Systems-Supplement-v1.0.pdf) · [Release and source](https://github.com/arcasoy/mental-systems/releases/tag/v1.0)
+[Read the paper (PDF)](papers/mental-systems/Mental-Systems.pdf) · [Technical supplement (PDF)](papers/mental-systems/Mental-Systems-Supplement.pdf) · [Release and source](https://github.com/arcasoy/mental-systems/releases/tag/v1.0)
 
 I propose that the relationships among effort, displacement, work and power in mechanical and electrical systems extend to mental systems, including humans, other animals and artificial intelligence. From these relationships I derive **mental advantage** and the conditions under which reducing effort per operation increases the time required to complete a task.
 
@@ -12,8 +12,8 @@ The proposal makes a testable prediction. Measure how operation rate varies with
 
 | Paper | Read | Source |
 |---|---|---|
-| Mental Systems, v1.0 | [Paper PDF](https://github.com/arcasoy/mental-systems/releases/download/v1.0/Mental-Systems-v1.0.pdf) · [Supplement PDF](https://github.com/arcasoy/mental-systems/releases/download/v1.0/Mental-Systems-Supplement-v1.0.pdf) | [Manuscript and supplement](papers/mental-systems/) |
-| Deriving AI 01, v1.0 | [Paper PDF](https://github.com/arcasoy/mental-systems/releases/download/deriving-ai-01-v1.0/Deriving-AI-01.pdf) | [Derivation and equation records](papers/deriving-ai-01/) |
+| Mental Systems, v1.0 | [Paper PDF](papers/mental-systems/Mental-Systems.pdf) · [Supplement PDF](papers/mental-systems/Mental-Systems-Supplement.pdf) | [Manuscript and supplement](papers/mental-systems/) |
+| Deriving AI 01, v1.0 | [Paper PDF](papers/deriving-ai-01/Deriving-AI-01.pdf) | [Derivation and equation records](papers/deriving-ai-01/) |
 
 Deriving AI 01 derives the bounded power-law form fitted in Anthropic’s *Many-shot Jailbreaking* from a mental-system relaxation model, with the spectrum and observation assumptions stated explicitly.
 

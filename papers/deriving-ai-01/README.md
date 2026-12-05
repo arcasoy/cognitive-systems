@@ -1,6 +1,6 @@
 # Deriving AI 01
 
-[Read the PDF](https://github.com/arcasoy/mental-systems/releases/download/deriving-ai-01-v1.0/Deriving-AI-01.pdf) · [Publication and source snapshot](https://github.com/arcasoy/mental-systems/releases/tag/deriving-ai-01-v1.0)
+[Read the PDF](Deriving-AI-01.pdf) · [Publication and source snapshot](https://github.com/arcasoy/mental-systems/releases/tag/deriving-ai-01-v1.0)
 
 `main.tex` is the checked three-page article. Earlier drafts remain in the development repository.
 
