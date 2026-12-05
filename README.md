@@ -1,3 +1,5 @@
+<img src="assets/mental-systems.svg" alt="Mental Systems logo" width="144" align="right">
+
 # Mental Systems
 
 **Alexander Arcasoy** · Main paper: Version 1.0 · Deriving AI 01: Version 1.0
