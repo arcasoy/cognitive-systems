@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "extracted_on": "2026-11-06",
+  "status": "Manually transcribed published aggregate values; not participant-level data. Exact rationals represent printed summaries, not exact population parameters.",
+  "studies": [
+    {
+      "id": "ernestine1993",
+      "extracted_on": "2026-12-04",
+      "url": "https://doi.org/10.1207/s15327051hci0803_3",
+      "locator": "Gray, John and Atwood, Project Ernestine, pp. 277–283",
+      "values": {"predicted_seconds": "0.63", "observed_seconds": "0.65"},
+      "notes": "Proposed workstation minus existing workstation, weighted by observed call frequency. The modelers were blind to the concurrent field timing results. Differences by call category were less accurately predicted. No independent effort measure."
+    },
+    {
+      "id": "beilock2002",
+      "extracted_on": "2026-12-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12009178/",
+      "locator": "Beilock et al., Experiment 2, Table 1, p. 11. Experienced group, seconds per error-free run.",
+      "values": {"left_contact": "7.01", "left_words": "8.21", "right_contact": "8.38", "right_words": "6.55"},
+      "notes": "Ten experienced right-footed players performed both reporting tasks with each foot. Means of two error-free trials per condition exclude retries. Group contrasts do not establish individual reversals, cognitive effort or energy."
+    },
+    {
+      "id": "pontzer2012",
+      "extracted_on": "2026-12-04",
+      "url": "https://doi.org/10.1371/journal.pone.0040503",
+      "locator": "Methods and Table 1, Hadza total energy expenditure",
+      "values": {"women_n": 17, "men_n": 13, "women_kcal_day": 1877, "men_kcal_day": 2649},
+      "notes": "Doubly labeled water over 11 days. Weight the rounded group means by participant count to estimate mean whole-body power across the day, including activity."
+    },
+    {
+      "id": "levyCalvert2021",
+      "extracted_on": "2026-12-04",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8106317/",
+      "locator": "Table 1, whole brain, glucose potential energy",
+      "values": {"brain_glucose_watts": 17},
+      "notes": "Separate estimate of whole-brain glucose input. Comparing its scale with the Hadza mean gives no participant-specific brain fraction or ceiling on task power."
+    },
+    {
+      "id": "gickHolyoak1983",
+      "extracted_on": "2026-12-03",
+      "url": "https://doi.org/10.1016/0010-0285(83)90002-6",
+      "locator": "Experiment 4, Table 5 and the pooled comparison in the accompanying results text",
+      "values": {"two_relevant_n": 51, "one_relevant_n": 47, "two_relevant_before_hint_percent": 45, "one_relevant_before_hint_percent": 21},
+      "notes": "Everyone compared two stories. The authors pooled the two conditions with two relevant analogs. The comparison group received one relevant story and one unrelated story. The outcome is the percentage proposing convergence on the same target problem before the hint, counting everyone in each group. Later solutions do not count toward this outcome. The percentages are reported, rounded group results. They measure transfer success and do not estimate an effort ratio."
+    },
+    {
+      "id": "goldstein2008",
+      "extracted_on": "2026-12-03",
+      "url": "https://doi.org/10.1086/586910",
+      "locator": "Experiment 1, results and Figure 2",
+      "values": {"environment_percent": "35.1", "descriptive_norm_percent": "44.1"},
+      "notes": "Reuse of at least one towel on the first eligible day, 433 observations. Bohner and Schlüter (2014, doi:10.1371/journal.pone.0104086) found no advantage of descriptive norms over the standard appeal in their two hotels. The café menu is a proposed application. Neither study measures designer effort."
+    },
+    {
+      "id": "nunes2006",
+      "extracted_on": "2026-12-03",
+      "url": "https://doi.org/10.1086/500480",
+      "locator": "Study 1, car wash methods and results",
+      "values": {"cards_per_condition": 150, "paid_washes_required": 8, "bonus_stamps": 2, "empty_redeemed_percent": "19", "endowed_redeemed_percent": "34"},
+      "notes": "Rounded redemption percentages over nine months among all cards distributed in each condition. Customers received the same reward after the same number of paid washes. The intervention included an explanation of the bonus. These rates do not measure the designer's effort."
+    },
+    {
+      "id": "mlEnergyChat",
+      "extracted_on": "2026-12-03",
+      "url": "https://github.com/ml-energy/leaderboard/blob/2bdd0070186956688e1f842dc28077980fe64013/public/data/models/meta-llama__Llama-3.1-405B-Instruct-FP8__lm-arena-chat.json",
+      "locator": "Configurations with four B200 GPUs, tensor parallelism 4, max_num_seqs 8 and 16. LM Arena chat, Llama 3.1 405B Instruct FP8.",
+      "values": [
+        {"limit": 8, "avg_power_watts": "3451.197983196121", "output_throughput_tokens_per_sec": "265.77679340439266", "energy_per_token_joules": "12.98532478697247", "median_itl_ms": "29.202338017057627"},
+        {"limit": 16, "avg_power_watts": "3392.955404670849", "output_throughput_tokens_per_sec": "479.52590279293014", "energy_per_token_joules": "7.0756457261413095", "median_itl_ms": "31.588607496814802"}
+      ],
+      "notes": "Power and throughput cover the GPU group. Inter-token latency is a median gap during generation. Mean output lengths differed. No matched answer quality, failure-adjusted task cost, paired latency effect or uncertainty is inferred."
+    },
+    {
+      "id": "freehand2026v1",
+      "extracted_on": "2026-12-03",
+      "url": "https://arxiv.org/pdf/2612.02442v1",
+      "status": "Zeng et al., Freehand, arXiv preprint v1, 2026-12-01",
+      "locator": "Terminal-Bench 4 rows in Tables 5 and 7. Table 13 tests the interaction in scores. Appendix H defines normalized time.",
+      "values": {
+        "sol": {"model": "GPT-6 Sol", "standard": "Codex", "standard_percent": "34.9", "freehand_percent": "29.2", "standard_minutes": "19.3", "freehand_minutes": "16.3"},
+        "astra": {"model": "GPT-6 Astra", "standard": "Codex", "standard_percent": "54.6", "freehand_percent": "57.1", "standard_minutes": "19.0", "freehand_minutes": "18.7"},
+        "sonnet": {"model": "Claude Sonnet 5.5", "standard": "Claude Code", "standard_percent": "41.6", "freehand_percent": "34.9", "standard_minutes": "27.4", "freehand_minutes": "26.2"},
+        "opus": {"model": "Claude Opus 5.5", "standard": "Claude Code", "standard_percent": "54.9", "freehand_percent": "61.9", "standard_minutes": "43.6", "freehand_minutes": "39.3"}
+      },
+      "notes": "Two families with both tiers tested on the same 63 binary tasks over five rounds. Minutes are normalized net agent time per attempt, including unsuccessful attempts, excluding upstream backoff. Divide the mean by the pass fraction for aggregate minutes per pass. Equal attempt counts give equal round weights. The pass threshold is common, achieved pass rates and solved task mixes can differ. Ratios use printed means. No timing interaction test or physical effort measurement is inferred."
+    },
+    {
+      "id": "poldrack2005",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6725010/",
+      "doi": "10.1523/JNEUROSCI.3880-04.2005",
+      "locator": "Results > Behavioral results > Training sessions, final paragraph; scanning interaction in preceding subsection",
+      "values": {
+        "training_before_ms": 61,
+        "training_after_ms": 11,
+        "scanning_before_ms": 53,
+        "scanning_after_ms": 27
+      },
+      "notes": "Mean dual-task costs, not total task times. Training task-by-block interaction p=0.007; scanning task-by-session interaction p=0.127. Reported mean accuracy exceeded 95% in all blocks/conditions. No individual data or uncertainty intervals transcribed; no statistical test reproduced."
+    },
+    {
+      "id": "koski2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4183300/",
+      "doi": "10.1073/pnas.1406966111",
+      "locator": "Figure 3 caption and immediately preceding paragraph",
+      "values": {
+        "all_cycles_extracted_work": "0.75",
+        "successful_cycles_extracted_work": "0.9",
+        "cycles": 2944
+      },
+      "notes": "Approximate means normalized by k_B T ln 2. All-cycles and successful-only means refer to different subsets. Not net energy after measurement/controller costs; no uncertainty intervals supplied here."
+    },
+    {
+      "id": "vit2021",
+      "url": "https://arxiv.org/html/2010.11929v2",
+      "locator": "Table 2: ImageNet and TPUv3-core-days rows, ViT-H/14 and BiT-L columns",
+      "values": {
+        "vit_accuracy_percent": "88.55",
+        "bit_accuracy_percent": "87.54",
+        "vit_sd": "0.04",
+        "bit_sd": "0.02",
+        "vit_core_days": 2500,
+        "bit_core_days": 9900
+      },
+      "notes": "Accuracy mean and SD across three fine-tuning runs. 2.5k and 9.9k training core-days are rounded reported resources, not joules or watts. Models/recipes differ; these entries alone do not establish the crossover."
+    },
+    {
+      "id": "snell2024v1",
+      "url": "https://arxiv.org/html/2408.03314v1",
+      "locator": "Figure 4 caption and Section 5.3",
+      "values": {
+        "adaptive_generations": 16,
+        "baseline_generations": 64
+      },
+      "notes": "Generation-budget comparison for the paper's qualified performance statement. No accuracy, uncertainty, runtime, or energy numbers extracted. Difficulty-estimation cost excluded by authors; see Section 3.2 and Appendix C."
+    },
+    {
+      "id": "xue2026v1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13345034/",
+      "doi": "10.64898/2026.07.01.735889",
+      "status": "bioRxiv preprint, posted 2026-07-02; not peer reviewed",
+      "locator": "Results spatial navigation and Fig. 2D,G,H,O; motor learning and Fig. 4B,F,G",
+      "values": {
+        "maze_before_lower_seconds": 60,
+        "maze_after_upper_seconds": 20,
+        "maze_behavior_n": 15,
+        "maze_paired_sensor_n": 7,
+        "reaching_success_before_percent": 20,
+        "reaching_success_after_percent": 50,
+        "reaching_glucose_n": 5,
+        "glucose_success_marginal_r_squared": "0.4384",
+        "glucose_success_p": "0.0000054"
+      },
+      "notes": "Maze times are narrative inequalities, not exact paired means. Reaching success percentages are approximate. Intracellular glucose fluorescence slope/AUC is a metabolic proxy, not calibrated joules, watts, voltage or current. Motor signals are aligned to successful reaches; failures and acquisition costs are not included in a total-energy-per-success budget. No raw-data reanalysis or numerical glucose-reduction factor is asserted."
+    },
+    {
+      "id": "coconut2025v3",
+      "url": "https://arxiv.org/html/2412.06769v3",
+      "locator": "Table 1 (ProsQA and GSM8k); Appendix B, Table 4; Section 5.3 (curriculum and counterexample)",
+      "status": "COLM 2025; numerical extraction pinned to arXiv v3, 2025-11-03",
+      "values": {
+        "prosqa_cot_accuracy_percent": "77.5",
+        "prosqa_cot_accuracy_pm": "1.9",
+        "prosqa_coconut_accuracy_percent": "97.0",
+        "prosqa_coconut_accuracy_pm": "0.3",
+        "prosqa_cot_seconds": "0.47",
+        "prosqa_coconut_seconds": "0.15",
+        "gsm8k_cot_accuracy_percent": "42.9",
+        "gsm8k_coconut_accuracy_percent": "34.1"
+      },
+      "notes": "Reported model evaluation summaries, not matched-accuracy measurements or an electrical power intervention. Accuracy uncertainty reproduced as printed. Timing is average seconds per test case on an A100, batch size one; no timing uncertainty transcribed. Training cost excluded from inference timing; language-based curriculum materially helps. No new statistical test, joules estimate or cognitive K inference."
+    }
+  ]
+}

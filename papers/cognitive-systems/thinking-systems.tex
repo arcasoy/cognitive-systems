@@ -1,0 +1,76 @@
+\newpage
+\section{Conditions for applying the electrical model to cognitive systems}
+\status{Proposed mapping; physical analogs do not establish cognitive equivalence.}
+The hypothesis is that some learned or imposed structures transform task demands like a transmission. It would connect the checked electrical result to brains or AI. The required premise---learning controls an effective electrical conversion ratio---has not been proved by the earlier studies. Reduced interference or fewer operations need not preserve work in the way ideal conversion does.
+
+\subsection*{Electrical port accounting}
+An electrical port has power $\voltageCurrentPower$. An ideal transformer trades voltage against current while preserving port power under its operating assumptions\cite{transformer}. A suitable DC converter can implement an analogous steady conversion relationship.
+
+\begin{theorem}[Reciprocal scaling preserves power]
+For real effort $e$, flow $j$, and $K\ne0$,
+\[
+ \reciprocalPower.
+\]
+\end{theorem}
+\begin{proof}Cancel the nonzero ratio $K$.\end{proof}
+\lean{ThinkingSystems}{reciprocal_port_power}
+This identity describes a transformation, not a source of energy or a measurement of knowledge.
+
+\begin{theorem}[A resistive electrical source has a quadratic power band]
+For an ideal source voltage $V_0>0$ with series resistance $R>0$, the load voltage is $V_0-RI$. Thus
+\[
+ \quadraticBand.
+\]
+Equality holds at $I=V_0/(2R)$.
+\end{theorem}
+\begin{proof}Substitute the stipulated source relation. Completing the square yields
+\[
+ \squaredPowerGap.
+\]
+At the stated current the square is zero.\end{proof}
+\lean{ThinkingSystems}{electrical_source_shape}
+\lean{ThinkingSystems}{electrical_power_bound}
+\lean{ThinkingSystems}{electrical_power_peak}
+The physically generating regime is $0\le I\le V_0/R$. This specified circuit has the quadratic source power curve used above. It is not a universal law of all circuits, and its power maximum is not a maximum of computational accuracy or energy efficiency.
+
+\newpage
+\section{From electrical behavior to computation}
+Neuronal membrane models use capacitance, ionic conductances, and reversal potentials. Charge balance gives
+\[
+ \membranePremise.
+\]
+Voltage-dependent channels and chemically maintained gradients matter\cite{neurons}. This is not the linear source curve above; whole-brain metabolic power is not a single membrane's $VI$. The formal model takes this charge balance as a physical premise.
+
+For a simplified CMOS switching model,
+\[
+ \switchingPremise.
+\]
+where $\alpha$ is switching activity\cite{chip}. Hold activity, capacitance and voltage fixed as clock frequency varies.
+
+\begin{theorem}[Fixed-parameter energy per clock cycle]
+For $f\ne0$,
+\[
+ \energyPerCycle.
+\]
+\end{theorem}
+\begin{proof}Cancel $f$.\end{proof}
+\lean{ThinkingSystems}{cmos_energy_per_cycle}
+Increasing clock frequency at fixed parameters raises power without changing energy per cycle. A cycle is not a completed cognitive task.
+
+\begin{theorem}[Task-level resource accounting]
+If $P=rE_{\rm task}$ and $r\ne0$, then $\taskEnergyRate$.
+\end{theorem}
+\begin{proof}Divide the assumed accounting relation by $r$.\end{proof}
+\lean{ThinkingSystems}{task_energy_from_power}
+Here $r$ must mean successful tasks per unit time and $E_{\rm task}$ the consistently defined energy per task. Neither is supplied by a behavioral interference measurement alone.
+
+\begin{theorem}[Conditional transfer to a cognitive system]
+Let $Q,J,a>0$, $2a\le1$, and $K>1$. Suppose a task-time function $T$ independently satisfies, for every $k\ge1$,
+\[
+ \transferMapping.
+\]
+Then $\mappedSlowdown$.
+\end{theorem}
+\begin{proof}Substitute the assumed mapping and apply the checked electrical slowdown theorem.\end{proof}
+\lean{ThinkingSystems}{conditional_thinking_system_slowdown}
+The equality is an explicit premise, not an observed fact. Establishing it requires independent measurements of the proposed ratio, demand, and throughput, and tests against alternatives such as caching, fewer operations, serial overhead, or memory limits. No claim of cognitive equivalence is hidden in a new axiom.

@@ -8,7 +8,7 @@ namespace Proof.DerivingAIEquations
 open GoverningLaws
 
 theorem derivingPortPower (E f : ℝ) :
-    ((((portPower (d := .mental) ⟨E⟩ ⟨f⟩).value) = ((E) * (f)))) := by rfl
+    ((((portPower (d := .cognitive) ⟨E⟩ ⟨f⟩).value) = ((E) * (f)))) := by rfl
 
 theorem derivingBalance (k_m R z f dz : ℝ) (hStorage : k_m*z = R*f) (hRelease : dz = -f) :
     (((((R) * (dz)) + ((k_m) * (z))) = (0 : ℝ))) := by exact LinearElements.relaxation_balance k_m R z f dz hStorage hRelease
@@ -34,10 +34,10 @@ theorem derivingMixture (α n_c n : ℝ) (hα : 0 < α) (hc : 0 < n_c) (hn : 0 �
 theorem derivingLoss (C K α n_c n : ℝ) (hα : 0 < α) (hc : 0 < n_c) (hn : 0 ≤ n) :
     ((((ManyShotLearning.loss C K α n_c n) - (K)) = ((C) * (RelaxationSpectrum.residual α n_c n)))) ∧ (((ManyShotLearning.loss C K α n_c n) = (((C) * ((1+n/n_c)^(-α))) + (K)))) := by constructor; simp [ManyShotLearning.loss]; exact ManyShotLearning.bounded_power_law C K α n_c n hα hc hn
 
-theorem derivingStorage (s : LinearElements.Storage .mental) (z : LinearElements.StorageDisplacement .mental) :
+theorem derivingStorage (s : LinearElements.Storage .cognitive) (z : LinearElements.StorageDisplacement .cognitive) :
     ((((LinearElements.restoring s z).value) = ((s.k) * (z.z)))) ∧ ((((LinearElements.storedWork s z).value) = (((s.k) * ((z.z) ^ 2)) / (2 : ℝ)))) := by exact ⟨rfl, rfl⟩
 
-theorem derivingDissipation (r : LinearElements.Resistance .mental) (f : Reading .mental .flow) :
+theorem derivingDissipation (r : LinearElements.Resistance .cognitive) (f : Reading .cognitive .flow) :
     ((((LinearElements.resisting r f).value) = ((r.R) * (f.value)))) ∧ ((((portPower (LinearElements.resisting r f) f).value) = ((r.R) * ((f.value) ^ 2)))) := by exact ⟨rfl, (LinearElements.resistance_dissipation r f).1⟩
 
 theorem derivingScale (C K α n_c n s : ℝ) (hα : 0 < α) (hc : 0 < n_c) (hn : 0 ≤ n) (hs : 0 < s) :

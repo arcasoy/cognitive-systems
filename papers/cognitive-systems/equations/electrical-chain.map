@@ -1,0 +1,179 @@
+# Math in manuscript order. Each header identifies its status and basis.
+
+@source papers/cognitive-systems/evidence/published-values.json#snell2024v1
+N
+
+@deduction Manuscript.visionSummary
+\visionSummary.
+
+@deduction Manuscript.generationBudget
+\generationBudget
+
+@premise ElectricalChain.energy_latency_crossover
+P,h>0
+
+@deduction Manuscript.timeWithOverhead
+\timeWithOverhead
+
+@deduction Manuscript.capacityThreshold
+\capacityThreshold
+
+@deduction ElectricalChain.energy_latency_crossover
+h
+
+@premise ElectricalChain.voltage_balance ElectricalChain.energy_conserved
+L,V_0,J,Q,K>0
+
+@definition ElectricalChain.taskEnergy
+Q
+L
+
+@deduction Manuscript.chargeWork
+\chargeWork
+
+@deduction Manuscript.chargeTimePower
+\chargeTimePower
+
+@deduction Manuscript.sourceVoltage
+\sourceVoltage
+
+@deduction Manuscript.forwardLoadBound
+\forwardLoadBound
+
+@deduction Manuscript.converterVoltage
+\converterVoltage
+
+@deduction Manuscript.converterCurrent
+\converterCurrent
+
+@deduction Manuscript.sourceCurrent
+\sourceCurrent
+
+@deduction Manuscript.loadCurrent
+\loadCurrent
+
+@deduction Manuscript.converterBalance
+\converterBalance.
+
+@deduction ElectricalChain.energy_conserved
+KQ
+
+@deduction Manuscript.converterFeasible
+\converterFeasible
+
+@deduction Manuscript.forwardLoadBound
+\forwardLoadBound
+
+@premise ElectricalChain.positive_current_iff ElectricalChain.zero_current_at_threshold ElectricalChain.conversion_restores_feasibility
+L=KV_0
+
+@deduction Manuscript.zeroCurrent
+\zeroCurrent
+
+@premise ElectricalChain.positive_current_iff ElectricalChain.zero_current_at_threshold ElectricalChain.conversion_restores_feasibility
+V_0\le L<KV_0
+
+@deduction Manuscript.solvedLoadCurrent
+\solvedLoadCurrent
+
+@deduction Manuscript.deliveredPowerTime
+\deliveredPowerTime.
+
+@deduction Manuscript.outputPower
+\outputPower
+
+@deduction Manuscript.outputChargeTime
+\outputChargeTime
+
+@deduction Manuscript.positiveLoad
+\positiveLoad
+
+@deduction Manuscript.optimalSetting
+\optimalSetting
+
+@deduction ElectricalChain.physical_optimum ElectricalChain.optimal_ratio_feasible
+T
+
+@premise ElectricalChain.physical_optimum ElectricalChain.optimal_ratio_feasible
+K\ge1
+K>a
+2a\le1
+
+@deduction ElectricalChain.physical_optimum ElectricalChain.optimal_ratio_feasible
+2a
+
+@premise ElectricalChain.inherited_conversion_slower
+2L/V_0\le1
+K>1
+
+@deduction Manuscript.electricalSlowdown
+\electricalSlowdown
+
+@deduction Manuscript.lightLoadEstimate
+\lightLoadEstimate
+
+@deduction Manuscript.feasibleLoad
+\feasibleLoad
+
+@deduction Manuscript.lightLoadGap
+\lightLoadGap.
+
+@premise ElectricalChain.light_load_error_bound
+a\le\epsilon K
+\epsilon<1
+
+@deduction Manuscript.lightLoadBound
+\lightLoadBound.
+
+@deduction ElectricalChain.light_load_error_bound
+B
+KQ/J
+a/K
+J,Q,K
+K
+
+@deduction Manuscript.availableSourcePower
+\availableSourcePower.
+
+@premise https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/004de24dd40e3938b0393a6a2bd91788_linear_crct_ana.pdf
+R_sI_{\rm in}^2
+
+@deduction ElectricalChain.higher_voltage_reduces_optimal_ratio ElectricalChain.current_scaling
+V_0
+K_*
+J
+c
+
+@deduction Manuscript.sourceScaling
+\sourceScaling.
+
+@deduction ElectricalChain.higher_voltage_reduces_optimal_ratio ElectricalChain.current_scaling
+K_*
+L/V_0
+1/J
+K_*
+J
+
+@premise ElectricalChain.capacity_mismatch_example ElectricalChain.inherited_time_penalty_example
+L=10
+Q=1
+J=4
+
+@example ElectricalChain.capacity_mismatch_example ElectricalChain.inherited_time_penalty_example
+V_0
+K
+table | Lower capacity, optimal & 5 V & 5 W & 4 & 2 s
+8/7
+table | Higher capacity, inherited & 20 V & 20 W & 4 & $8/7$ s
+1/2
+table | Higher capacity, retuned & 20 V & 20 W & 1 & $1/2$ s
+35/4
+
+@deduction Manuscript.roundedPenalty
+\roundedPenalty
+
+@definition ElectricalChain.voltage_balance
+J
+
+@deduction Manuscript.sourceResistance
+\sourceResistance

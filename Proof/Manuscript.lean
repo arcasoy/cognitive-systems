@@ -7,34 +7,34 @@ public import Proof.Empirical
 public import Proof.AIEvidence
 public import Proof.Amortization
 
--- Generated from papers/mental-systems/equations/algebra.txt.
+-- Generated from papers/cognitive-systems/equations/algebra.txt.
 @[expose] public section
 namespace Proof.Manuscript
 open GoverningLaws
 
-theorem mentalEffortGain (E0 E1 : Reading .mental .effort) (hE1 : 0 < E1.value) :
+theorem cognitiveEffortGain (E0 E1 : Reading .cognitive .effort) (hE1 : 0 < E1.value) :
     ((((effortGain E0 E1 hE1).value) = ((E0.value) / (E1.value)))) := by rfl
 
 theorem sortBalance :
-    (((MentalSystem.sortWork MentalSystem.direct (fun _ => sortingPort.outputEffort.value)) = (MentalSystem.sortWork MentalSystem.pairwise (fun _ => sortingPort.inputEffort.value))) ∧ ((MentalSystem.sortWork MentalSystem.pairwise (fun _ => sortingPort.inputEffort.value)) = (100 : ℝ))) := by exact ⟨sorting_balance.1.trans sorting_balance.2.1.symm, sorting_balance.2.1.trans sorting_balance.2.2.2.2⟩
+    (((CognitiveSystem.sortWork CognitiveSystem.direct (fun _ => sortingPort.outputEffort.value)) = (CognitiveSystem.sortWork CognitiveSystem.pairwise (fun _ => sortingPort.inputEffort.value))) ∧ ((CognitiveSystem.sortWork CognitiveSystem.pairwise (fun _ => sortingPort.inputEffort.value)) = (100 : ℝ))) := by exact ⟨sorting_balance.1.trans sorting_balance.2.1.symm, sorting_balance.2.1.trans sorting_balance.2.2.2.2⟩
 
 theorem sortDirectEffort :
-    (((sortingPort.outputEffort.value) = ((sortingLoad.value) / ((sortTravel MentalSystem.direct).value))) ∧ (((sortingLoad.value) / ((sortTravel MentalSystem.direct).value)) = ((100 : ℝ) / (1 : ℝ))) ∧ (((100 : ℝ) / (1 : ℝ)) = (100 : ℝ))) := by norm_num [sortingPort, uniformEffort, sortingLoad, sortTravel, MentalSystem.advance, MentalSystem.sortingTask, MentalSystem.direct]
+    (((sortingPort.outputEffort.value) = ((sortingLoad.value) / ((sortTravel CognitiveSystem.direct).value))) ∧ (((sortingLoad.value) / ((sortTravel CognitiveSystem.direct).value)) = ((100 : ℝ) / (1 : ℝ))) ∧ (((100 : ℝ) / (1 : ℝ)) = (100 : ℝ))) := by norm_num [sortingPort, uniformEffort, sortingLoad, sortTravel, CognitiveSystem.advance, CognitiveSystem.sortingTask, CognitiveSystem.direct]
 
 theorem sortPairEffort :
-    (((sortingPort.inputEffort.value) = ((sortingLoad.value) / ((sortTravel MentalSystem.pairwise).value))) ∧ (((sortingLoad.value) / ((sortTravel MentalSystem.pairwise).value)) = ((100 : ℝ) / (2 : ℝ))) ∧ (((100 : ℝ) / (2 : ℝ)) = (50 : ℝ))) := by norm_num [sortingPort, uniformEffort, sortingLoad, sortTravel, MentalSystem.advance, MentalSystem.sortingTask, MentalSystem.pairwise]
+    (((sortingPort.inputEffort.value) = ((sortingLoad.value) / ((sortTravel CognitiveSystem.pairwise).value))) ∧ (((sortingLoad.value) / ((sortTravel CognitiveSystem.pairwise).value)) = ((100 : ℝ) / (2 : ℝ))) ∧ (((100 : ℝ) / (2 : ℝ)) = (50 : ℝ))) := by norm_num [sortingPort, uniformEffort, sortingLoad, sortTravel, CognitiveSystem.advance, CognitiveSystem.sortingTask, CognitiveSystem.pairwise]
 
 theorem sortingEffortGain :
     (((sortingPort.gain.value) = ((sortingPort.outputEffort.value) / (sortingPort.inputEffort.value))) ∧ (((sortingPort.outputEffort.value) / (sortingPort.inputEffort.value)) = ((100 : ℝ) / (50 : ℝ))) ∧ (((100 : ℝ) / (50 : ℝ)) = (2 : ℝ))) := by refine ⟨rfl, ?_⟩; rw [sorting_balance.2.2.1, sorting_balance.2.2.2.1]; norm_num
 
 theorem sortSlower (s t : ℝ) (hs : 0 < s) (ht : 0 < t) :
-    ((((s) < (t))) ↔ ((((meanFlow (sortTravel MentalSystem.pairwise) t).value) < ((2 : ℝ) * ((meanFlow (sortTravel MentalSystem.direct) s).value))))) := by exact sorting_slower_iff s t hs ht
+    ((((s) < (t))) ↔ ((((meanFlow (sortTravel CognitiveSystem.pairwise) t).value) < ((2 : ℝ) * ((meanFlow (sortTravel CognitiveSystem.direct) s).value))))) := by exact sorting_slower_iff s t hs ht
 
-theorem commonAdvanceGain (E0 E1 : Reading .mental .effort) (a : Reading .mental .coordinate) (hE1 : 0 < E1.value) (ha : 0 < a.value) :
+theorem commonAdvanceGain (E0 E1 : Reading .cognitive .effort) (a : Reading .cognitive .coordinate) (hE1 : 0 < E1.value) (ha : 0 < a.value) :
     ((((ratio (constantWork E0 a) (constantWork E1 a) (mul_pos hE1 ha)).value) = (((constantWork E0 a).value) / ((constantWork E1 a).value))) ∧ ((((constantWork E0 a).value) / ((constantWork E1 a).value)) = (((E0.value) * (a.value)) / ((E1.value) * (a.value)))) ∧ ((((E0.value) * (a.value)) / ((E1.value) * (a.value))) = ((E0.value) / (E1.value)))) := by exact ⟨rfl, rfl, mul_div_mul_right _ _ ha.ne'⟩
 
 theorem timeEnergyGains (t s p q n : ℝ) (ht : 0 < t) (hs : 0 < s) (hn : 0 < n) :
-    (((MentalAdvantage.advantage (t/n) (s/n)) = ((t/n) / (s/n))) ∧ (((t/n) / (s/n)) = ((n/s) / (n/t)))) ∧ (((MentalAdvantage.advantage (p*(t/n)) (q*(s/n))) = ((p*(t/n)) / (q*(s/n)))) ∧ (((p*(t/n)) / (q*(s/n))) = (((p) / (q)) * (MentalAdvantage.advantage (t/n) (s/n))))) := by exact ⟨⟨rfl, MentalAdvantage.time_advantage_eq_rate_gain n t s hn ht hs⟩, rfl, LearningBridge.advantage_decomposition ..⟩
+    (((CognitiveAdvantage.advantage (t/n) (s/n)) = ((t/n) / (s/n))) ∧ (((t/n) / (s/n)) = ((n/s) / (n/t)))) ∧ (((CognitiveAdvantage.advantage (p*(t/n)) (q*(s/n))) = ((p*(t/n)) / (q*(s/n)))) ∧ (((p*(t/n)) / (q*(s/n))) = (((p) / (q)) * (CognitiveAdvantage.advantage (t/n) (s/n))))) := by exact ⟨⟨rfl, CognitiveAdvantage.time_advantage_eq_rate_gain n t s hn ht hs⟩, rfl, LearningBridge.advantage_decomposition ..⟩
 
 theorem eventPowerBudget (n : ℕ) (e m : Fin n → ℝ) (p t energy : ℝ) (ht : 0 < t) (budget : energy = p*t + ∑ i, e i*m i) :
     (((energy) = (((p) * (t)) + (∑ i, e i*m i)))) ∧ (((energy/t) = ((p) + (∑ i, e i*(m i/t))))) := by exact ⟨budget, event_mean_power n e m p t energy ht budget⟩
@@ -43,31 +43,31 @@ theorem resourceBudgets (e n m p c b N T : ℝ) (he : e*N ≤ p*T) (hc : n*N ≤
     ((((e) * (N)) ≤ ((p) * (T)))) ∧ ((((n) * (N)) ≤ ((c) * (T)))) ∧ ((((m) * (N)) ≤ ((b) * (T)))) := by exact ⟨he, hc, hb⟩
 
 theorem sequentialGains (t a b : ℝ) (ha : 0 < a) :
-    (((((t) / (a)) * ((a) / (b))) = ((t) / (b)))) := by exact MentalAdvantage.conditional_advantages_compose t a b ha
+    (((((t) / (a)) * ((a) / (b))) = ((t) / (b)))) := by exact CognitiveAdvantage.conditional_advantages_compose t a b ha
 
 theorem serialTimeGap (x : Demand .operations) (y : Demand .bytes) (d : Demand .operations) (e : Demand .bytes) (c : Supply .operations) (b : Supply .bytes) :
     ((((serial x ⟨y.perOutput + e.perOutput⟩ c b) - (serial ⟨x.perOutput + d.perOutput⟩ y c b)) = (((e.perOutput) / (b.perSecond)) - ((d.perOutput) / (c.perSecond))))) := by exact serial_difference x y d e c b
 
-theorem discreteMentalWork (task : MentalSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) :
-    (((MentalSystem.discreteWork task states E n) = (∑ i ∈ Finset.range n, E i * MentalSystem.advance task (states i) (states (i+1))))) := by rfl
+theorem discreteCognitiveWork (task : CognitiveSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) :
+    (((CognitiveSystem.discreteWork task states E n) = (∑ i ∈ Finset.range n, E i * CognitiveSystem.advance task (states i) (states (i+1))))) := by rfl
 
-theorem totalMentalDisplacement (task : MentalSystem.Task S) (states : ℕ → S) (n : ℕ) :
-    (((∑ i ∈ Finset.range n, MentalSystem.advance task (states i) (states (i+1))) = (∑ i ∈ Finset.range n, (task.inputPosition (states (i+1)) - task.inputPosition (states i)))) ∧ ((∑ i ∈ Finset.range n, (task.inputPosition (states (i+1)) - task.inputPosition (states i))) = ((task.inputPosition (states n)) - (task.inputPosition (states 0)))) ∧ (((task.inputPosition (states n)) - (task.inputPosition (states 0))) = (MentalSystem.advance task (states 0) (states n)))) := by exact ⟨rfl, MentalSystem.sum_advance task states n, rfl⟩
+theorem totalCognitiveDisplacement (task : CognitiveSystem.Task S) (states : ℕ → S) (n : ℕ) :
+    (((∑ i ∈ Finset.range n, CognitiveSystem.advance task (states i) (states (i+1))) = (∑ i ∈ Finset.range n, (task.inputPosition (states (i+1)) - task.inputPosition (states i)))) ∧ ((∑ i ∈ Finset.range n, (task.inputPosition (states (i+1)) - task.inputPosition (states i))) = ((task.inputPosition (states n)) - (task.inputPosition (states 0)))) ∧ (((task.inputPosition (states n)) - (task.inputPosition (states 0))) = (CognitiveSystem.advance task (states 0) (states n)))) := by exact ⟨rfl, CognitiveSystem.sum_advance task states n, rfl⟩
 
-theorem constantMentalWork (task : MentalSystem.Task S) (states : ℕ → S) (E : ℝ) (n : ℕ) :
-    (((MentalSystem.discreteWork task states (fun _ => E) n) = ((E) * (MentalSystem.advance task (states 0) (states n))))) := by exact MentalSystem.constant_effort_work task states E n
+theorem constantCognitiveWork (task : CognitiveSystem.Task S) (states : ℕ → S) (E : ℝ) (n : ℕ) :
+    (((CognitiveSystem.discreteWork task states (fun _ => E) n) = ((E) * (CognitiveSystem.advance task (states 0) (states n))))) := by exact CognitiveSystem.constant_effort_work task states E n
 
-theorem pathWorkPower (task : MentalSystem.Task S) (run : MentalSystem.Trajectory S) (s t : ℝ) (hp : Continuous (MentalSystem.power task run)) :
-    (((MentalSystem.work task run s t) = (∫ u in s..t, run.effort u * deriv (task.inputPosition ∘ run.state) u))) ∧ (((deriv (MentalSystem.work task run s) t) = (MentalSystem.power task run t))) := by exact ⟨rfl, (MentalSystem.work_has_derivative_power task run s t hp).deriv⟩
+theorem pathWorkPower (task : CognitiveSystem.Task S) (run : CognitiveSystem.Trajectory S) (s t : ℝ) (hp : Continuous (CognitiveSystem.power task run)) :
+    (((CognitiveSystem.work task run s t) = (∫ u in s..t, run.effort u * deriv (task.inputPosition ∘ run.state) u))) ∧ (((deriv (CognitiveSystem.work task run s) t) = (CognitiveSystem.power task run t))) := by exact ⟨rfl, (CognitiveSystem.work_has_derivative_power task run s t hp).deriv⟩
 
 theorem inputAccounting (p : ℝ → ℝ) (t n : ℝ) (_integrable : IntervalIntegrable p MeasureTheory.volume 0 t) (ht : 0 < t) (hn : 0 < n) :
-    (((∫ s in 0..t, p s) = (∫ s in 0..t, p s))) ∧ ((((∫ s in 0..t, p s)/t) = ((∫ s in 0..t, p s) / (t))) ∧ (((∫ s in 0..t, p s) / (t)) = (((∫ s in 0..t, p s) / (n)) * ((n) / (t))))) ∧ ((((∫ s in 0..t, p s)/n) = (((∫ s in 0..t, p s)/t) * (t/n)))) := by refine ⟨rfl, ⟨rfl, (MentalAdvantage.average_power_from_task_flow _ n t hn).symm⟩, ?_⟩; field_simp
+    (((∫ s in 0..t, p s) = (∫ s in 0..t, p s))) ∧ ((((∫ s in 0..t, p s)/t) = ((∫ s in 0..t, p s) / (t))) ∧ (((∫ s in 0..t, p s) / (t)) = (((∫ s in 0..t, p s) / (n)) * ((n) / (t))))) ∧ ((((∫ s in 0..t, p s)/n) = (((∫ s in 0..t, p s)/t) * (t/n)))) := by refine ⟨rfl, ⟨rfl, (CognitiveAdvantage.average_power_from_task_flow _ n t hn).symm⟩, ?_⟩; field_simp
 
 theorem serviceTimeFloor (e : Demand .joules) (n : Demand .operations) (m : Demand .bytes) (p : Supply .joules) (c : Supply .operations) (b : Supply .bytes) (out t : ℝ) (hn : 0 < out) (he : e.perOutput*out ≤ p.perSecond*t) (hc : n.perOutput*out ≤ c.perSecond*t) (hb : m.perOutput*out ≤ b.perSecond*t) :
     (((t/out) ≥ (max ((e.perOutput) / (p.perSecond)) (max ((n.perOutput) / (c.perSecond)) ((m.perOutput) / (b.perSecond)))))) := by exact budget_floor e n m p c b out t hn he hc hb
 
 theorem transmissionTime (l f j q r i v : ℝ) (hf : 0 < f) (hj : 0 < j) (hr : 0 < r) (hl : l < r*f) (source : l = r*(f*(1-i/j))) (port : v = i/r) :
-    (((q/v) = (((q) / (j)) * (((r) ^ 2) / ((r) - ((l) / (f))))))) ∧ (((ElectricalChain.optimalRatio (l/f)) = (max (1 : ℝ) ((2 : ℝ) * ((l) / (f)))))) := by exact ⟨(MentalAdvantage.transmission_time_from_ports l f j q r i v hf hj hr hl source port).2, rfl⟩
+    (((q/v) = (((q) / (j)) * (((r) ^ 2) / ((r) - ((l) / (f))))))) ∧ (((ElectricalChain.optimalRatio (l/f)) = (max (1 : ℝ) ((2 : ℝ) * ((l) / (f)))))) := by exact ⟨(CognitiveAdvantage.transmission_time_from_ports l f j q r i v hf hj hr hl source port).2, rfl⟩
 
 theorem linearWork (a : ℝ → Reading .linear .coordinate) (f : ℝ → Reading .linear .effort) (s t : ℝ) :
     ((((pathWork f a s t).value) = (∫ u in s..t, (f u).value * deriv (fun z => (a z).value) u))) := by rfl
@@ -93,10 +93,10 @@ theorem hydraulicWork (a : ℝ → Reading .hydraulic .coordinate) (f : ℝ → 
 theorem hydraulicPower (a : ℝ → Reading .hydraulic .coordinate) (f : Reading .hydraulic .effort) (t : ℝ) :
     ((((portPower f (flow a t)).value) = ((f.value) * (deriv (fun z => (a z).value) t)))) := by rfl
 
-theorem mentalWork (a : ℝ → Reading .mental .coordinate) (E : ℝ → Reading .mental .effort) (s t : ℝ) :
+theorem cognitiveWork (a : ℝ → Reading .cognitive .coordinate) (E : ℝ → Reading .cognitive .effort) (s t : ℝ) :
     ((((pathWork E a s t).value) = (∫ u in s..t, (E u).value * deriv (fun z => (a z).value) u))) := by rfl
 
-theorem mentalPower (a : ℝ → Reading .mental .coordinate) (E : Reading .mental .effort) (t : ℝ) :
+theorem cognitivePower (a : ℝ → Reading .cognitive .coordinate) (E : Reading .cognitive .effort) (t : ℝ) :
     ((((portPower E (flow a t)).value) = ((E.value) * (deriv (fun z => (a z).value) t)))) := by rfl
 
 theorem trainingSummary :
@@ -208,28 +208,28 @@ theorem voltageGain :
     (((transformerPort.gain.value) = ((transformerPort.outputEffort.value) / (transformerPort.inputEffort.value))) ∧ (((transformerPort.outputEffort.value) / (transformerPort.inputEffort.value)) = ((100 : ℝ) / (50 : ℝ))) ∧ (((100 : ℝ) / (50 : ℝ)) = (2 : ℝ))) := by refine ⟨rfl, ?_⟩; norm_num [transformerPort]
 
 theorem startArc :
-    (((MentalSystem.sortingTask.inputPosition []) = (0))) := by norm_num [MentalSystem.sortingTask, MentalSystem.direct, MentalSystem.pairwise]
+    (((CognitiveSystem.sortingTask.inputPosition []) = (0))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.direct, CognitiveSystem.pairwise]
 
 theorem startCount :
-    ((((MentalSystem.acceptedCount MentalSystem.sortingTask [[]] : ℝ)) = (0 : ℝ))) := by norm_num [MentalSystem.sortingTask, MentalSystem.acceptedCount, List.countP_cons, MentalSystem.cardsAfter, MentalSystem.direct, MentalSystem.pairwise, MentalSystem.applySortOp]
+    ((((CognitiveSystem.acceptedCount CognitiveSystem.sortingTask [[]] : ℝ)) = (0 : ℝ))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.acceptedCount, List.countP_cons, CognitiveSystem.cardsAfter, CognitiveSystem.direct, CognitiveSystem.pairwise, CognitiveSystem.applySortOp]
 
 theorem directArc :
-    (((MentalSystem.sortingTask.inputPosition MentalSystem.direct) = (1))) := by norm_num [MentalSystem.sortingTask, MentalSystem.direct, MentalSystem.pairwise]
+    (((CognitiveSystem.sortingTask.inputPosition CognitiveSystem.direct) = (1))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.direct, CognitiveSystem.pairwise]
 
 theorem directCount :
-    ((((MentalSystem.acceptedCount MentalSystem.sortingTask [MentalSystem.direct] : ℝ)) = (1 : ℝ))) := by norm_num [MentalSystem.sortingTask, MentalSystem.acceptedCount, List.countP_cons, MentalSystem.cardsAfter, MentalSystem.direct, MentalSystem.pairwise, MentalSystem.applySortOp]
+    ((((CognitiveSystem.acceptedCount CognitiveSystem.sortingTask [CognitiveSystem.direct] : ℝ)) = (1 : ℝ))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.acceptedCount, List.countP_cons, CognitiveSystem.cardsAfter, CognitiveSystem.direct, CognitiveSystem.pairwise, CognitiveSystem.applySortOp]
 
 theorem middleArc :
-    (((MentalSystem.sortingTask.inputPosition (MentalSystem.pairwise.take 1)) = (1))) := by norm_num [MentalSystem.sortingTask, MentalSystem.direct, MentalSystem.pairwise]
+    (((CognitiveSystem.sortingTask.inputPosition (CognitiveSystem.pairwise.take 1)) = (1))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.direct, CognitiveSystem.pairwise]
 
 theorem middleCount :
-    ((((MentalSystem.acceptedCount MentalSystem.sortingTask [(MentalSystem.pairwise.take 1)] : ℝ)) = (0 : ℝ))) := by norm_num [MentalSystem.sortingTask, MentalSystem.acceptedCount, List.countP_cons, MentalSystem.cardsAfter, MentalSystem.direct, MentalSystem.pairwise, MentalSystem.applySortOp]
+    ((((CognitiveSystem.acceptedCount CognitiveSystem.sortingTask [(CognitiveSystem.pairwise.take 1)] : ℝ)) = (0 : ℝ))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.acceptedCount, List.countP_cons, CognitiveSystem.cardsAfter, CognitiveSystem.direct, CognitiveSystem.pairwise, CognitiveSystem.applySortOp]
 
 theorem pairArc :
-    (((MentalSystem.sortingTask.inputPosition MentalSystem.pairwise) = (2))) := by norm_num [MentalSystem.sortingTask, MentalSystem.direct, MentalSystem.pairwise]
+    (((CognitiveSystem.sortingTask.inputPosition CognitiveSystem.pairwise) = (2))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.direct, CognitiveSystem.pairwise]
 
 theorem pairCount :
-    ((((MentalSystem.acceptedCount MentalSystem.sortingTask [MentalSystem.pairwise] : ℝ)) = (1 : ℝ))) := by norm_num [MentalSystem.sortingTask, MentalSystem.acceptedCount, List.countP_cons, MentalSystem.cardsAfter, MentalSystem.direct, MentalSystem.pairwise, MentalSystem.applySortOp]
+    ((((CognitiveSystem.acceptedCount CognitiveSystem.sortingTask [CognitiveSystem.pairwise] : ℝ)) = (1 : ℝ))) := by norm_num [CognitiveSystem.sortingTask, CognitiveSystem.acceptedCount, List.countP_cons, CognitiveSystem.cardsAfter, CognitiveSystem.direct, CognitiveSystem.pairwise, CognitiveSystem.applySortOp]
 
 theorem latencyDefinition (n t : ℝ) :
     (((t/n) = ((t) / (n)))) := by rfl
@@ -247,46 +247,46 @@ theorem energyFromLatency (n t e : ℝ) (ht : 0 < t) :
     (((e/n) = ((e/t) * (t/n)))) := by field_simp
 
 theorem namedSaving (b a : ℝ) :
-    (((MentalAdvantage.advantage b a) = ((b) / (a)))) := by rfl
+    (((CognitiveAdvantage.advantage b a) = ((b) / (a)))) := by rfl
 
 theorem sortingTimeGain :
-    (((MentalAdvantage.advantage 6 4) = ((6 : ℝ) / (4 : ℝ))) ∧ (((6 : ℝ) / (4 : ℝ)) = (1.5 : ℝ))) := by norm_num [MentalAdvantage.advantage, MentalAdvantage.serialTime]
+    (((CognitiveAdvantage.advantage 6 4) = ((6 : ℝ) / (4 : ℝ))) ∧ (((6 : ℝ) / (4 : ℝ)) = (1.5 : ℝ))) := by norm_num [CognitiveAdvantage.advantage, CognitiveAdvantage.serialTime]
 
 theorem sortingEnergyGain :
-    (((MentalAdvantage.advantage 36 32) = ((36 : ℝ) / (32 : ℝ))) ∧ (((36 : ℝ) / (32 : ℝ)) = (1.125 : ℝ))) := by norm_num [MentalAdvantage.advantage, MentalAdvantage.serialTime]
+    (((CognitiveAdvantage.advantage 36 32) = ((36 : ℝ) / (32 : ℝ))) ∧ (((36 : ℝ) / (32 : ℝ)) = (1.125 : ℝ))) := by norm_num [CognitiveAdvantage.advantage, CognitiveAdvantage.serialTime]
 
 theorem oldTimeGain :
-    (((MentalAdvantage.advantage (MentalAdvantage.serialTime 8 1 1 1) (MentalAdvantage.serialTime 2 4 1 1)) = ((9 : ℝ) / (6 : ℝ))) ∧ (((9 : ℝ) / (6 : ℝ)) = (1.5 : ℝ))) := by norm_num [MentalAdvantage.advantage, MentalAdvantage.serialTime]
+    (((CognitiveAdvantage.advantage (CognitiveAdvantage.serialTime 8 1 1 1) (CognitiveAdvantage.serialTime 2 4 1 1)) = ((9 : ℝ) / (6 : ℝ))) ∧ (((9 : ℝ) / (6 : ℝ)) = (1.5 : ℝ))) := by norm_num [CognitiveAdvantage.advantage, CognitiveAdvantage.serialTime]
 
 theorem inheritedTimeGain :
-    (((MentalAdvantage.advantage (MentalAdvantage.serialTime 8 1 4 1) (MentalAdvantage.serialTime 2 4 4 1)) = ((3 : ℝ) / (4.5 : ℝ))) ∧ (((3 : ℝ) / (4.5 : ℝ)) = ((2 : ℝ) / (3 : ℝ)))) := by norm_num [MentalAdvantage.advantage, MentalAdvantage.serialTime]
+    (((CognitiveAdvantage.advantage (CognitiveAdvantage.serialTime 8 1 4 1) (CognitiveAdvantage.serialTime 2 4 4 1)) = ((3 : ℝ) / (4.5 : ℝ))) ∧ (((3 : ℝ) / (4.5 : ℝ)) = ((2 : ℝ) / (3 : ℝ)))) := by norm_num [CognitiveAdvantage.advantage, CognitiveAdvantage.serialTime]
 
 theorem retunedTimeGain :
-    (((MentalAdvantage.advantage (MentalAdvantage.serialTime 8 1 4 1) (MentalAdvantage.serialTime 5 1 4 1)) = ((3 : ℝ) / (2.25 : ℝ))) ∧ (((3 : ℝ) / (2.25 : ℝ)) = ((4 : ℝ) / (3 : ℝ)))) := by norm_num [MentalAdvantage.advantage, MentalAdvantage.serialTime]
+    (((CognitiveAdvantage.advantage (CognitiveAdvantage.serialTime 8 1 4 1) (CognitiveAdvantage.serialTime 5 1 4 1)) = ((3 : ℝ) / (2.25 : ℝ))) ∧ (((3 : ℝ) / (2.25 : ℝ)) = ((4 : ℝ) / (3 : ℝ)))) := by norm_num [CognitiveAdvantage.advantage, CognitiveAdvantage.serialTime]
 
 theorem timeSavingDefinition (a i : ℝ) :
-    (((MentalAdvantage.advantage a i) = ((a) / (i)))) := by rfl
+    (((CognitiveAdvantage.advantage a i) = ((a) / (i)))) := by rfl
 
-theorem differentialWork (a : ℝ → Reading .mental .coordinate) (E : Reading .mental .effort) (t dt : ℝ) :
+theorem differentialWork (a : ℝ → Reading .cognitive .coordinate) (E : Reading .cognitive .effort) (t dt : ℝ) :
     ((((E.value) * ((flow a t).value * dt)) = (((E.value) * ((flow a t).value)) * (dt)))) := by ring
 
-theorem jointBalance (t a b ab : ℝ) (ht : 0 < t) (ha : 0 < a) (hb : 0 < b) (hab : 0 < ab) (product : MentalAdvantage.advantage t ab = MentalAdvantage.advantage t a * MentalAdvantage.advantage t b) :
-    ((((t) * (ab)) = ((a) * (b)))) := by exact (MentalAdvantage.joint_advantage_eq_product t a b ab ht ha hb hab).mp product
+theorem jointBalance (t a b ab : ℝ) (ht : 0 < t) (ha : 0 < a) (hb : 0 < b) (hab : 0 < ab) (product : CognitiveAdvantage.advantage t ab = CognitiveAdvantage.advantage t a * CognitiveAdvantage.advantage t b) :
+    ((((t) * (ab)) = ((a) * (b)))) := by exact (CognitiveAdvantage.joint_advantage_eq_product t a b ab ht ha hb hab).mp product
 
-theorem transferTie (x y d e c b : ℝ) (hc : 0 < c) (hb : 0 < b) (he : 0 < e) (tie : MentalAdvantage.serialTime x (y+e) c b = MentalAdvantage.serialTime (x+d) y c b) :
-    ((((c) / (b)) = ((d) / (e)))) := by exact (MentalAdvantage.inherited_rankings x y d e c b hc hb he).2.1.mp tie
+theorem transferTie (x y d e c b : ℝ) (hc : 0 < c) (hb : 0 < b) (he : 0 < e) (tie : CognitiveAdvantage.serialTime x (y+e) c b = CognitiveAdvantage.serialTime (x+d) y c b) :
+    ((((c) / (b)) = ((d) / (e)))) := by exact (CognitiveAdvantage.inherited_rankings x y d e c b hc hb he).2.1.mp tie
 
-theorem integratedPower (task : MentalSystem.Task S) (run : MentalSystem.Trajectory S) (s t : ℝ) :
-    (((MentalSystem.work task run s t) = (∫ u in s..t, MentalSystem.power task run u))) := by rfl
+theorem integratedPower (task : CognitiveSystem.Task S) (run : CognitiveSystem.Trajectory S) (s t : ℝ) :
+    (((CognitiveSystem.work task run s t) = (∫ u in s..t, CognitiveSystem.power task run u))) := by rfl
 
-theorem derivativePower (task : MentalSystem.Task S) (run : MentalSystem.Trajectory S) (s t : ℝ) (h : Continuous (MentalSystem.power task run)) :
-    (((deriv (MentalSystem.work task run s) t) = (MentalSystem.power task run t))) := by exact (MentalSystem.work_has_derivative_power task run s t h).deriv
+theorem derivativePower (task : CognitiveSystem.Task S) (run : CognitiveSystem.Trajectory S) (s t : ℝ) (h : Continuous (CognitiveSystem.power task run)) :
+    (((deriv (CognitiveSystem.work task run s) t) = (CognitiveSystem.power task run t))) := by exact (CognitiveSystem.work_has_derivative_power task run s t h).deriv
 
-theorem coordinateWork (task : MentalSystem.Task S) (run : MentalSystem.Trajectory S) (s t : ℝ) (E : ℝ → ℝ) (hE : Continuous E) (ha : Differentiable ℝ (task.inputPosition ∘ run.state)) (hm : ∀ u, run.effort u = E (task.inputPosition (run.state u))) (hp : IntervalIntegrable (MentalSystem.power task run) MeasureTheory.volume s t) :
-    (((MentalSystem.work task run s t) = (∫ z in task.inputPosition (run.state s)..task.inputPosition (run.state t), E z))) := by exact MentalSystem.work_eq_arc_integral task run E s t hE ha hm hp
+theorem coordinateWork (task : CognitiveSystem.Task S) (run : CognitiveSystem.Trajectory S) (s t : ℝ) (E : ℝ → ℝ) (hE : Continuous E) (ha : Differentiable ℝ (task.inputPosition ∘ run.state)) (hm : ∀ u, run.effort u = E (task.inputPosition (run.state u))) (hp : IntervalIntegrable (CognitiveSystem.power task run) MeasureTheory.volume s t) :
+    (((CognitiveSystem.work task run s t) = (∫ z in task.inputPosition (run.state s)..task.inputPosition (run.state t), E z))) := by exact CognitiveSystem.work_eq_arc_integral task run E s t hE ha hm hp
 
-theorem finiteStepWork (task : MentalSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) :
-    (((MentalSystem.discreteWork task states E n) = (∑ i ∈ Finset.range n, E i * (task.inputPosition (states (i+1)) - task.inputPosition (states i))))) := by rfl
+theorem finiteStepWork (task : CognitiveSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) :
+    (((CognitiveSystem.discreteWork task states E n) = (∑ i ∈ Finset.range n, E i * (task.inputPosition (states (i+1)) - task.inputPosition (states i))))) := by rfl
 
 theorem linearSourcePremise (L F J r u : ℝ) (source : L = r*(F*(1-u/J))) :
     (((L) = (((r) * (F)) * ((1 : ℝ) - ((u) / (J)))))) := by linear_combination source
@@ -304,25 +304,25 @@ theorem loadWorkElectrical (l : Reading .electrical .effort) (q : Reading .elect
     ((((constantWork l q).value) = ((l.value) * (q.value)))) := by rfl
 
 theorem costFactor (B A : ℝ) :
-    (((MentalAdvantage.advantage B A) = ((B) / (A)))) := by rfl
+    (((CognitiveAdvantage.advantage B A) = ((B) / (A)))) := by rfl
 
 theorem costChain (B I A : ℝ) (hi : 0 < I) :
-    ((((MentalAdvantage.advantage B I) * (MentalAdvantage.advantage I A)) = (MentalAdvantage.advantage B A))) := by exact MentalAdvantage.conditional_advantages_compose B I A hi
+    ((((CognitiveAdvantage.advantage B I) * (CognitiveAdvantage.advantage I A)) = (CognitiveAdvantage.advantage B A))) := by exact CognitiveAdvantage.conditional_advantages_compose B I A hi
 
 theorem throughputGain (T U N : ℝ) (ht : 0 < T) (hu : 0 < U) (hn : 0 < N) :
-    (((MentalAdvantage.advantage (T/N) (U/N)) = (((T) / (N)) / ((U) / (N)))) ∧ ((((T) / (N)) / ((U) / (N))) = (((N) / (U)) / ((N) / (T))))) := by exact ⟨rfl, MentalAdvantage.time_advantage_eq_rate_gain N T U hn ht hu⟩
+    (((CognitiveAdvantage.advantage (T/N) (U/N)) = (((T) / (N)) / ((U) / (N)))) ∧ ((((T) / (N)) / ((U) / (N))) = (((N) / (U)) / ((N) / (T))))) := by exact ⟨rfl, CognitiveAdvantage.time_advantage_eq_rate_gain N T U hn ht hu⟩
 
 theorem serialDefinition (x y c b : ℝ) :
-    (((MentalAdvantage.serialTime x y c b) = (((x) / (c)) + ((y) / (b))))) := by rfl
+    (((CognitiveAdvantage.serialTime x y c b) = (((x) / (c)) + ((y) / (b))))) := by rfl
 
 theorem serialDifference (x y d e c b : ℝ) :
-    ((((MentalAdvantage.serialTime x (y+e) c b) - (MentalAdvantage.serialTime (x+d) y c b)) = (((e) / (b)) - ((d) / (c))))) := by exact MentalAdvantage.inherited_gap ..
+    ((((CognitiveAdvantage.serialTime x (y+e) c b) - (CognitiveAdvantage.serialTime (x+d) y c b)) = (((e) / (b)) - ((d) / (c))))) := by exact CognitiveAdvantage.inherited_gap ..
 
 theorem equalInitialTime :
-    (((MentalAdvantage.advantage (MentalAdvantage.serialTime 8 1 1 1) (MentalAdvantage.serialTime 2 4 1 1)) = ((3 : ℝ) / (2 : ℝ)))) := by exact MentalAdvantage.equal_initial_advantage_opposite_transfer.1
+    (((CognitiveAdvantage.advantage (CognitiveAdvantage.serialTime 8 1 1 1) (CognitiveAdvantage.serialTime 2 4 1 1)) = ((3 : ℝ) / (2 : ℝ)))) := by exact CognitiveAdvantage.equal_initial_advantage_opposite_transfer.1
 
 theorem meanPowerIdentity (E N T : ℝ) (hn : 0 < N) :
-    (((((E) / (N)) * ((N) / (T))) = ((E) / (T)))) := by exact MentalAdvantage.average_power_from_task_flow E N T hn
+    (((((E) / (N)) * ((N) / (T))) = ((E) / (T)))) := by exact CognitiveAdvantage.average_power_from_task_flow E N T hn
 
 theorem sourceResistance (V J : ℝ) :
     (((V/J) = ((V) / (J)))) := by rfl
@@ -460,13 +460,13 @@ theorem strictRecovery (n s A : ℝ) (recovered : A-n*s < 0) :
     ((((n) * (s)) > (A))) := by linarith
 
 theorem forwardFlow (l f j q r i v : ℝ) (hf : 0 < f) (hj : 0 < j) (hr : 0 < r) (hl : l < r*f) (source : l = r*(f*(1-i/j))) (port : v = i/r) :
-    (((v) > (0 : ℝ))) := by exact (MentalAdvantage.transmission_time_from_ports l f j q r i v hf hj hr hl source port).1
+    (((v) > (0 : ℝ))) := by exact (CognitiveAdvantage.transmission_time_from_ports l f j q r i v hf hj hr hl source port).1
 
 theorem savingAboveOne (B A : ℝ) (ha : 0 < A) (saved : A < B) :
-    (((MentalAdvantage.advantage B A) > (1 : ℝ))) := by exact (MentalAdvantage.advantage_iff_saving B A ha).mpr saved
+    (((CognitiveAdvantage.advantage B A) > (1 : ℝ))) := by exact (CognitiveAdvantage.advantage_iff_saving B A ha).mpr saved
 
-theorem lowerCost (B A : ℝ) (ha : 0 < A) (gain : 1 < MentalAdvantage.advantage B A) :
-    (((A) < (B))) := by exact (MentalAdvantage.advantage_iff_saving B A ha).mp gain
+theorem lowerCost (B A : ℝ) (ha : 0 < A) (gain : 1 < CognitiveAdvantage.advantage B A) :
+    (((A) < (B))) := by exact (CognitiveAdvantage.advantage_iff_saving B A ha).mp gain
 
 theorem positiveRateProduct (b c : ℝ) (hb : 0 < b) (hp : 0 < c) :
     ((((b) * (c)) > (0 : ℝ))) := by exact mul_pos hb hp
@@ -475,10 +475,10 @@ theorem positiveTrafficProduct (b e : ℝ) (hb : 0 < b) (hp : 0 < e) :
     ((((b) * (e)) > (0 : ℝ))) := by exact mul_pos hb hp
 
 theorem belowThresholdGain (x y d e w s b : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hw : 0 < w) (hs : 0 < s) (hb : 0 < b) (he : 0 < e) (low : w/b < d/e) (high : d/e < s/b) :
-    (((MentalAdvantage.advantage (MentalAdvantage.serialTime (x+d) y w b) (MentalAdvantage.serialTime x (y+e) w b)) > (1 : ℝ))) := by exact (MentalAdvantage.inherited_advantage_crosses_one x y d e w s b hx hy hw hs hb he low high).1
+    (((CognitiveAdvantage.advantage (CognitiveAdvantage.serialTime (x+d) y w b) (CognitiveAdvantage.serialTime x (y+e) w b)) > (1 : ℝ))) := by exact (CognitiveAdvantage.inherited_advantage_crosses_one x y d e w s b hx hy hw hs hb he low high).1
 
 theorem aboveThresholdGain (x y d e w s b : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hw : 0 < w) (hs : 0 < s) (hb : 0 < b) (he : 0 < e) (low : w/b < d/e) (high : d/e < s/b) :
-    (((MentalAdvantage.advantage (MentalAdvantage.serialTime (x+d) y s b) (MentalAdvantage.serialTime x (y+e) s b)) < (1 : ℝ))) := by exact (MentalAdvantage.inherited_advantage_crosses_one x y d e w s b hx hy hw hs hb he low high).2
+    (((CognitiveAdvantage.advantage (CognitiveAdvantage.serialTime (x+d) y s b) (CognitiveAdvantage.serialTime x (y+e) s b)) < (1 : ℝ))) := by exact (CognitiveAdvantage.inherited_advantage_crosses_one x y d e w s b hx hy hw hs hb he low high).2
 
 theorem workAll :
     (((PublishedData.koskiAll) = ((3 : ℚ) / (4 : ℚ)))) := by norm_num [PublishedData.koskiAll]
@@ -550,12 +550,12 @@ theorem standardHarnessGain (r : PublishedData.FreehandRow) :
     (((AIEvidence.standardGain r) = ((AIEvidence.freehandTime r) / (AIEvidence.standardTime r)))) := by rfl
 
 theorem harnessTimePenalty (reference standard : ℝ) :
-    ((((100 : ℝ) * (((standard) / (reference)) - (1 : ℝ))) = ((100 : ℝ) * (((1 : ℝ) / (MentalAdvantage.advantage reference standard)) - (1 : ℝ))))) := by rw [MentalAdvantage.advantage, one_div, inv_div]
+    ((((100 : ℝ) * (((standard) / (reference)) - (1 : ℝ))) = ((100 : ℝ) * (((1 : ℝ) / (CognitiveAdvantage.advantage reference standard)) - (1 : ℝ))))) := by rw [CognitiveAdvantage.advantage, one_div, inv_div]
 
-theorem equalMentalWork (E0 E1 : Reading .mental .effort) (a b : Reading .mental .coordinate) (same : constantWork E0 a = constantWork E1 b) :
+theorem equalCognitiveWork (E0 E1 : Reading .cognitive .effort) (a b : Reading .cognitive .coordinate) (same : constantWork E0 a = constantWork E1 b) :
     ((((E0.value) * (a.value)) = ((E1.value) * (b.value)))) := by exact congrArg Reading.value same
 
-theorem equalWorkGain (E0 E1 : Reading .mental .effort) (a b : Reading .mental .coordinate) (hE : 0 < E1.value) (ha : 0 < a.value) (same : constantWork E0 a = constantWork E1 b) :
+theorem equalWorkGain (E0 E1 : Reading .cognitive .effort) (a b : Reading .cognitive .coordinate) (hE : 0 < E1.value) (ha : 0 < a.value) (same : constantWork E0 a = constantWork E1 b) :
     ((((effortGain E0 E1 hE).value) = ((E0.value) / (E1.value))) ∧ (((E0.value) / (E1.value)) = ((b.value) / (a.value)))) := by exact ⟨rfl, effort_ratio_of_equal_work E0 E1 a b hE ha same⟩
 
 theorem liftDisplacement (a b : Reading .linear .coordinate) :
@@ -588,34 +588,34 @@ theorem liftRateChange (f g : Reading .linear .effort) (v u : Reading .linear .f
 theorem liftDurationChange (a b : Reading .linear .coordinate) (s t : ℝ) (ha : 0 < a.value) (hb : 0 < b.value) (hs : 0 < s) (ht : 0 < t) :
     ((((t) / (s)) = (((b.value) / (a.value)) * (((meanFlow a s).value) / ((meanFlow b t).value))))) := by exact duration_change a b s t ha hb hs ht
 
-theorem taskDisplacement (a b : Reading .mental .coordinate) :
+theorem taskDisplacement (a b : Reading .cognitive .coordinate) :
     ((((displacement a b).value) = ((b.value) - (a.value)))) := by rfl
 
-theorem taskMeanVelocity (a : Reading .mental .coordinate) (t : ℝ) (_ht : 0 < t) :
+theorem taskMeanVelocity (a : Reading .cognitive .coordinate) (t : ℝ) (_ht : 0 < t) :
     ((((meanFlow a t).value) = ((a.value) / (t)))) := by rfl
 
-theorem taskVelocity (q : ℝ → Reading .mental .coordinate) (t : ℝ) (_hq : DifferentiableAt ℝ (fun u => (q u).value) t) :
+theorem taskVelocity (q : ℝ → Reading .cognitive .coordinate) (t : ℝ) (_hq : DifferentiableAt ℝ (fun u => (q u).value) t) :
     ((((flow q t).value) = ((flow q t).value)) ∧ (((flow q t).value) = (deriv (fun u => (q u).value) t))) := by exact ⟨rfl, rfl⟩
 
-theorem taskAcceleration (q : ℝ → Reading .mental .coordinate) (t : ℝ) (_hq : Differentiable ℝ (fun u => (q u).value)) (_hv : DifferentiableAt ℝ (fun u => (flow q u).value) t) :
+theorem taskAcceleration (q : ℝ → Reading .cognitive .coordinate) (t : ℝ) (_hq : Differentiable ℝ (fun u => (q u).value)) (_hv : DifferentiableAt ℝ (fun u => (flow q u).value) t) :
     ((((acceleration q t).value) = (deriv (fun u => (flow q u).value) t)) ∧ ((deriv (fun u => (flow q u).value) t) = (deriv (deriv (fun u => (q u).value)) t))) := by exact ⟨rfl, rfl⟩
 
-theorem taskFixedWork (f : Reading .mental .effort) (q : ℝ → Reading .mental .coordinate) (s t : ℝ) (hq : Differentiable ℝ (fun u => (q u).value)) (hi : IntervalIntegrable (fun u => (portPower f (flow q u)).value) MeasureTheory.volume s t) :
+theorem taskFixedWork (f : Reading .cognitive .effort) (q : ℝ → Reading .cognitive .coordinate) (s t : ℝ) (hq : Differentiable ℝ (fun u => (q u).value)) (hi : IntervalIntegrable (fun u => (portPower f (flow q u)).value) MeasureTheory.volume s t) :
     ((((pathWork (fun _ => f) q s t).value) = ((f.value) * ((displacement (q s) (q t)).value)))) := by exact fixed_path_work q f s t hq hi
 
-theorem taskInstantPower (f : Reading .mental .effort) (v : Reading .mental .flow) :
+theorem taskInstantPower (f : Reading .cognitive .effort) (v : Reading .cognitive .flow) :
     ((((portPower f v).value) = ((f.value) * (v.value)))) := by rfl
 
-theorem taskMeanPower (f : Reading .mental .effort) (a : Reading .mental .coordinate) (t : ℝ) (_ht : 0 < t) :
+theorem taskMeanPower (f : Reading .cognitive .effort) (a : Reading .cognitive .coordinate) (t : ℝ) (_ht : 0 < t) :
     ((((meanPower (constantWork f a) t).value) = (((constantWork f a).value) / (t))) ∧ ((((constantWork f a).value) / (t)) = ((f.value) * ((meanFlow a t).value)))) := by exact ⟨rfl, congrArg Reading.value (constant_mean_power f a t)⟩
 
-theorem taskRate (f : Reading .mental .effort) (v : Reading .mental .flow) (hf : 0 < f.value) :
+theorem taskRate (f : Reading .cognitive .effort) (v : Reading .cognitive .flow) (hf : 0 < f.value) :
     (((v.value) = (((portPower f v).value) / (f.value)))) := by exact rate_from_power f v hf
 
-theorem taskRateChange (f g : Reading .mental .effort) (v u : Reading .mental .flow) (hf : 0 < f.value) (hg : 0 < g.value) (hv : 0 < v.value) :
+theorem taskRateChange (f g : Reading .cognitive .effort) (v u : Reading .cognitive .flow) (hf : 0 < f.value) (hg : 0 < g.value) (hv : 0 < v.value) :
     ((((u.value) / (v.value)) = ((((portPower g u).value) / ((portPower f v).value)) * ((f.value) / (g.value))))) := by exact rate_change f g v u hf hg hv
 
-theorem taskDurationChange (a b : Reading .mental .coordinate) (s t : ℝ) (ha : 0 < a.value) (hb : 0 < b.value) (hs : 0 < s) (ht : 0 < t) :
+theorem taskDurationChange (a b : Reading .cognitive .coordinate) (s t : ℝ) (ha : 0 < a.value) (hb : 0 < b.value) (hs : 0 < s) (ht : 0 < t) :
     ((((t) / (s)) = (((b.value) / (a.value)) * (((meanFlow a s).value) / ((meanFlow b t).value))))) := by exact duration_change a b s t ha hb hs ht
 
 theorem liftDifferential (q : ℝ → Reading .linear .coordinate) (f : Reading .linear .effort) (t dt : ℝ) :
@@ -636,7 +636,7 @@ theorem forceOutput (o i : Reading .linear .effort) (hi : 0 < i.value) :
 theorem voltageOutput (o i : Reading .electrical .effort) (hi : 0 < i.value) :
     (((o.value) = (((effortGain o i hi).value) * (i.value)))) := by exact output_effort o i hi
 
-theorem mentalOutput (o i : Reading .mental .effort) (hi : 0 < i.value) :
+theorem cognitiveOutput (o i : Reading .cognitive .effort) (hi : 0 < i.value) :
     (((o.value) = (((effortGain o i hi).value) * (i.value)))) := by exact output_effort o i hi
 
 theorem liftTransfer :
@@ -645,8 +645,8 @@ theorem liftTransfer :
 theorem transformerTransfer :
     ((((workAtMeanPower (portPower transformerPort.inputEffort transformerPort.inputMotion) 1).value) = ((workAtMeanPower (portPower transformerPort.outputEffort transformerPort.outputMotion) 1).value)) ∧ (((workAtMeanPower (portPower transformerPort.outputEffort transformerPort.outputMotion) 1).value) = (100 : ℝ))) := by exact ⟨congrArg Reading.value (balanced_interval transformerPort 1), by norm_num [workAtMeanPower, portPower, transformerPort]⟩
 
-theorem mentalTransfer :
-    (((MentalSystem.sortWork MentalSystem.pairwise (fun _ => sortingPort.inputEffort.value)) = (MentalSystem.sortWork MentalSystem.direct (fun _ => sortingPort.outputEffort.value))) ∧ ((MentalSystem.sortWork MentalSystem.direct (fun _ => sortingPort.outputEffort.value)) = (100 : ℝ))) := by exact ⟨sortBalance.1.symm, sortBalance.1.trans sortBalance.2⟩
+theorem cognitiveTransfer :
+    (((CognitiveSystem.sortWork CognitiveSystem.pairwise (fun _ => sortingPort.inputEffort.value)) = (CognitiveSystem.sortWork CognitiveSystem.direct (fun _ => sortingPort.outputEffort.value))) ∧ ((CognitiveSystem.sortWork CognitiveSystem.direct (fun _ => sortingPort.outputEffort.value)) = (100 : ℝ))) := by exact ⟨sortBalance.1.symm, sortBalance.1.trans sortBalance.2⟩
 
 theorem localResistanceLaw (rho L A : ℝ) (_ha : 0 < A) :
     (((LearningBridge.localResistance rho L A) = (((rho) * (L)) / (A)))) := by rfl
@@ -654,22 +654,22 @@ theorem localResistanceLaw (rho L A : ℝ) (_ha : 0 < A) :
 theorem localResistanceChange (rho l0 l1 a0 a1 : ℝ) (hr : 0 < rho) (hl : 0 < l1) (ha : 0 < a0) (shorter : l1 < l0) (wider : a0 < a1) :
     (((LearningBridge.localResistance rho l1 a1) < (LearningBridge.localResistance rho l0 a0))) := by exact LearningBridge.shorter_wider rho l0 l1 a0 a1 hr hl ha shorter wider
 
-theorem abstractionGain (ref old new : Reading .mental .effort) (hr : 0 < ref.value) (ho : 0 < old.value) (hn : 0 < new.value) :
+theorem abstractionGain (ref old new : Reading .cognitive .effort) (hr : 0 < ref.value) (ho : 0 < old.value) (hn : 0 < new.value) :
     ((((new.value) < (old.value))) → ((((effortGain ref new hn).value) > ((effortGain ref old ho).value)))) := by exact fun h => gain_increases_at_fixed_output ref old new hr ho hn h
 
-theorem mentalTaskCapacity (b : Reading .mental .work) (ref e : Reading .mental .effort) (a : Reading .mental .coordinate) (hr : 0 < ref.value) (he : 0 < e.value) (ha : 0 < a.value) :
+theorem cognitiveTaskCapacity (b : Reading .cognitive .work) (ref e : Reading .cognitive .effort) (a : Reading .cognitive .coordinate) (hr : 0 < ref.value) (he : 0 < e.value) (ha : 0 < a.value) :
     (((taskCapacity b (constantWork e a)) = ((b.value) / ((constantWork e a).value))) ∧ (((b.value) / ((constantWork e a).value)) = ((b.value) / ((e.value) * (a.value)))) ∧ (((b.value) / ((e.value) * (a.value))) = (((b.value) * ((effortGain ref e he).value)) / ((ref.value) * (a.value))))) := by exact ⟨rfl, rfl, capacity_from_gain b ref e a hr he ha⟩
 
-theorem mentalWorkAndPower (a : ℝ → Reading .mental .coordinate) (E : ℝ → Reading .mental .effort) (s t : ℝ) :
-    ((((pathWork E a s t).value) = (∫ u in s..t, (E u).value * deriv (fun z => (a z).value) u))) ∧ ((((portPower (E t) (flow a t)).value) = (((E t).value) * (deriv (fun z => (a z).value) t)))) := by exact ⟨mentalWork a E s t, mentalPower a (E t) t⟩
+theorem cognitiveWorkAndPower (a : ℝ → Reading .cognitive .coordinate) (E : ℝ → Reading .cognitive .effort) (s t : ℝ) :
+    ((((pathWork E a s t).value) = (∫ u in s..t, (E u).value * deriv (fun z => (a z).value) u))) ∧ ((((portPower (E t) (flow a t)).value) = (((E t).value) * (deriv (fun z => (a z).value) t)))) := by exact ⟨cognitiveWork a E s t, cognitivePower a (E t) t⟩
 
 theorem liftEffortFromPower (f : Reading .linear .effort) (v : Reading .linear .flow) (hv : 0 < v.value) :
     (((f.value) = (((portPower f v).value) / (v.value)))) := by exact effort_from_power f v hv
 
-theorem mentalEffortFromPower (e : Reading .mental .effort) (v : Reading .mental .flow) (hv : 0 < v.value) :
+theorem cognitiveEffortFromPower (e : Reading .cognitive .effort) (v : Reading .cognitive .flow) (hv : 0 < v.value) :
     (((e.value) = (((portPower e v).value) / (v.value)))) := by exact effort_from_power e v hv
 
-theorem equalPowerPrediction (ref f g : Reading .mental .effort) (a b : Reading .mental .coordinate) (s t : ℝ) (hr : 0 < ref.value) (hf : 0 < f.value) (hg : 0 < g.value) (ha : 0 < a.value) (_hb : 0 < b.value) (hs : 0 < s) (_ht : 0 < t) (hp : meanPower (constantWork f a) s = meanPower (constantWork g b) t) :
+theorem equalPowerPrediction (ref f g : Reading .cognitive .effort) (a b : Reading .cognitive .coordinate) (s t : ℝ) (hr : 0 < ref.value) (hf : 0 < f.value) (hg : 0 < g.value) (ha : 0 < a.value) (_hb : 0 < b.value) (hs : 0 < s) (_ht : 0 < t) (hp : meanPower (constantWork f a) s = meanPower (constantWork g b) t) :
     ((((((meanFlow b t).value) > ((meanFlow a s).value))) → (((g.value) < (f.value)))) ∧ ((((g.value) < (f.value))) → ((((effortGain ref g hg).value) > ((effortGain ref f hf).value))))) := by exact ⟨less_effort_at_equal_mean_power f g a b s t ha hs hg hp, gain_increases_at_fixed_output ref f g hr hf hg⟩
 
 theorem drumRate (load stall : Reading .rotary .effort) (free : Reading .rotary .flow) (r : ℝ) :
@@ -691,33 +691,33 @@ theorem roundSpanLaw (load : ℕ → ℕ) (rounds C S : ℕ) (hc : 0 < C) (cap :
     (((roundAdvance rounds) ≥ (max (((roundWork load rounds).value) / ((C : ℝ))) ((S : ℝ))))) := by rw [round_advance]; exact work_span_laws load rounds C S hc cap slot later
 
 theorem roundPowerBound (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C) (t : ℝ) (ht : 0 < t) :
-    ((((meanPower (roundWork load rounds) t).value) = (((roundWork load rounds).value) / (t))) ∧ ((((roundWork load rounds).value) / (t)) ≤ (((C : ℝ)) * ((meanFlow (d := .mental) ⟨rounds⟩ t).value)))) := by exact ⟨rfl, round_throughput load rounds C cap t ht⟩
+    ((((meanPower (roundWork load rounds) t).value) = (((roundWork load rounds).value) / (t))) ∧ ((((roundWork load rounds).value) / (t)) ≤ (((C : ℝ)) * ((meanFlow (d := .cognitive) ⟨rounds⟩ t).value)))) := by exact ⟨rfl, round_throughput load rounds C cap t ht⟩
 
 theorem roundTimeBound (load : ℕ → ℕ) (rounds C S : ℕ) (hc : 0 < C) (cap : ∀ i < rounds, load i ≤ C) (slot : Fin S → Fin rounds) (later : StrictMono slot) (τ : ℝ) (hτ : 0 < τ) :
     (((τ * rounds) = ((τ) * (roundAdvance rounds))) ∧ (((τ) * (roundAdvance rounds)) ≥ ((τ) * (max (((roundWork load rounds).value) / ((C : ℝ))) ((S : ℝ)))))) := by rw [round_advance]; exact ⟨rfl, mul_le_mul_of_nonneg_left (work_span_laws load rounds C S hc cap slot later) hτ.le⟩
 
-theorem boundedMentalWork (task : MentalSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) (limit : ℝ) (forward : ∀ i < n, 0 ≤ MentalSystem.advance task (states i) (states (i+1))) (cap : ∀ i < n, E i ≤ limit) :
-    (((MentalSystem.discreteWork task states E n) = (∑ i ∈ Finset.range n, E i * MentalSystem.advance task (states i) (states (i+1)))) ∧ ((∑ i ∈ Finset.range n, E i * MentalSystem.advance task (states i) (states (i+1))) ≤ ((limit) * (MentalSystem.advance task (states 0) (states n))))) := by exact ⟨rfl, MentalSystem.bounded_effort_work task states E n limit forward cap⟩
+theorem boundedCognitiveWork (task : CognitiveSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) (limit : ℝ) (forward : ∀ i < n, 0 ≤ CognitiveSystem.advance task (states i) (states (i+1))) (cap : ∀ i < n, E i ≤ limit) :
+    (((CognitiveSystem.discreteWork task states E n) = (∑ i ∈ Finset.range n, E i * CognitiveSystem.advance task (states i) (states (i+1)))) ∧ ((∑ i ∈ Finset.range n, E i * CognitiveSystem.advance task (states i) (states (i+1))) ≤ ((limit) * (CognitiveSystem.advance task (states 0) (states n))))) := by exact ⟨rfl, CognitiveSystem.bounded_effort_work task states E n limit forward cap⟩
 
-theorem boundedMentalTravel (task : MentalSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) (limit : ℝ) (pos : 0 < limit) (forward : ∀ i < n, 0 ≤ MentalSystem.advance task (states i) (states (i+1))) (cap : ∀ i < n, E i ≤ limit) :
-    (((MentalSystem.advance task (states 0) (states n)) ≥ ((MentalSystem.discreteWork task states E n) / (limit)))) := by exact MentalSystem.travel_at_bounded_effort task states E n limit pos forward cap
+theorem boundedCognitiveTravel (task : CognitiveSystem.Task S) (states : ℕ → S) (E : ℕ → ℝ) (n : ℕ) (limit : ℝ) (pos : 0 < limit) (forward : ∀ i < n, 0 ≤ CognitiveSystem.advance task (states i) (states (i+1))) (cap : ∀ i < n, E i ≤ limit) :
+    (((CognitiveSystem.advance task (states 0) (states n)) ≥ ((CognitiveSystem.discreteWork task states E n) / (limit)))) := by exact CognitiveSystem.travel_at_bounded_effort task states E n limit pos forward cap
 
-theorem processorTime (cycles : Reading .mental .coordinate) (n t : ℝ) (hc : 0 < cycles.value) (hn : 0 < n) (ht : 0 < t) :
+theorem processorTime (cycles : Reading .cognitive .coordinate) (n t : ℝ) (hc : 0 < cycles.value) (hn : 0 < n) (ht : 0 < t) :
     (((t) = ((cycles.value) / ((meanFlow cycles t).value))) ∧ (((cycles.value) / ((meanFlow cycles t).value)) = (((n) * (cycles.value / n)) / ((meanFlow cycles t).value)))) := by exact cpu_time cycles n t hc hn ht
 
-theorem amdahlGain (a : Reading .mental .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
-    (((MentalAdvantage.advantage (rest + old) (rest + new)) = ((rest + old) / (rest + new))) ∧ (((rest + old) / (rest + new)) = ((1 : ℝ) / (((1 : ℝ) - (old / (rest + old))) + ((old / (rest + old)) / (k)))))) := by exact ⟨rfl, amdahl a old new rest k ha ho hn hr hk faster⟩
+theorem amdahlGain (a : Reading .cognitive .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
+    (((CognitiveAdvantage.advantage (rest + old) (rest + new)) = ((rest + old) / (rest + new))) ∧ (((rest + old) / (rest + new)) = ((1 : ℝ) / (((1 : ℝ) - (old / (rest + old))) + ((old / (rest + old)) / (k)))))) := by exact ⟨rfl, amdahl a old new rest k ha ho hn hr hk faster⟩
 
 theorem amdahlCeiling (old new rest : ℝ) (ho : 0 < old) (hn : 0 < new) (hr : 0 < rest) :
-    (((MentalAdvantage.advantage (rest + old) (rest + new)) < ((1 : ℝ) / ((1 : ℝ) - (old / (rest + old)))))) := by exact unchanged_time_ceiling old new rest ho hn hr
+    (((CognitiveAdvantage.advantage (rest + old) (rest + new)) < ((1 : ℝ) / ((1 : ℝ) - (old / (rest + old)))))) := by exact unchanged_time_ceiling old new rest ho hn hr
 
-theorem rooflineBound (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C) (t peak : ℝ) (ht : 0 < t) (compute : (C : ℝ) * (meanFlow (d := .mental) ⟨rounds⟩ t).value ≤ peak) (bytes : Demand .bytes) (bandwidth : Supply .bytes) (hb : 0 < bytes.perOutput) (traffic : bytes.perOutput / t ≤ bandwidth.perSecond) :
+theorem rooflineBound (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C) (t peak : ℝ) (ht : 0 < t) (compute : (C : ℝ) * (meanFlow (d := .cognitive) ⟨rounds⟩ t).value ≤ peak) (bytes : Demand .bytes) (bandwidth : Supply .bytes) (hb : 0 < bytes.perOutput) (traffic : bytes.perOutput / t ≤ bandwidth.perSecond) :
     ((((meanPower (roundWork load rounds) t).value) ≤ (min (peak) ((bandwidth.perSecond) * ((roundWork load rounds).value / bytes.perOutput))))) := by exact roofline load rounds C cap t peak ht compute bytes bandwidth hb traffic
 
 theorem brentBound (load : ℕ → ℕ) (S C : ℕ) (hc : 0 < C) (active : ∀ i < S, 0 < load i) :
     (((roundAdvance (batchStart load C S)) ≤ (((S : ℝ)) + ((((roundWork load S).value) - ((S : ℝ))) / ((C : ℝ)))))) := by rw [round_advance]; exact brent_batches load S C hc active
 
-theorem amdahlTime (a : Reading .mental .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
+theorem amdahlTime (a : Reading .cognitive .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
     (((rest + new) = ((((1 : ℝ) - (old / (rest + old))) * (rest + old)) + (((old / (rest + old)) * (rest + old)) / (k))))) := by exact amdahl_time a old new rest k ha ho hn hr hk faster
 
 theorem trafficCeiling (load : ℕ → ℕ) (rounds : ℕ) (t : ℝ) (ht : 0 < t) (bytes : Demand .bytes) (bandwidth : Supply .bytes) (hb : 0 < bytes.perOutput) (traffic : bytes.perOutput / t ≤ bandwidth.perSecond) :
@@ -735,25 +735,25 @@ theorem spanDisplacement (rounds S : ℕ) (slot : Fin S → Fin rounds) (later :
 theorem parallelSpanTime (rounds S : ℕ) (slot : Fin S → Fin rounds) (later : StrictMono slot) :
     ((((rounds : ℝ)) ≥ ((S : ℝ)))) := by simpa only [round_advance] using spanDisplacement rounds S slot later
 
-theorem mentalBatchLimit (load : ℕ → ℕ) (S C : ℕ) (hc : 0 < C) (active : ∀ i < S, 0 < load i) :
+theorem cognitiveBatchLimit (load : ℕ → ℕ) (S C : ℕ) (hc : 0 < C) (active : ∀ i < S, 0 < load i) :
     (((roundAdvance (batchStart load C S)) ≤ (((S : ℝ)) + ((((roundWork load S).value) - ((S : ℝ))) / ((C : ℝ)))))) := by exact brentBound load S C hc active
 
 theorem parallelBatchTime (load : ℕ → ℕ) (S C : ℕ) (hc : 0 < C) (active : ∀ i < S, 0 < load i) :
-    ((((batchStart load C S : ℝ)) ≤ (((S : ℝ)) + ((((roundWork load S).value) - ((S : ℝ))) / ((C : ℝ)))))) := by simpa only [round_advance] using mentalBatchLimit load S C hc active
+    ((((batchStart load C S : ℝ)) ≤ (((S : ℝ)) + ((((roundWork load S).value) - ((S : ℝ))) / ((C : ℝ)))))) := by simpa only [round_advance] using cognitiveBatchLimit load S C hc active
 
-theorem mentalRunTime (cycles : Reading .mental .coordinate) (n t : ℝ) (hc : 0 < cycles.value) (hn : 0 < n) (ht : 0 < t) :
+theorem cognitiveRunTime (cycles : Reading .cognitive .coordinate) (n t : ℝ) (hc : 0 < cycles.value) (hn : 0 < n) (ht : 0 < t) :
     (((t) = ((cycles.value) / ((meanFlow cycles t).value)))) := by exact (processorTime cycles n t hc hn ht).1
 
-theorem cpuRunTime (cycles : Reading .mental .coordinate) (n t : ℝ) (hc : 0 < cycles.value) (hn : 0 < n) (ht : 0 < t) :
-    (((t) = (((n) * (cycles.value / n)) / ((meanFlow cycles t).value)))) := by exact (mentalRunTime cycles n t hc hn ht).trans (processorTime cycles n t hc hn ht).2
+theorem cpuRunTime (cycles : Reading .cognitive .coordinate) (n t : ℝ) (hc : 0 < cycles.value) (hn : 0 < n) (ht : 0 < t) :
+    (((t) = (((n) * (cycles.value / n)) / ((meanFlow cycles t).value)))) := by exact (cognitiveRunTime cycles n t hc hn ht).trans (processorTime cycles n t hc hn ht).2
 
-theorem mentalSpeedup (a : Reading .mental .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
-    (((MentalAdvantage.advantage (rest + old) (rest + new)) = ((rest + old) / (rest + new)))) := by exact (amdahlGain a old new rest k ha ho hn hr hk faster).1
+theorem cognitiveSpeedup (a : Reading .cognitive .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
+    (((CognitiveAdvantage.advantage (rest + old) (rest + new)) = ((rest + old) / (rest + new)))) := by exact (amdahlGain a old new rest k ha ho hn hr hk faster).1
 
-theorem computerSpeedup (a : Reading .mental .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
-    (((MentalAdvantage.advantage (rest + old) (rest + new)) = ((1 : ℝ) / (((1 : ℝ) - (old / (rest + old))) + ((old / (rest + old)) / (k)))))) := by exact (mentalSpeedup a old new rest k ha ho hn hr hk faster).trans (amdahlGain a old new rest k ha ho hn hr hk faster).2
+theorem computerSpeedup (a : Reading .cognitive .coordinate) (old new rest k : ℝ) (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k) (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
+    (((CognitiveAdvantage.advantage (rest + old) (rest + new)) = ((1 : ℝ) / (((1 : ℝ) - (old / (rest + old))) + ((old / (rest + old)) / (k)))))) := by exact (cognitiveSpeedup a old new rest k ha ho hn hr hk faster).trans (amdahlGain a old new rest k ha ho hn hr hk faster).2
 
-theorem computerRoofline (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C) (t peak : ℝ) (ht : 0 < t) (compute : (C : ℝ) * (meanFlow (d := .mental) ⟨rounds⟩ t).value ≤ peak) (bytes : Demand .bytes) (bandwidth : Supply .bytes) (hb : 0 < bytes.perOutput) (traffic : bytes.perOutput / t ≤ bandwidth.perSecond) :
+theorem computerRoofline (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C) (t peak : ℝ) (ht : 0 < t) (compute : (C : ℝ) * (meanFlow (d := .cognitive) ⟨rounds⟩ t).value ≤ peak) (bytes : Demand .bytes) (bandwidth : Supply .bytes) (hb : 0 < bytes.perOutput) (traffic : bytes.perOutput / t ≤ bandwidth.perSecond) :
     ((((meanPower (roundWork load rounds) t).value) ≤ (min (peak) ((bandwidth.perSecond) * ((roundWork load rounds).value / bytes.perOutput))))) := by exact rooflineBound load rounds C cap t peak ht compute bytes bandwidth hb traffic
 
 theorem transmissionAdvantage (load : Reading .rotary .effort) (r : ℝ) (hl : 0 < load.value) (hr : 0 < r) :
@@ -768,25 +768,25 @@ theorem transmissionGap (load stall : Reading .rotary .effort) (free : Reading .
 theorem inheritedLiftPenalty :
     ((((liftSeconds ⟨100⟩ ⟨200⟩ ⟨4⟩ ⟨1⟩ 4) / (liftSeconds ⟨100⟩ ⟨200⟩ ⟨4⟩ ⟨1⟩ 1)) = ((16 : ℝ) / (7 : ℝ))) ∧ (((16 : ℝ) / (7 : ℝ)) > (2 : ℝ))) := by norm_num [liftSeconds, drumSpeed]
 
-theorem effortSlowdown (E0 E1 : Reading .mental .effort) (a b : Reading .mental .coordinate) (s t : ℝ) (hE : 0 < E1.value) (ha : 0 < a.value) (hb : 0 < b.value) (hs : 0 < s) (ht : 0 < t) (same : constantWork E0 a = constantWork E1 b) :
+theorem effortSlowdown (E0 E1 : Reading .cognitive .effort) (a b : Reading .cognitive .coordinate) (s t : ℝ) (hE : 0 < E1.value) (ha : 0 < a.value) (hb : 0 < b.value) (hs : 0 < s) (ht : 0 < t) (same : constantWork E0 a = constantWork E1 b) :
     ((((t) > (s))) ↔ (((((meanFlow b t).value) / ((meanFlow a s).value)) < ((effortGain E0 E1 hE).value)))) := by exact slowdown_at_equal_work E0 E1 a b s t hE ha hb hs ht same
 
 theorem serialStageTime (ops : Demand .operations) (bytes : Demand .bytes) (c : Supply .operations) (b : Supply .bytes) (u v t : ℝ) (hu : 0 < u) (hv : 0 < v) (hc : c.perSecond = ops.perOutput / u) (hb : b.perSecond = bytes.perOutput / v) (sequential : t = u + v) :
     (((t) = ((u) + (v))) ∧ (((u) + (v)) = (((ops.perOutput) / (c.perSecond)) + ((bytes.perOutput) / (b.perSecond))))) := by exact ⟨sequential, sequential.symm.trans (serial_from_rates ops bytes c b u v t hu hv hc hb sequential)⟩
 
-theorem effortTimeRatio (E0 E1 : Reading .mental .effort) (a b : Reading .mental .coordinate) (s t : ℝ) (hE : 0 < E1.value) (ha : 0 < a.value) (hb : 0 < b.value) (hs : 0 < s) (ht : 0 < t) (same : constantWork E0 a = constantWork E1 b) :
+theorem effortTimeRatio (E0 E1 : Reading .cognitive .effort) (a b : Reading .cognitive .coordinate) (s t : ℝ) (hE : 0 < E1.value) (ha : 0 < a.value) (hb : 0 < b.value) (hs : 0 < s) (ht : 0 < t) (same : constantWork E0 a = constantWork E1 b) :
     ((((t) / (s)) = (((effortGain E0 E1 hE).value) * (((meanFlow a s).value) / ((meanFlow b t).value)))) ∧ ((((effortGain E0 E1 hE).value) * (((meanFlow a s).value) / ((meanFlow b t).value))) = (((meanPower (constantWork E0 a) s).value) / ((meanPower (constantWork E1 b) t).value)))) := by have h : t/s = (effortGain E0 E1 hE).value * ((meanFlow a s).value / (meanFlow b t).value) := (by rw [duration_change a b s t ha hb hs ht, effort_ratio_of_equal_work E0 E1 a b hE ha same]; rfl); exact ⟨h, h.symm.trans (equal_work_power_ratio _ _ s t (mul_pos hE hb) hs ht same)⟩
 
-theorem calibratedEffortGain (E0 E1 : Reading .mental .effort) (a b : Reading .mental .coordinate) (j0 j1 c : ℝ) (ha : 0 < a.value) (hb : 0 < b.value) (hE : 0 < E1.value) (hc : 0 < c) (direct : j0 = c * (constantWork E0 a).value) (pairwise : j1 = c * (constantWork E1 b).value) :
+theorem calibratedEffortGain (E0 E1 : Reading .cognitive .effort) (a b : Reading .cognitive .coordinate) (j0 j1 c : ℝ) (ha : 0 < a.value) (hb : 0 < b.value) (hE : 0 < E1.value) (hc : 0 < c) (direct : j0 = c * (constantWork E0 a).value) (pairwise : j1 = c * (constantWork E1 b).value) :
     ((((effortGain E0 E1 hE).value) = ((E0.value) / (E1.value))) ∧ (((E0.value) / (E1.value)) = ((j0 / a.value) / (j1 / b.value)))) := by refine ⟨rfl, ?_⟩; rw [direct, pairwise]; simp only [constantWork]; field_simp
 
-theorem methodEffort (ref e : Reading .mental .effort) (hr : 0 < ref.value) (he : 0 < e.value) :
+theorem methodEffort (ref e : Reading .cognitive .effort) (hr : 0 < ref.value) (he : 0 < e.value) :
     (((e.value) = ((ref.value) / ((effortGain ref e he).value)))) := by simp only [effortGain, ratio]; field_simp
 
-theorem methodPower (ref e : Reading .mental .effort) (a : Reading .mental .coordinate) (t : ℝ) (limit : Reading .mental .flow) (budget : Reading .mental .power) (hr : 0 < ref.value) (he : 0 < e.value) (supply : (meanPower (constantWork e a) t).value ≤ budget.value) (speed : (meanFlow a t).value ≤ limit.value) :
+theorem methodPower (ref e : Reading .cognitive .effort) (a : Reading .cognitive .coordinate) (t : ℝ) (limit : Reading .cognitive .flow) (budget : Reading .cognitive .power) (hr : 0 < ref.value) (he : 0 < e.value) (supply : (meanPower (constantWork e a) t).value ≤ budget.value) (speed : (meanFlow a t).value ≤ limit.value) :
     ((((meanPower (constantWork e a) t).value) ≤ (min (budget.value) (((ref.value) * (limit.value)) / ((effortGain ref e he).value))))) := by rw [constant_mean_power]; exact method_power_bound ref e _ limit budget hr he (by rw [← constant_mean_power]; exact supply) speed
 
-theorem methodTime (ref e : Reading .mental .effort) (a : Reading .mental .coordinate) (t : ℝ) (limit : Reading .mental .flow) (budget : Reading .mental .power) (hr : 0 < ref.value) (he : 0 < e.value) (ht : 0 < t) (hl : 0 < limit.value) (hb : 0 < budget.value) (supply : (meanPower (constantWork e a) t).value ≤ budget.value) (speed : (meanFlow a t).value ≤ limit.value) :
+theorem methodTime (ref e : Reading .cognitive .effort) (a : Reading .cognitive .coordinate) (t : ℝ) (limit : Reading .cognitive .flow) (budget : Reading .cognitive .power) (hr : 0 < ref.value) (he : 0 < e.value) (ht : 0 < t) (hl : 0 < limit.value) (hb : 0 < budget.value) (supply : (meanPower (constantWork e a) t).value ≤ budget.value) (speed : (meanFlow a t).value ≤ limit.value) :
     (((t) ≥ (max (((constantWork e a).value) / (budget.value)) ((((effortGain ref e he).value) * ((constantWork e a).value)) / ((ref.value) * (limit.value)))))) := by exact method_time_bound ref e a t limit budget hr he ht hl hb supply speed
 
 end Proof.Manuscript

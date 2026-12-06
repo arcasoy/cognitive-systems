@@ -12,7 +12,7 @@ public import Proof.LearningBridge
 
 public import Proof.Impedance
 public import Proof.GlucoseEvidence
-public import Proof.MentalAdvantage
+public import Proof.CognitiveAdvantage
 public import Proof.GoverningLaws
 public import Proof.Manuscript
 

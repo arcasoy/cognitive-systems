@@ -1,33 +1,33 @@
 module
 
 public import Proof.Fundamentals
-public import Proof.MentalAdvantage
+public import Proof.CognitiveAdvantage
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 @[expose] public section
 namespace Proof.GoverningLaws
 
-theorem mental_mean_flow (task : MentalSystem.Task S) (a b : S) (t : ℝ) :
-    (meanFlow (displacement (d := .mental) ⟨task.inputPosition a⟩ ⟨task.inputPosition b⟩) t).value =
-      MentalSystem.meanRate task a b t := rfl
+theorem cognitive_mean_flow (task : CognitiveSystem.Task S) (a b : S) (t : ℝ) :
+    (meanFlow (displacement (d := .cognitive) ⟨task.inputPosition a⟩ ⟨task.inputPosition b⟩) t).value =
+      CognitiveSystem.meanRate task a b t := rfl
 
 /-- A discrete operation trace uses interval means. The constant-effort sum over all moves
 gives exactly the power used in the rate comparison, including any reversals. -/
-theorem trace_mean_power (task : MentalSystem.Task S) (states : ℕ → S)
-    (n : ℕ) (f : Reading .mental .effort) (t : ℝ) (_ht : 0 < t) :
-    MentalSystem.discreteWork task states (fun _ => f.value) n / t =
-      (portPower f ⟨MentalSystem.meanRate task (states 0) (states n) t⟩).value := by
-  rw [MentalSystem.constant_effort_work]
+theorem trace_mean_power (task : CognitiveSystem.Task S) (states : ℕ → S)
+    (n : ℕ) (f : Reading .cognitive .effort) (t : ℝ) (_ht : 0 < t) :
+    CognitiveSystem.discreteWork task states (fun _ => f.value) n / t =
+      (portPower f ⟨CognitiveSystem.meanRate task (states 0) (states n) t⟩).value := by
+  rw [CognitiveSystem.constant_effort_work]
   exact congrArg Reading.value (constant_mean_power f
     (displacement ⟨task.inputPosition (states 0)⟩ ⟨task.inputPosition (states n)⟩) t)
 
-theorem mental_work_is_port_work (task : MentalSystem.Task S) (run : MentalSystem.Trajectory S)
-    (a b : ℝ) : MentalSystem.work task run a b =
-    (pathWork (d := .mental) (fun t => ⟨run.effort t⟩)
+theorem cognitive_work_is_port_work (task : CognitiveSystem.Task S) (run : CognitiveSystem.Trajectory S)
+    (a b : ℝ) : CognitiveSystem.work task run a b =
+    (pathWork (d := .cognitive) (fun t => ⟨run.effort t⟩)
       (fun t => ⟨task.inputPosition (run.state t)⟩) a b).value := rfl
 
 /-- Input operation coordinate: twenty updates versus four. -/
-theorem tally_work_ratio (f g : Reading .mental .effort) (hg : 0 < g.value) :
+theorem tally_work_ratio (f g : Reading .cognitive .effort) (hg : 0 < g.value) :
     (constantWork f ⟨20⟩).value / (constantWork g ⟨4⟩).value =
       5 * (effortGain f g hg).value := by
   dsimp [constantWork, effortGain, ratio]
@@ -35,29 +35,29 @@ theorem tally_work_ratio (f g : Reading .mental .effort) (hg : 0 < g.value) :
 
 /-- The very same two step counts admit different effort gains. -/
 theorem tally_counterexample :
-    (ratio (d := .mental) (k := .coordinate) ⟨20⟩ ⟨4⟩ (by norm_num)).value = 5 ∧
-    (effortGain (d := .mental) ⟨1⟩ ⟨1⟩ (by norm_num)).value = 1 ∧
-    (effortGain (d := .mental) ⟨1⟩ ⟨5⟩ (by norm_num)).value = 1/5 := by
+    (ratio (d := .cognitive) (k := .coordinate) ⟨20⟩ ⟨4⟩ (by norm_num)).value = 5 ∧
+    (effortGain (d := .cognitive) ⟨1⟩ ⟨1⟩ (by norm_num)).value = 1 ∧
+    (effortGain (d := .cognitive) ⟨1⟩ ⟨5⟩ (by norm_num)).value = 1/5 := by
   norm_num [ratio, effortGain]
 
 /-- Each row records input effort, travel, gain, work per task and capacity.
 All rows share the same illustrative reference effort and work budget. -/
 def budgetRow (e a k w n : ℝ) : Prop :=
   ∃ h : 0 < e,
-    (effortGain (d := .mental) ⟨100⟩ ⟨e⟩ h).value = k ∧
-    (constantWork (d := .mental) ⟨e⟩ ⟨a⟩).value = w ∧
-    taskCapacity ⟨1000⟩ (constantWork (d := .mental) ⟨e⟩ ⟨a⟩) = n
+    (effortGain (d := .cognitive) ⟨100⟩ ⟨e⟩ h).value = k ∧
+    (constantWork (d := .cognitive) ⟨e⟩ ⟨a⟩).value = w ∧
+    taskCapacity ⟨1000⟩ (constantWork (d := .cognitive) ⟨e⟩ ⟨a⟩) = n
 
-theorem mental_budget_examples :
+theorem cognitive_budget_examples :
     budgetRow 100 1 1 100 10 ∧ budgetRow 50 1 2 50 20 ∧ budgetRow 50 2 2 100 10 := by
   refine ⟨⟨by norm_num, ?_⟩, ⟨by norm_num, ?_⟩, ⟨by norm_num, ?_⟩⟩ <;>
     norm_num [effortGain, ratio, constantWork, taskCapacity]
 
 /-- For a positive batch of identical tasks at constant effort, both the effort
 per operation and the total work must fit. Assume no other limiting resource. -/
-theorem mental_effort_limit_example :
-    ¬ fitsLimits (d := .mental) ⟨50⟩ ⟨1000⟩ ⟨100⟩ ⟨1⟩ 1 ∧
-      fitsLimits (d := .mental) ⟨50⟩ ⟨1000⟩ ⟨50⟩ ⟨2⟩ 10 := by
+theorem cognitive_effort_limit_example :
+    ¬ fitsLimits (d := .cognitive) ⟨50⟩ ⟨1000⟩ ⟨100⟩ ⟨1⟩ 1 ∧
+      fitsLimits (d := .cognitive) ⟨50⟩ ⟨1000⟩ ⟨50⟩ ⟨2⟩ 10 := by
   apply easier_steps_enable_task
   · norm_num
   · norm_num
@@ -87,10 +87,10 @@ noncomputable def transformerPort : IdealEffortGain .electrical .power where
 
 /-- The ideal task is assigned one workload. The operation trace supplies
 travel independently. Constant effort on each route is work divided by travel. -/
-noncomputable def sortingLoad : Reading .mental .work := ⟨100⟩
+noncomputable def sortingLoad : Reading .cognitive .work := ⟨100⟩
 
-noncomputable def sortTravel (ops : List MentalSystem.SortOp) : Reading .mental .coordinate :=
-  ⟨MentalSystem.advance MentalSystem.sortingTask [] ops⟩
+noncomputable def sortTravel (ops : List CognitiveSystem.SortOp) : Reading .cognitive .coordinate :=
+  ⟨CognitiveSystem.advance CognitiveSystem.sortingTask [] ops⟩
 
 noncomputable def uniformEffort (w : Reading d .work) (a : Reading d .coordinate)
     (_ha : 0 < a.value) : Reading d .effort := ⟨w.value / a.value⟩
@@ -98,37 +98,37 @@ noncomputable def uniformEffort (w : Reading d .work) (a : Reading d .coordinate
 /-- The input records the two actual decisions. The output is valued at the
 direct method on the same list, not a third operation or a physical energy reading.
 Equal work is built into this ideal example. -/
-noncomputable def sortingPort : IdealEffortGain .mental .work where
-  inputEffort := uniformEffort sortingLoad (sortTravel MentalSystem.pairwise)
-    (by norm_num [sortTravel, MentalSystem.advance, MentalSystem.sortingTask, MentalSystem.pairwise])
-  outputEffort := uniformEffort sortingLoad (sortTravel MentalSystem.direct)
-    (by norm_num [sortTravel, MentalSystem.advance, MentalSystem.sortingTask, MentalSystem.direct])
-  inputMotion := sortTravel MentalSystem.pairwise
-  outputMotion := sortTravel MentalSystem.direct
-  positiveInput := by norm_num [uniformEffort, sortingLoad, sortTravel, MentalSystem.advance,
-    MentalSystem.sortingTask, MentalSystem.pairwise]
-  positiveOutputMotion := by norm_num [sortTravel, MentalSystem.advance,
-    MentalSystem.sortingTask, MentalSystem.direct]
-  longerInput := by norm_num [sortTravel, MentalSystem.advance, MentalSystem.sortingTask,
-    MentalSystem.pairwise, MentalSystem.direct]
+noncomputable def sortingPort : IdealEffortGain .cognitive .work where
+  inputEffort := uniformEffort sortingLoad (sortTravel CognitiveSystem.pairwise)
+    (by norm_num [sortTravel, CognitiveSystem.advance, CognitiveSystem.sortingTask, CognitiveSystem.pairwise])
+  outputEffort := uniformEffort sortingLoad (sortTravel CognitiveSystem.direct)
+    (by norm_num [sortTravel, CognitiveSystem.advance, CognitiveSystem.sortingTask, CognitiveSystem.direct])
+  inputMotion := sortTravel CognitiveSystem.pairwise
+  outputMotion := sortTravel CognitiveSystem.direct
+  positiveInput := by norm_num [uniformEffort, sortingLoad, sortTravel, CognitiveSystem.advance,
+    CognitiveSystem.sortingTask, CognitiveSystem.pairwise]
+  positiveOutputMotion := by norm_num [sortTravel, CognitiveSystem.advance,
+    CognitiveSystem.sortingTask, CognitiveSystem.direct]
+  longerInput := by norm_num [sortTravel, CognitiveSystem.advance, CognitiveSystem.sortingTask,
+    CognitiveSystem.pairwise, CognitiveSystem.direct]
   balance := by norm_num [PortLaw.transfer, constantWork, uniformEffort, sortingLoad, sortTravel,
-    MentalSystem.advance, MentalSystem.sortingTask, MentalSystem.direct, MentalSystem.pairwise]
+    CognitiveSystem.advance, CognitiveSystem.sortingTask, CognitiveSystem.direct, CognitiveSystem.pairwise]
 
 /-- Link the port to the actual sum over operations, including both local moves. -/
 theorem sorting_balance :
-    MentalSystem.sortWork MentalSystem.direct (fun _ => sortingPort.outputEffort.value) =
+    CognitiveSystem.sortWork CognitiveSystem.direct (fun _ => sortingPort.outputEffort.value) =
       sortingLoad.value ∧
-    MentalSystem.sortWork MentalSystem.pairwise (fun _ => sortingPort.inputEffort.value) =
+    CognitiveSystem.sortWork CognitiveSystem.pairwise (fun _ => sortingPort.inputEffort.value) =
       sortingLoad.value ∧ sortingPort.outputEffort.value = 100 ∧
       sortingPort.inputEffort.value = 50 ∧ sortingLoad.value = 100 := by
-  rw [(MentalSystem.sorting_work_sums _).1, (MentalSystem.sorting_work_sums _).2]
-  norm_num [sortingPort, uniformEffort, sortingLoad, sortTravel, MentalSystem.advance,
-    MentalSystem.sortingTask, MentalSystem.direct, MentalSystem.pairwise]
+  rw [(CognitiveSystem.sorting_work_sums _).1, (CognitiveSystem.sorting_work_sums _).2]
+  norm_num [sortingPort, uniformEffort, sortingLoad, sortTravel, CognitiveSystem.advance,
+    CognitiveSystem.sortingTask, CognitiveSystem.direct, CognitiveSystem.pairwise]
 
 theorem sorting_gain : sortingPort.gain.value = 2 := by
   rw [(ideal_gain_is_reciprocal sortingPort).1]
-  norm_num [sortingPort, sortTravel, MentalSystem.advance, MentalSystem.sortingTask,
-    MentalSystem.direct, MentalSystem.pairwise]
+  norm_num [sortingPort, sortTravel, CognitiveSystem.advance, CognitiveSystem.sortingTask,
+    CognitiveSystem.direct, CognitiveSystem.pairwise]
 
 /-- At fixed work, compare equal power with equal input rate. In the last
 case the longer method takes twice the time and uses half the mean power. -/
@@ -140,42 +140,42 @@ def routeRates (p : IdealEffortGain d .work) : Prop :=
 
 theorem paired_rates : routeRates pulleyPort ∧ routeRates sortingPort := by
   norm_num [routeRates, rateRow, pulleyPort, sortingPort, uniformEffort, sortingLoad, sortTravel,
-    MentalSystem.advance, MentalSystem.sortingTask, MentalSystem.direct, MentalSystem.pairwise,
+    CognitiveSystem.advance, CognitiveSystem.sortingTask, CognitiveSystem.direct, CognitiveSystem.pairwise,
     meanFlow, portPower, meanPower, constantWork]
 
 /-- The same observed operation counts, success and time also fit equal effort
 and twice the pairwise power when we relax the ideal work balance. -/
 theorem sorting_alternative :
-    rateRow .mental (sortTravel MentalSystem.direct).value 100 50 (1/2) 2 ∧
-    rateRow .mental (sortTravel MentalSystem.pairwise).value 100 100 1 2 ∧
-    MentalSystem.sortWork MentalSystem.direct (fun _ => 100) = 100 ∧
-    MentalSystem.sortWork MentalSystem.pairwise (fun _ => 100) = 200 := by
-  rw [(MentalSystem.sorting_work_sums _).1, (MentalSystem.sorting_work_sums _).2]
-  norm_num [rateRow, sortTravel, MentalSystem.advance, MentalSystem.sortingTask,
-    MentalSystem.direct, MentalSystem.pairwise, meanFlow, portPower, meanPower, constantWork]
+    rateRow .cognitive (sortTravel CognitiveSystem.direct).value 100 50 (1/2) 2 ∧
+    rateRow .cognitive (sortTravel CognitiveSystem.pairwise).value 100 100 1 2 ∧
+    CognitiveSystem.sortWork CognitiveSystem.direct (fun _ => 100) = 100 ∧
+    CognitiveSystem.sortWork CognitiveSystem.pairwise (fun _ => 100) = 200 := by
+  rw [(CognitiveSystem.sorting_work_sums _).1, (CognitiveSystem.sorting_work_sums _).2]
+  norm_num [rateRow, sortTravel, CognitiveSystem.advance, CognitiveSystem.sortingTask,
+    CognitiveSystem.direct, CognitiveSystem.pairwise, meanFlow, portPower, meanPower, constantWork]
 
 /-- The pairwise route loses exactly when its mean input rate falls short of
 twice the direct rate. This comparison does not need the equal-work premise. -/
 theorem sorting_slower_iff (s t : ℝ) (hs : 0 < s) (ht : 0 < t) :
-    s < t ↔ (meanFlow (sortTravel MentalSystem.pairwise) t).value <
-      2 * (meanFlow (sortTravel MentalSystem.direct) s).value := by
-  change s < t ↔ (sortTravel MentalSystem.pairwise).value / t <
-    2 * ((sortTravel MentalSystem.direct).value / s)
-  have one : (sortTravel MentalSystem.direct).value = 1 := MentalSystem.sorting_example.2.2.2.2.2.2.1
-  have two : (sortTravel MentalSystem.pairwise).value = 2 := MentalSystem.sorting_example.2.2.2.2.2.2.2
+    s < t ↔ (meanFlow (sortTravel CognitiveSystem.pairwise) t).value <
+      2 * (meanFlow (sortTravel CognitiveSystem.direct) s).value := by
+  change s < t ↔ (sortTravel CognitiveSystem.pairwise).value / t <
+    2 * ((sortTravel CognitiveSystem.direct).value / s)
+  have one : (sortTravel CognitiveSystem.direct).value = 1 := CognitiveSystem.sorting_example.2.2.2.2.2.2.1
+  have two : (sortTravel CognitiveSystem.pairwise).value = 2 := CognitiveSystem.sorting_example.2.2.2.2.2.2.2
   rw [one, two, ← mul_div_assoc, mul_one, div_lt_div_iff₀ ht hs]
   exact (mul_lt_mul_iff_right₀ (by norm_num : (0:ℝ) < 2)).symm
 
 theorem sorting_equal_rate (s t : ℝ) (hs : 0 < s) (ht : 0 < t)
-    (same : meanFlow (sortTravel MentalSystem.pairwise) t =
-      meanFlow (sortTravel MentalSystem.direct) s) : t = 2 * s := by
+    (same : meanFlow (sortTravel CognitiveSystem.pairwise) t =
+      meanFlow (sortTravel CognitiveSystem.direct) s) : t = 2 * s := by
   have h := congrArg Reading.value same
-  change (sortTravel MentalSystem.pairwise).value / t =
-    (sortTravel MentalSystem.direct).value / s at h
-  rw [show (sortTravel MentalSystem.pairwise).value = 2 from
-        MentalSystem.sorting_example.2.2.2.2.2.2.2,
-      show (sortTravel MentalSystem.direct).value = 1 from
-        MentalSystem.sorting_example.2.2.2.2.2.2.1,
+  change (sortTravel CognitiveSystem.pairwise).value / t =
+    (sortTravel CognitiveSystem.direct).value / s at h
+  rw [show (sortTravel CognitiveSystem.pairwise).value = 2 from
+        CognitiveSystem.sorting_example.2.2.2.2.2.2.2,
+      show (sortTravel CognitiveSystem.direct).value = 1 from
+        CognitiveSystem.sorting_example.2.2.2.2.2.2.1,
       div_eq_div_iff ht.ne' hs.ne', one_mul] at h
   exact h.symm
 
@@ -225,7 +225,7 @@ theorem budget_floor (energy : Demand .joules) (ops : Demand .operations) (bytes
     (hb : bytes.perOutput * outputs ≤ bandwidth.perSecond * elapsed) :
     max (serviceTime energy power) (max (serviceTime ops compute) (serviceTime bytes bandwidth))
       ≤ elapsed / outputs :=
-  MentalAdvantage.time_per_output_floor _ _ _ _ _ _ _ _ hn power.positive
+  CognitiveAdvantage.time_per_output_floor _ _ _ _ _ _ _ _ hn power.positive
     compute.positive bandwidth.positive he hc hb
 
 noncomputable def serial (ops : Demand .operations) (traffic : Demand .bytes)
@@ -238,7 +238,7 @@ theorem serial_difference (ops : Demand .operations) (traffic : Demand .bytes)
     serial ops ⟨traffic.perOutput + extra.perOutput⟩ compute bandwidth -
       serial ⟨ops.perOutput + saved.perOutput⟩ traffic compute bandwidth =
         serviceTime extra bandwidth - serviceTime saved compute :=
-  MentalAdvantage.inherited_gap _ _ _ _ _ _
+  CognitiveAdvantage.inherited_gap _ _ _ _ _ _
 
 theorem example_time_and_energy :
     (6:ℝ)*6 = 36 ∧ (8:ℝ)*4 = 32 ∧ (6:ℝ)/4 = 1.5 ∧ (36:ℝ)/32 = 1.125 := by norm_num
@@ -265,15 +265,15 @@ theorem serial_from_rates (ops : Demand .operations) (bytes : Demand .bytes)
     (stage_duration bytes b v hv hb))
 
 theorem example_transfer_times :
-    MentalAdvantage.serialTime 8 1 1 1 = 9 ∧ MentalAdvantage.serialTime 8 1 4 1 = 3 ∧
-    MentalAdvantage.serialTime 2 4 1 1 = 6 ∧ MentalAdvantage.serialTime 2 4 4 1 = 4.5 ∧
-    MentalAdvantage.serialTime 5 1 1 1 = 6 ∧ MentalAdvantage.serialTime 5 1 4 1 = 2.25 ∧
-    (3:ℝ)/4.5 = 2/3 ∧ (3:ℝ)/2.25 = 4/3 := by norm_num [MentalAdvantage.serialTime]
+    CognitiveAdvantage.serialTime 8 1 1 1 = 9 ∧ CognitiveAdvantage.serialTime 8 1 4 1 = 3 ∧
+    CognitiveAdvantage.serialTime 2 4 1 1 = 6 ∧ CognitiveAdvantage.serialTime 2 4 4 1 = 4.5 ∧
+    CognitiveAdvantage.serialTime 5 1 1 1 = 6 ∧ CognitiveAdvantage.serialTime 5 1 4 1 = 2.25 ∧
+    (3:ℝ)/4.5 = 2/3 ∧ (3:ℝ)/2.25 = 4/3 := by norm_num [CognitiveAdvantage.serialTime]
 
 
 /-- A tally state records updates and marks accounted for. One update is one input arc,
 regardless of how many marks it covers. Both must report exactly twenty. -/
-def tallyTask : MentalSystem.Task (ℕ × ℕ) where
+def tallyTask : CognitiveSystem.Task (ℕ × ℕ) where
   inputPosition := fun state => state.1
   accepts := fun state => state.2 = 20
 
@@ -281,18 +281,18 @@ def countBy (groupSize updates : ℕ) : ℕ × ℕ := (updates, groupSize * upda
 
 theorem tally_same_answer :
     tallyTask.accepts (countBy 1 20) ∧ tallyTask.accepts (countBy 5 4) ∧
-    MentalSystem.advance tallyTask (countBy 1 0) (countBy 1 20) = 20 ∧
-    MentalSystem.advance tallyTask (countBy 5 0) (countBy 5 4) = 4 ∧
+    CognitiveSystem.advance tallyTask (countBy 1 0) (countBy 1 20) = 20 ∧
+    CognitiveSystem.advance tallyTask (countBy 5 0) (countBy 5 4) = 4 ∧
     (List.range 4).map (fun i => (countBy 5 (i+1)).2) = [5, 10, 15, 20] := by
-  refine ⟨rfl, rfl, ?_, ?_, rfl⟩ <;> norm_num [MentalSystem.advance, tallyTask, countBy]
+  refine ⟨rfl, rfl, ?_, ?_, rfl⟩ <;> norm_num [CognitiveSystem.advance, tallyTask, countBy]
 
-def tallyAdvance (groupSize updates : ℕ) : Reading .mental .coordinate :=
-  ⟨MentalSystem.advance tallyTask (countBy groupSize 0) (countBy groupSize updates)⟩
+def tallyAdvance (groupSize updates : ℕ) : Reading .cognitive .coordinate :=
+  ⟨CognitiveSystem.advance tallyTask (countBy groupSize 0) (countBy groupSize updates)⟩
 
 /-- Under equal work, four grouped updates require five times the effort per
 operation. The single-to-group effort ratio is therefore one fifth. -/
-theorem tally_effort_gain_at_equal_work (before after : Reading .mental .effort)
-    (total : Reading .mental .work) (positive : 0 < after.value)
+theorem tally_effort_gain_at_equal_work (before after : Reading .cognitive .effort)
+    (total : Reading .cognitive .work) (positive : 0 < after.value)
     (byOnes : constantWork before (tallyAdvance 1 20) = total)
     (byFives : constantWork after (tallyAdvance 5 4) = total) :
     (effortGain before after positive).value = 1/5 := by
@@ -304,24 +304,24 @@ theorem tally_effort_gain_at_equal_work (before after : Reading .mental .effort)
 
 /-- Total work for the route is the number of updates times the work per update.
 Divide by its advance in operations to obtain the average effort along the route. -/
-noncomputable def tallyMeanEffort (groupSize updates : ℕ) (w : Reading .mental .work) :
-    Reading .mental .effort :=
+noncomputable def tallyMeanEffort (groupSize updates : ℕ) (w : Reading .cognitive .work) :
+    Reading .cognitive .effort :=
   ⟨updates * w.value / (tallyAdvance groupSize updates).value⟩
 
-theorem tally_work_balance (groupSize updates : ℕ) (w : Reading .mental .work)
+theorem tally_work_balance (groupSize updates : ℕ) (w : Reading .cognitive .work)
     (forward : 0 < (tallyAdvance groupSize updates).value) :
     (constantWork (tallyMeanEffort groupSize updates w) (tallyAdvance groupSize updates)).value =
       updates * w.value :=
   div_mul_cancel₀ _ forward.ne'
 
-theorem tally_group_effort_pos (w : Reading .mental .work) (hw : 0 < w.value) :
+theorem tally_group_effort_pos (w : Reading .cognitive .work) (hw : 0 < w.value) :
     0 < (tallyMeanEffort 5 4 w).value := by
-  change 0 < (4 : ℝ) * w.value / MentalSystem.advance tallyTask (countBy 5 0) (countBy 5 4)
+  change 0 < (4 : ℝ) * w.value / CognitiveSystem.advance tallyTask (countBy 5 0) (countBy 5 4)
   rw [tally_same_answer.2.2.2.1]
   positivity
 
 /-- The update counts alone leave the relative work of recognizing a group open. -/
-theorem tally_gain_for_update_costs (single group : Reading .mental .work) (hg : 0 < group.value) :
+theorem tally_gain_for_update_costs (single group : Reading .cognitive .work) (hg : 0 < group.value) :
     (effortGain (tallyMeanEffort 1 20 single) (tallyMeanEffort 5 4 group)
       (tally_group_effort_pos group hg)).value = single.value / group.value := by
   dsimp only [effortGain, ratio, tallyMeanEffort, tallyAdvance]
@@ -520,7 +520,7 @@ theorem lift_crossing_values :
 /-- A shared continuous normalized rate g can be nonlinear. At zero
 load fraction direct is faster, at full load it stalls. The interior tie
 is feasible for both methods. This requires a response hypothesis in
-addition to equal work and assumes neither uniqueness nor a mental stall. -/
+addition to equal work and assumes neither uniqueness nor a cognitive stall. -/
 theorem continuous_rate_tie (g : ℝ → ℝ) (r : ℝ) (hr : 1 < r)
     (hc : ContinuousOn g (Set.Icc 0 1)) (stall : g 1 = 0)
     (active : ∀ x ∈ Set.Ico (0 : ℝ) 1, 0 < g x) :
@@ -591,43 +591,43 @@ theorem fixed_rate_floor (work : Reading d .work) (before after : Reading d .pow
 
 /-- A schedule with a fixed number of rounds. Completion here means reaching the end of the
 schedule. Correctness of the chosen computation is a separate premise. -/
-noncomputable def roundTask (rounds : ℕ) : MentalSystem.Task ℕ :=
+noncomputable def roundTask (rounds : ℕ) : CognitiveSystem.Task ℕ :=
   ⟨fun i => (i : ℝ), fun i => i = rounds⟩
 
-/-- The displacement of a schedule uses the same step sum as any mental task. -/
+/-- The displacement of a schedule uses the same step sum as any cognitive task. -/
 noncomputable def roundAdvance (rounds : ℕ) : ℝ :=
-  ∑ i ∈ Finset.range rounds, MentalSystem.advance (roundTask rounds) (id i) (id (i+1))
+  ∑ i ∈ Finset.range rounds, CognitiveSystem.advance (roundTask rounds) (id i) (id (i+1))
 
 /-- One arc per round makes displacement numerically equal to the round count. -/
 theorem round_advance (rounds : ℕ) : roundAdvance rounds = (rounds : ℝ) := by
   unfold roundAdvance
-  rw [MentalSystem.sum_advance (roundTask rounds) id]
-  simp [MentalSystem.advance, roundTask]
+  rw [CognitiveSystem.sum_advance (roundTask rounds) id]
+  simp [CognitiveSystem.advance, roundTask]
 
 /-- Each elementary operation costs one work unit. Count the operations
 actually run in a round, allowing the load to vary and processors to idle. -/
-noncomputable def roundWork (load : ℕ → ℕ) (rounds : ℕ) : Reading .mental .work :=
-  ⟨MentalSystem.discreteWork (roundTask rounds) id (fun i => load i) rounds⟩
+noncomputable def roundWork (load : ℕ → ℕ) (rounds : ℕ) : Reading .cognitive .work :=
+  ⟨CognitiveSystem.discreteWork (roundTask rounds) id (fun i => load i) rounds⟩
 
 theorem counted_work (load : ℕ → ℕ) (rounds : ℕ) :
     (roundWork load rounds).value = ∑ i ∈ Finset.range rounds, (load i : ℝ) := by
-  simp [roundWork, MentalSystem.discreteWork, MentalSystem.advance, roundTask]
+  simp [roundWork, CognitiveSystem.discreteWork, CognitiveSystem.advance, roundTask]
 
 private theorem round_forward (rounds i : ℕ) (_ : i < rounds) :
-    0 ≤ MentalSystem.advance (roundTask rounds) (id i) (id (i+1)) := by
-  simp [MentalSystem.advance, roundTask]
+    0 ≤ CognitiveSystem.advance (roundTask rounds) (id i) (id (i+1)) := by
+  simp [CognitiveSystem.advance, roundTask]
 
 theorem work_capacity (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C) :
     (roundWork load rounds).value ≤ (C : ℝ) * rounds := by
-  have h := MentalSystem.bounded_effort_work (roundTask rounds) id (fun i => (load i : ℝ))
+  have h := CognitiveSystem.bounded_effort_work (roundTask rounds) id (fun i => (load i : ℝ))
     rounds C (round_forward rounds) (fun i hi => Nat.cast_le.mpr (cap i hi))
-  simpa [roundWork, MentalSystem.advance, roundTask] using h
+  simpa [roundWork, CognitiveSystem.advance, roundTask] using h
 
 theorem work_law (load : ℕ → ℕ) (rounds C : ℕ) (hc : 0 < C) (cap : ∀ i < rounds, load i ≤ C) :
     (roundWork load rounds).value / C ≤ (rounds : ℝ) := by
-  have h := MentalSystem.travel_at_bounded_effort (roundTask rounds) id (fun i => (load i : ℝ))
+  have h := CognitiveSystem.travel_at_bounded_effort (roundTask rounds) id (fun i => (load i : ℝ))
     rounds C (by exact_mod_cast hc) (round_forward rounds) (fun i hi => Nat.cast_le.mpr (cap i hi))
-  simpa [roundWork, MentalSystem.advance, roundTask] using h
+  simpa [roundWork, CognitiveSystem.advance, roundTask] using h
 
 /-- The dependency premise assigns successive operations on a chain to
 strictly later rounds. Any chain works, including one of maximum length. -/
@@ -641,7 +641,7 @@ theorem work_span_laws (load : ℕ → ℕ) (rounds C S : ℕ) (hc : 0 < C)
 theorem round_throughput (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C)
     (t : ℝ) (ht : 0 < t) :
     (meanPower (roundWork load rounds) t).value ≤
-      (C : ℝ) * (meanFlow (d := .mental) ⟨rounds⟩ t).value := by
+      (C : ℝ) * (meanFlow (d := .cognitive) ⟨rounds⟩ t).value := by
   simp only [meanPower, meanFlow, ← mul_div_assoc]
   exact div_le_div_of_nonneg_right (work_capacity load rounds C cap) ht.le
 
@@ -650,17 +650,17 @@ second. The reference effort is the two simultaneous checks. -/
 theorem comparison_schedules :
     (roundWork (fun _ => 2) 1).value = 2 ∧
     (roundWork (fun _ => 1) 2).value = 2 ∧
-    (meanFlow (d := .mental) ⟨1⟩ 1).value = 1 ∧
-    (meanFlow (d := .mental) ⟨2⟩ 2).value = 1 ∧
-    (effortGain (d := .mental) ⟨2⟩ ⟨2⟩ (by norm_num)).value = 1 ∧
-    (effortGain (d := .mental) ⟨2⟩ ⟨1⟩ (by norm_num)).value = 2 ∧
+    (meanFlow (d := .cognitive) ⟨1⟩ 1).value = 1 ∧
+    (meanFlow (d := .cognitive) ⟨2⟩ 2).value = 1 ∧
+    (effortGain (d := .cognitive) ⟨2⟩ ⟨2⟩ (by norm_num)).value = 1 ∧
+    (effortGain (d := .cognitive) ⟨2⟩ ⟨1⟩ (by norm_num)).value = 2 ∧
     (meanPower (roundWork (fun _ => 2) 1) 1).value = 2 ∧
     (meanPower (roundWork (fun _ => 1) 2) 2).value = 1 := by
   norm_num [meanFlow, meanPower, counted_work, effortGain, ratio, Finset.sum_range_succ]
 
 /-- For one execution, count cycles as displacement. Mean cycles per
 instruction includes stalls. The clock rate uses the same elapsed interval. -/
-theorem cpu_time (cycles : Reading .mental .coordinate) (n t : ℝ)
+theorem cpu_time (cycles : Reading .cognitive .coordinate) (n t : ℝ)
     (hc : 0 < cycles.value) (hn : 0 < n) (ht : 0 < t) :
     t = cycles.value / (meanFlow cycles t).value ∧
     cycles.value / (meanFlow cycles t).value = n * (cycles.value / n) / (meanFlow cycles t).value := by
@@ -671,7 +671,7 @@ theorem cpu_time (cycles : Reading .mental .coordinate) (n t : ℝ)
 
 /-- Only the selected phase changes rate. Both phases run in sequence,
 with the same travel in the selected phase and no added overhead. -/
-theorem amdahl_time (a : Reading .mental .coordinate) (old new rest k : ℝ)
+theorem amdahl_time (a : Reading .cognitive .coordinate) (old new rest k : ℝ)
     (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k)
     (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
     let f := old / (rest + old)
@@ -688,15 +688,15 @@ theorem amdahl_time (a : Reading .mental .coordinate) (old new rest k : ℝ)
   field_simp
   ring
 
-theorem amdahl (a : Reading .mental .coordinate) (old new rest k : ℝ)
+theorem amdahl (a : Reading .cognitive .coordinate) (old new rest k : ℝ)
     (ha : 0 < a.value) (ho : 0 < old) (hn : 0 < new) (hr : 0 ≤ rest) (hk : 0 < k)
     (faster : (meanFlow a new).value = k * (meanFlow a old).value) :
     let f := old / (rest + old)
-    MentalAdvantage.advantage (rest + old) (rest + new) = 1 / (1 - f + f / k) := by
+    CognitiveAdvantage.advantage (rest + old) (rest + new) = 1 / (1 - f + f / k) := by
   have total : 0 < rest + old := by positivity
   have phase := amdahl_time a old new rest k ha ho hn hr hk faster
   dsimp only at phase ⊢
-  unfold MentalAdvantage.advantage
+  unfold CognitiveAdvantage.advantage
   rw [phase, show (1 - old / (rest + old)) * (rest + old) +
       old / (rest + old) * (rest + old) / k =
       (1 - old / (rest + old) + old / (rest + old) / k) * (rest + old) by ring]
@@ -717,7 +717,7 @@ theorem traffic_ceiling (load : ℕ → ℕ) (rounds : ℕ) (t : ℝ) (ht : 0 < 
 hold over the same interval whether transfers overlap computation or not. -/
 theorem roofline (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C)
     (t peak : ℝ) (ht : 0 < t)
-    (compute : (C : ℝ) * (meanFlow (d := .mental) ⟨rounds⟩ t).value ≤ peak)
+    (compute : (C : ℝ) * (meanFlow (d := .cognitive) ⟨rounds⟩ t).value ≤ peak)
     (bytes : Demand .bytes) (bandwidth : Supply .bytes) (hb : 0 < bytes.perOutput)
     (traffic : bytes.perOutput / t ≤ bandwidth.perSecond) :
     (meanPower (roundWork load rounds) t).value ≤
@@ -810,7 +810,7 @@ theorem brent_batches (load : ℕ → ℕ) (S C : ℕ) (hc : 0 < C)
 the new positive duration of the accelerated phase. -/
 theorem unchanged_time_ceiling (old new rest : ℝ)
     (ho : 0 < old) (hn : 0 < new) (hr : 0 < rest) :
-    MentalAdvantage.advantage (rest + old) (rest + new) <
+    CognitiveAdvantage.advantage (rest + old) (rest + new) <
       1 / (1 - old / (rest + old)) := by
   have total : 0 < rest + old := by positivity
   have fraction : 1 - old / (rest + old) = rest / (rest + old) := by
@@ -839,12 +839,12 @@ and seconds for durations. Check the clock, partial speedup, asymptotic
 ceiling and bandwidth examples in those units. -/
 theorem performance_examples :
     (2 : ℝ) * 2 / 1 = 4 ∧
-    (meanFlow (d := .mental) ⟨3⟩ 1).value =
-      3 * (meanFlow (d := .mental) ⟨3⟩ 3).value ∧
+    (meanFlow (d := .cognitive) ⟨3⟩ 1).value =
+      3 * (meanFlow (d := .cognitive) ⟨3⟩ 3).value ∧
     (1 : ℝ) + 3 / 3 = 2 ∧
-    MentalAdvantage.advantage (1 + 3) (1 + 1) = 2 ∧
+    CognitiveAdvantage.advantage (1 + 3) (1 + 1) = 2 ∧
     (1 : ℝ) / (1 - 3 / (1 + 3)) = 4 ∧
     ∀ peak : ℝ, 6 ≤ peak → min peak (3 * 2) = 6 := by
-  norm_num [meanFlow, MentalAdvantage.advantage, min_eq_right]
+  norm_num [meanFlow, CognitiveAdvantage.advantage, min_eq_right]
 
 end Proof.GoverningLaws

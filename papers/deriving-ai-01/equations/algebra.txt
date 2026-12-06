@@ -1,5 +1,5 @@
 derivingPortPower | (E f : ℝ)
-P | P | (portPower (d := .mental) ⟨E⟩ ⟨f⟩).value
+P | P | (portPower (d := .cognitive) ⟨E⟩ ⟨f⟩).value
 e | e | E
 f | f | f
 = P == e*f
@@ -76,7 +76,7 @@ I | \int_0^\infty\rho(\lambda)e^{-\lambda n}\,d\lambda | RelaxationSpectrum.resi
 = L == C*curve+K
 by constructor; simp [ManyShotLearning.loss]; exact ManyShotLearning.bounded_power_law C K α n_c n hα hc hn
 
-derivingStorage | (s : LinearElements.Storage .mental) (z : LinearElements.StorageDisplacement .mental)
+derivingStorage | (s : LinearElements.Storage .cognitive) (z : LinearElements.StorageDisplacement .cognitive)
 inline
 E | E | (LinearElements.restoring s z).value
 k | k_m | s.k
@@ -86,7 +86,7 @@ U | U | (LinearElements.storedWork s z).value
 = U == k*z**2/2
 by exact ⟨rfl, rfl⟩
 
-derivingDissipation | (r : LinearElements.Resistance .mental) (f : Reading .mental .flow)
+derivingDissipation | (r : LinearElements.Resistance .cognitive) (f : Reading .cognitive .flow)
 inline
 E | E | (LinearElements.resisting r f).value
 R | R | r.R

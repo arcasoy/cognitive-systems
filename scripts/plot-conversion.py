@@ -4,7 +4,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-out=Path(__file__).resolve().parents[1] / 'papers/mental-systems'
+out=Path(__file__).resolve().parents[1] / 'papers/cognitive-systems'
 out.mkdir(exist_ok=True)
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 fig,ax=plt.subplots(figsize=(7.3,3.6),layout='constrained')

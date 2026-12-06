@@ -5,7 +5,7 @@ public import Mathlib.Data.Rat.Defs
 @[expose] public section
 namespace Proof.PublishedData
 
--- GENERATED from papers/mental-systems/evidence/published-values.json. Do not edit.
+-- GENERATED from papers/cognitive-systems/evidence/published-values.json. Do not edit.
 -- Exact representations of reported rounded summaries, not true parameters.
 def trainingBefore : ℚ := (61 / 1 : ℚ)
 def trainingAfter : ℚ := (11 / 1 : ℚ)

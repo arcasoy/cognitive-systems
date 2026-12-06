@@ -12,7 +12,7 @@ allowed = {
     'LinearElements': {'Fundamentals'},
     'Correspondence': {'LinearElements'},
     'RelaxationSpectrum': {'LinearElements'},
-    'MentalSystem': {'Fundamentals'},
+    'CognitiveSystem': {'Fundamentals'},
     'ManyShotLearning': {'Correspondence', 'RelaxationSpectrum'},
     'DerivingAIEquations': {'ManyShotLearning'},
 }

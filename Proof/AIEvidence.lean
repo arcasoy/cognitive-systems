@@ -1,6 +1,6 @@
 module
 public import Proof.PublishedData
-public import Proof.MentalAdvantage
+public import Proof.CognitiveAdvantage
 public import Mathlib.Tactic.NormNum
 @[expose] public section
 namespace Proof.AIEvidence
@@ -27,7 +27,7 @@ noncomputable def freehandTime (r : FreehandRow) : ℝ :=
 
 /-- Freehand is the reference. A gain above one favors the standard harness. -/
 noncomputable def standardGain (r : FreehandRow) : ℝ :=
-  MentalAdvantage.advantage (freehandTime r) (standardTime r)
+  CognitiveAdvantage.advantage (freehandTime r) (standardTime r)
 
 /-- Strict half-unit bounds exclude rounding ties. -/
 def roundsTo (actual printed scale : ℝ) : Prop :=
@@ -64,7 +64,7 @@ theorem freehand_gpt :
     1 < standardGain freehandSol ∧ standardGain freehandAstra < 1 ∧
     standardTime freehandSol < freehandTime freehandSol ∧
     freehandTime freehandAstra < standardTime freehandAstra := by
-  norm_num [matchesTable, roundsTo, standardGain, MentalAdvantage.advantage,
+  norm_num [matchesTable, roundsTo, standardGain, CognitiveAdvantage.advantage,
     standardTime, freehandTime, minutesPerPass, freehandSol, freehandAstra]
 
 theorem freehand_claude :
@@ -73,7 +73,7 @@ theorem freehand_claude :
     standardTime freehandSonnet < freehandTime freehandSonnet ∧
     freehandTime freehandOpus < standardTime freehandOpus ∧
     roundsTo (100 * (standardTime freehandOpus / freehandTime freehandOpus - 1)) 25 1 := by
-  norm_num [matchesTable, roundsTo, standardGain, MentalAdvantage.advantage,
+  norm_num [matchesTable, roundsTo, standardGain, CognitiveAdvantage.advantage,
     standardTime, freehandTime, minutesPerPass, freehandSonnet, freehandOpus]
 /-- These are comparisons of printed summaries from two runs. Aggregate token
 throughput and the median gap within generation can both rise. -/

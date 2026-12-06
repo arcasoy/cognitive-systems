@@ -15,7 +15,7 @@ published theorem references and variable meanings remain stable. -/
 namespace Proof.GoverningLaws
 
 inductive Domain where
-  | linear | rotary | electrical | hydraulic | mental
+  | linear | rotary | electrical | hydraulic | cognitive
 
 inductive Role where
   | coordinate | effort | flow | acceleration | work | power
@@ -250,7 +250,7 @@ theorem effort_ratio_of_equal_work (f g : Reading d .effort) (a b : Reading d .c
   simpa [constantWork, mul_comm] using congrArg Reading.value sameWork
 
 /-- At fixed work, the effort ratio is precisely the input rate ratio
-needed to break even. This applies to the motor and the mental example. -/
+needed to break even. This applies to the motor and the cognitive example. -/
 theorem slowdown_at_equal_work (f g : Reading d .effort) (a b : Reading d .coordinate)
     (s t : ℝ) (hg : 0 < g.value) (ha : 0 < a.value) (hb : 0 < b.value)
     (_hs : 0 < s) (ht : 0 < t) (same : constantWork f a = constantWork g b) :
@@ -313,7 +313,7 @@ theorem tasks_fit_iff (budget cost : Reading d .work) (hc : 0 < cost.value) (n :
   (le_div_iff₀ hc).symm
 
 /-- A common positive conversion from work units to joules preserves capacity.
-Whether such a conversion holds for a mental system is an empirical premise. -/
+Whether such a conversion holds for a cognitive system is an empirical premise. -/
 theorem capacity_under_common_conversion (budget cost : Reading d .work)
     (joulesPerUnit : ℝ) (h : 0 < joulesPerUnit) :
     (joulesPerUnit * budget.value) / (joulesPerUnit * cost.value) =

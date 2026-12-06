@@ -49,7 +49,7 @@ theorem relaxation_rate_preserved (s : Scale d e) (k R : ℝ) :
   exact div_div_div_cancel_right₀ (pow_ne_zero 2 s.positive.ne') _ _
 
 /-- Every row uses the same parameterized theorem; no mechanical result is
-re-proved with renamed symbols for the mental domain. -/
+re-proved with renamed symbols for the cognitive domain. -/
 theorem domain_relaxation (s : Storage d) (r : Resistance d) (z₀ t : ℝ) :
     r.R * deriv (response s.k r.R z₀) t + s.k * response s.k r.R z₀ t = 0 :=
   response_balance s.k r.R z₀ t r.positive

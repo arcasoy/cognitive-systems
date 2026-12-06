@@ -11,7 +11,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = ROOT / "papers/mental-systems"
+PAPER = ROOT / "papers/cognitive-systems"
 ENTRIES = ("proof-notes.tex", "technical-supplement.tex")
 MATH_ENV = r"(?:align(?:at)?|aligned(?:at)?|equation|gather|multline|flalign|eqnarray|displaymath|math)\*?"
 TOKENS = re.compile(
@@ -27,7 +27,7 @@ def check_displacement_symbol(path, line, formula):
     # TeX commands such as \Delta and initials in the bibliography are unrelated.
     if re.search(r"(?<![A-Za-z\\])D(?![A-Za-z])", formula):
         raise ValueError(f"{path}:{line}: retired displacement symbol D in {formula!r}. "
-                         "Use Δa for mental displacement (in arcs).")
+                         "Use Δa for cognitive displacement (in arcs).")
 
 
 def normalized(s):
@@ -86,21 +86,21 @@ def load_map(path, declarations, audited, namespace="Manuscript"):
             if category not in ("law", "definition", "premise", "deduction", "example", "source", "notation") or not refs:
                 raise ValueError(f"{path}:{i}: supply a category and its basis")
             for ref in refs:
-                if ref.startswith(("https://", "papers/mental-systems/evidence/")):
+                if ref.startswith(("https://", "papers/cognitive-systems/evidence/")):
                     if category not in ("source", "premise", "notation"):
                         raise ValueError(f"{path}:{i}: deduction needs a Lean basis")
-                    if ref.startswith("papers/mental-systems/evidence/"):
+                    if ref.startswith("papers/cognitive-systems/evidence/"):
                         name, _, key = ref.partition("#")
                         evidence = ROOT / name
                         if not evidence.is_file():
                             raise ValueError(f"{path}:{i}: missing evidence {ref}")
-                        if key and name == "papers/mental-systems/evidence/published-values.json":
+                        if key and name == "papers/cognitive-systems/evidence/published-values.json":
                             studies = json.loads(evidence.read_text())["studies"]
                             if key not in {study["id"] for study in studies}:
                                 raise ValueError(f"{path}:{i}: missing source record {ref}")
                 elif ref not in declarations:
                     raise ValueError(f"{path}:{i}: unknown Lean basis {ref}")
-            if category == "source" and not any(ref.startswith(("https://", "papers/mental-systems/evidence/")) for ref in refs):
+            if category == "source" and not any(ref.startswith(("https://", "papers/cognitive-systems/evidence/")) for ref in refs):
                 raise ValueError(f"{path}:{i}: supply the source of the reported quantity")
             if category in ("deduction", "example") and not any(ref in audited for ref in refs):
                 raise ValueError(f"{path}:{i}: no audited theorem for {category}")
@@ -119,6 +119,23 @@ def load_map(path, declarations, audited, namespace="Manuscript"):
     return entries
 
 
+def lean_declarations(path):
+    """Resolve the dotted and nested namespaces used by the project modules."""
+    scopes = []
+    for line in path.read_text().splitlines():
+        match = re.fullmatch(r"namespace ([\w.]+)", line)
+        if match:
+            scopes.append(match[1])
+            continue
+        if scopes and line == "end " + scopes[-1]:
+            scopes.pop()
+            continue
+        decl = DECL.match(line)
+        if decl:
+            ns = ".".join(scopes).removeprefix("Proof.") or path.stem
+            yield f"{ns}.{decl[1]}", line.startswith("theorem ")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", type=Path, metavar="MANUSCRIPT")
@@ -127,15 +144,15 @@ def main():
         for line, formula in scan(args.list)[0]:
             print(f"{line:3} {formula}")
         return
-    files = sorted((ROOT / "Proof").glob("*.lean"))
-    namespace = lambda p: re.search(r"^namespace Proof\.(\w+)$", p.read_text(), re.M)[1] if re.search(r"^namespace Proof\.(\w+)$", p.read_text(), re.M) else p.stem
-    declarations = {f"{namespace(p)}.{name}" for p in files for name in DECL.findall(p.read_text())}
+    files = sorted((ROOT / "Proof").rglob("*.lean"))
+    entries = [entry for p in files for entry in lean_declarations(p)]
+    declarations = {name for name, _ in entries}
     audited = set(re.findall(r"^#print axioms Proof\.(\S+)$", (ROOT / "Proof/Audit.lean").read_text(), re.M))
-    theorems = {f"{namespace(p)}.{name}" for p in files for name in re.findall(r"^theorem (\w+)", p.read_text(), re.M)}
+    theorems = {name for name, is_theorem in entries if is_theorem}
     if theorems != audited:
         raise ValueError(f"update the axiom audit: {sorted(theorems ^ audited)}")
     for name, entries, namespace in [
-        ("mental-systems", ENTRIES, "Manuscript"),
+        ("cognitive-systems", ENTRIES, "Manuscript"),
         ("deriving-ai-01", ("main.tex",), "DerivingAIEquations"),
     ]:
         check_publication(ROOT / "papers" / name, entries, namespace, declarations, audited)
@@ -172,7 +189,7 @@ def check_publication(PAPER, ENTRIES, namespace, declarations, audited):
         for display in re.finditer(r"(?<!\\)\\\[(.*?)\\\]|\$\$(.*?)\$\$|\\begin\{(" + MATH_ENV + r")\}(.*?)\\end\{\3\}", text, re.S):
             body = display[1] or display[2] or display[4] or ""
             if normalized(body) not in source_displays and not re.fullmatch(r"\s*(?:\\boxed\{)?\\(" + "|".join(sorted(generated)) + r")\}?\s*[.,]?\s*", body):
-                raise ValueError(f"{path}: write displayed math in papers/mental-systems/equations/algebra.txt: {body.strip()}")
+                raise ValueError(f"{path}: write displayed math in papers/cognitive-systems/equations/algebra.txt: {body.strip()}")
         for line, formula in pieces:
             check_displacement_symbol(path, line, formula)
             used.update(set(re.findall(r"\\([A-Za-z]+)", formula)) & generated)

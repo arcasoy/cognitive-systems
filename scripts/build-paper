@@ -3,16 +3,16 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
 PAPER_TARGET=${1:-all}
-case "$PAPER_TARGET" in all|mental-systems|deriving-ai-01) ;; *) echo 'Usage: scripts/build-paper [all|mental-systems|deriving-ai-01]' >&2; exit 2;; esac
+case "$PAPER_TARGET" in all|cognitive-systems|deriving-ai-01) ;; *) echo 'Usage: scripts/build-paper [all|cognitive-systems|deriving-ai-01]' >&2; exit 2;; esac
 ./scripts/check
 python3 scripts/generate-paper-metadata.py
 TECTONIC=$(command -v tectonic) || { echo "Install Tectonic to build the PDFs." >&2; exit 1; }
 if [ "$PAPER_TARGET" != deriving-ai-01 ]; then
-    mkdir -p papers/mental-systems/build
-    "$TECTONIC" --keep-logs --outdir papers/mental-systems/build papers/mental-systems/proof-notes.tex
-    "$TECTONIC" --keep-logs --outdir papers/mental-systems/build papers/mental-systems/technical-supplement.tex
+    mkdir -p papers/cognitive-systems/build
+    "$TECTONIC" --keep-logs --outdir papers/cognitive-systems/build papers/cognitive-systems/proof-notes.tex
+    "$TECTONIC" --keep-logs --outdir papers/cognitive-systems/build papers/cognitive-systems/technical-supplement.tex
 fi
-if [ "$PAPER_TARGET" != mental-systems ]; then
+if [ "$PAPER_TARGET" != cognitive-systems ]; then
     mkdir -p papers/deriving-ai-01/build
     "$TECTONIC" --keep-logs --outdir papers/deriving-ai-01/build papers/deriving-ai-01/main.tex
 fi

@@ -1,0 +1,5 @@
+# Math in manuscript order. Each header identifies its status and basis.
+
+@source papers/cognitive-systems/evidence/published-values.json#vit2021
+table | ImageNet accuracy (\%) & 88.55 & 87.54
+table | Training core-days & 2500 & 9900

@@ -9,11 +9,11 @@ namespace Proof.LinearElements
 open GoverningLaws
 
 /-- Signed internal storage displacement. This is not the cumulative processing
-coordinate a. In the mental domain z is measured in arcs, E in work per arc. -/
+coordinate a. In the cognitive domain z is measured in arcs, E in work per arc. -/
 structure StorageDisplacement (d : Domain) where
   z : ℝ
 
-/-- Linear restoring element: k (mental k_m) has units effort/displacement. -/
+/-- Linear restoring element: k (cognitive k_m) has units effort/displacement. -/
 structure Storage (d : Domain) where
   k : ℝ
   positive : 0 < k

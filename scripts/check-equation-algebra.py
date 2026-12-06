@@ -11,7 +11,7 @@ import sys
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOK = ROOT / "papers/mental-systems/equations/algebra.txt"
+BOOK = ROOT / "papers/cognitive-systems/equations/algebra.txt"
 
 
 def render(node, symbols, lean):
@@ -89,7 +89,7 @@ def render(node, symbols, lean):
     raise ValueError(f"unsupported mathematical expression: {ast.dump(node)}")
 
 
-def build(book, namespace="Manuscript", book_path="papers/mental-systems/equations/algebra.txt"):
+def build(book, namespace="Manuscript", book_path="papers/cognitive-systems/equations/algebra.txt"):
     imports = (["ManyShotLearning"] if namespace == "DerivingAIEquations" else
                ["GoverningLaws", "Impedance", "ThinkingSystems", "Empirical", "AIEvidence", "Amortization"])
     proofs = ["module", "", *["public import Proof." + name for name in imports], "",
@@ -103,13 +103,13 @@ def build(book, namespace="Manuscript", book_path="papers/mental-systems/equatio
         if not key.isalpha() or key in keys:
             raise ValueError(f"invalid or duplicate equation name {key}")
         keys.append(key)
-        mental_readings = {
+        cognitive_readings = {
             name + ".value": role
-            for names, role in re.findall(r"\(([\w ]+?)\s*:\s*Reading\s+\.mental\s+\.(work|effort|coordinate)\s*\)", binders)
+            for names, role in re.findall(r"\(([\w ]+?)\s*:\s*Reading\s+\.cognitive\s+\.(work|effort|coordinate)\s*\)", binders)
             for name in names.split()
         }
         # Endpoint readings are positions. The other scalar coordinate
-        # readings used in the mental equations represent displacements.
+        # readings used in the cognitive equations represent displacements.
         endpoints = {x + ".value" for pair in re.findall(r"\(displacement (\w+) (\w+)\)\.value", block)
                      for x in pair}
         symbols = {None: "ℝ"}
@@ -134,19 +134,19 @@ def build(book, namespace="Manuscript", book_path="papers/mental-systems/equatio
                 name, tex, term = line.split(" | ")
                 if not name.isidentifier() or name in symbols:
                     raise ValueError(f"{key}: invalid or repeated symbol {name}")
-                role = mental_readings.get(term)
+                role = cognitive_readings.get(term)
                 delta = re.fullmatch(r"\\Delta a(?:_(?:[A-Za-z0-9]|\{[^{}]+\}))?", tex)
                 endpoint = re.fullmatch(r"a(?:_(?:[A-Za-z0-9]|\{[^{}]+\}))?", tex)
                 if role == "coordinate" and term in endpoints and not endpoint:
-                    raise ValueError(f"{key}: print mental position as a, optionally indexed")
+                    raise ValueError(f"{key}: print cognitive position as a, optionally indexed")
                 is_advance = (role == "coordinate" and term not in endpoints) or term.startswith(
-                    ("MentalSystem.advance ", "roundAdvance ", "(sortTravel "))
+                    ("CognitiveSystem.advance ", "roundAdvance ", "(sortTravel "))
                 if is_advance and not delta:
-                    raise ValueError(f"{key}: print mental displacement as Δa, optionally indexed")
+                    raise ValueError(f"{key}: print cognitive displacement as Δa, optionally indexed")
                 if role == "work" and re.match(r"w(?:_|$)", tex):
-                    raise ValueError(f"{key}: print mental work with uppercase W and the mental subscript")
+                    raise ValueError(f"{key}: print cognitive work with uppercase W and the cognitive subscript")
                 if role == "effort" and not re.fullmatch(r"E(?:_(?:[A-Za-z0-9]|\{\d+\}|\{\\rm (?:in|out)(?:,\d+)?\}))?", tex):
-                    raise ValueError(f"{key}: print mental effort as E, optionally indexed by step, condition or input/output")
+                    raise ValueError(f"{key}: print cognitive effort as E, optionally indexed by step, condition or input/output")
                 symbols[name] = (tex, f"({term})")
         if not math or proof is None:
             raise ValueError(f"{key} needs a statement and a Lean proof")
@@ -162,7 +162,7 @@ def build(book, namespace="Manuscript", book_path="papers/mental-systems/equatio
 if __name__ == "__main__":
     if sys.argv[1:] not in ([], ["--render"]):
         sys.exit("usage: check-equation-algebra.py [--render]")
-    for paper, namespace in [("mental-systems", "Manuscript"), ("deriving-ai-01", "DerivingAIEquations")]:
+    for paper, namespace in [("cognitive-systems", "Manuscript"), ("deriving-ai-01", "DerivingAIEquations")]:
         folder = ROOT / "papers" / paper
         book = folder / "equations/algebra.txt"
         tex, proofs, keys = build(book.read_text(), namespace, str(book.relative_to(ROOT)))

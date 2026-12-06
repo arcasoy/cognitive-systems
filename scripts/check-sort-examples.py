@@ -13,7 +13,7 @@ import tempfile
 def main():
     if (platform.system(), platform.machine()) != ("Darwin", "arm64"):
         raise SystemExit("The printed assembly uses the macOS ARM64 calling convention.")
-    paper = Path(__file__).resolve().parents[1] / "papers/mental-systems" / "proof-notes.tex"
+    paper = Path(__file__).resolve().parents[1] / "papers/cognitive-systems" / "proof-notes.tex"
     section = paper.read_text().split(r"\textbf{Abstraction.}", 1)[1]
     section = section.split(r"\subsubsection*{2. Learning}", 1)[0]
     assembly, javascript = re.findall(r"\\begin\{verbatim\}\n(.*?)\\end\{verbatim\}", section, re.S)

@@ -1,23 +1,23 @@
 cff-version: 1.2.0
-message: "Please cite Mental Systems when using this manuscript or its accompanying formal proofs."
-title: Mental Systems
+message: "Please cite Cognitive Systems when using this manuscript or its accompanying formal proofs."
+title: Cognitive Systems
 authors:
   - family-names: Arcasoy
     given-names: Alexander
-version: "1.0"
-date-released: 2026-12-04
-repository-code: "https://github.com/arcasoy/mental-systems"
-url: "https://github.com/arcasoy/mental-systems/releases/tag/v1.0"
+version: "1.1"
+date-released: 2026-12-06
+repository-code: "https://github.com/arcasoy/cognitive-systems"
+url: "https://github.com/arcasoy/cognitive-systems/releases/tag/v1.1"
 license: MIT
 preferred-citation:
   type: report
   license: CC-BY-4.0
-  title: Mental Systems
+  title: Cognitive Systems
   authors:
     - family-names: Arcasoy
       given-names: Alexander
   year: 2026
-  version: "1.0"
+  version: "1.1"
   publisher:
     name: GitHub
-  url: "https://github.com/arcasoy/mental-systems/releases/tag/v1.0"
+  url: "https://github.com/arcasoy/cognitive-systems/releases/tag/v1.1"

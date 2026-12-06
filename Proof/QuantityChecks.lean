@@ -8,27 +8,27 @@ open Proof.GoverningLaws
 -- These must fail to elaborate for the intended quantity mismatch. The same
 -- constructors succeed in the positive examples next to them.
 section
-variable (f : Reading .mental .effort) (a : Reading .mental .coordinate)
-  (v : Reading .mental .flow) (voltage : Reading .electrical .effort)
+variable (f : Reading .cognitive .effort) (a : Reading .cognitive .coordinate)
+  (v : Reading .cognitive .flow) (voltage : Reading .electrical .effort)
   (ha : 0 < a.value) (hf : 0 < f.value)
-#check (effortGain f f hf : Ratio .mental .effort)
-#check (ratio a a ha : Ratio .mental .coordinate)
-#check (constantWork f a : Reading .mental .work)
-#check (portPower f v : Reading .mental .power)
-variable (q : ℝ → Reading .mental .coordinate) (t : ℝ)
-#check (displacement a a : Reading .mental .coordinate)
-#check (meanFlow a t : Reading .mental .flow)
-#check (acceleration q t : Reading .mental .acceleration)
+#check (effortGain f f hf : Ratio .cognitive .effort)
+#check (ratio a a ha : Ratio .cognitive .coordinate)
+#check (constantWork f a : Reading .cognitive .work)
+#check (portPower f v : Reading .cognitive .power)
+variable (q : ℝ → Reading .cognitive .coordinate) (t : ℝ)
+#check (displacement a a : Reading .cognitive .coordinate)
+#check (meanFlow a t : Reading .cognitive .flow)
+#check (acceleration q t : Reading .cognitive .acceleration)
 #check_failure portPower f (acceleration q t)
 #check_failure meanFlow v t
 #check_failure meanPower (portPower f v) t
 #check_failure (acceleration q t : Reading .linear .acceleration)
-#check_failure (ratio a a ha : Ratio .mental .effort)
+#check_failure (ratio a a ha : Ratio .cognitive .effort)
 #check_failure effortGain a a ha
 #check_failure constantWork voltage a
 #check_failure constantWork f v
 #check_failure portPower f a
-#check_failure (portPower f v : Reading .mental .work)
+#check_failure (portPower f v : Reading .cognitive .work)
 #check_failure (constantWork f a : Reading .electrical .work)
 end
 
@@ -56,14 +56,14 @@ example :
 
 -- A final arrangement is an output, never an operation history. The trace
 -- supplies displacement and the declared workload supplies effort.
-#check sortTravel Proof.MentalSystem.direct
-#check_failure sortTravel (Proof.MentalSystem.cardsAfter Proof.MentalSystem.direct)
+#check sortTravel Proof.CognitiveSystem.direct
+#check_failure sortTravel (Proof.CognitiveSystem.cardsAfter Proof.CognitiveSystem.direct)
 #check_failure effortGain sortingPort.outputMotion sortingPort.inputMotion
-#check_failure (sortingLoad : Reading .mental .coordinate)
+#check_failure (sortingLoad : Reading .cognitive .coordinate)
 #check_failure uniformEffort sortingPort.inputEffort sortingPort.outputMotion
 
 -- Only a power reading integrated over time supplies work here. Keep the
--- reference mental work in its own domain even when numerical totals coincide.
+-- reference cognitive work in its own domain even when numerical totals coincide.
 #check workAtMeanPower (portPower transformerPort.inputEffort transformerPort.inputMotion) 1
 #check_failure workAtMeanPower transformerPort.inputEffort 1
 #check_failure (sortingLoad : Reading .electrical .work)
@@ -78,17 +78,17 @@ private def matchesExample (p : IdealEffortGain d law) : Prop :=
 example : matchesExample pulleyPort ∧ matchesExample transformerPort ∧
     matchesExample sortingPort := by
   norm_num [matchesExample, pulleyPort, transformerPort, sortingPort, uniformEffort,
-    sortingLoad, sortTravel, Proof.MentalSystem.advance, Proof.MentalSystem.sortingTask,
-    Proof.MentalSystem.direct, Proof.MentalSystem.pairwise]
+    sortingLoad, sortTravel, Proof.CognitiveSystem.advance, Proof.CognitiveSystem.sortingTask,
+    Proof.CognitiveSystem.direct, Proof.CognitiveSystem.pairwise]
 
--- Research checks for papers/mental-systems/evidence/computer-science.md.
+-- Research checks for papers/cognitive-systems/evidence/computer-science.md.
 -- Recounting the same trace in finer units preserves work and mean power.
 -- A mixed-unit comparison manufactures a gain. Converting both sides cancels it.
-example (ref input : Reading .mental .effort) (a : Reading .mental .coordinate)
+example (ref input : Reading .cognitive .effort) (a : Reading .cognitive .coordinate)
     (t m : ℝ) (ht : 0 < t) (hm : 0 < m) (hi : 0 < input.value) :
-    let finer : Reading .mental .effort := ⟨input.value / m⟩
-    let finerRef : Reading .mental .effort := ⟨ref.value / m⟩
-    let longer : Reading .mental .coordinate := ⟨m * a.value⟩
+    let finer : Reading .cognitive .effort := ⟨input.value / m⟩
+    let finerRef : Reading .cognitive .effort := ⟨ref.value / m⟩
+    let longer : Reading .cognitive .coordinate := ⟨m * a.value⟩
     (constantWork finer longer).value = (constantWork input a).value ∧
     (portPower finer (meanFlow longer t)).value = (portPower input (meanFlow a t)).value ∧
     (effortGain ref finer (div_pos hi hm)).value = m * (effortGain ref input hi).value ∧
@@ -105,8 +105,8 @@ example (ref input : Reading .mental .effort) (a : Reading .mental .coordinate)
 example :
     let observations := fun (x y z : ℕ) => (decide (y < x), decide (z < x))
     observations 2 0 1 = observations 2 1 0 ∧
-    Proof.MentalSystem.pairwise.foldl Proof.MentalSystem.applySortOp (2, 0, 1) = (0, 1, 2) ∧
-    Proof.MentalSystem.pairwise.foldl Proof.MentalSystem.applySortOp (2, 1, 0) = (1, 0, 2) := by
+    Proof.CognitiveSystem.pairwise.foldl Proof.CognitiveSystem.applySortOp (2, 0, 1) = (0, 1, 2) ∧
+    Proof.CognitiveSystem.pairwise.foldl Proof.CognitiveSystem.applySortOp (2, 1, 0) = (1, 0, 2) := by
   decide
 
 -- Two independent comparisons can instead certify a proposed order.
@@ -141,12 +141,12 @@ example :
 -- The CPU identity takes displacement. The memory ceiling must be a byte
 -- rate even though the result of the Roofline bound is an operation rate.
 #check cpu_time
-#check_failure cpu_time (⟨1⟩ : Reading .mental .work)
+#check_failure cpu_time (⟨1⟩ : Reading .cognitive .work)
 section
 variable (ops : Supply .operations) (bytes : Supply .bytes)
 variable (load : ℕ → ℕ) (rounds C : ℕ) (cap : ∀ i < rounds, load i ≤ C)
   (t peak : ℝ) (ht : 0 < t)
-  (compute : (C : ℝ) * (meanFlow (d := .mental) ⟨rounds⟩ t).value ≤ peak)
+  (compute : (C : ℝ) * (meanFlow (d := .cognitive) ⟨rounds⟩ t).value ≤ peak)
   (traffic : Demand .bytes)
 #check roofline load rounds C cap t peak ht compute traffic bytes
 #check_failure roofline load rounds C cap t peak ht compute traffic ops
@@ -165,14 +165,14 @@ example (k : ℝ) (hk : 0 < k) :
 -- A relaxing internal state is not the cumulative processing coordinate a.
 section
 open Proof.LinearElements
-variable (s : Storage .mental) (r : Resistance .mental)
-variable (z : StorageDisplacement .mental) (a : Reading .mental .coordinate)
-variable (f : Reading .mental .flow) (electrical : StorageDisplacement .electrical)
-#check (restoring s z : Reading .mental .effort)
-#check (storedWork s z : Reading .mental .work)
-#check (resisting r f : Reading .mental .effort)
+variable (s : Storage .cognitive) (r : Resistance .cognitive)
+variable (z : StorageDisplacement .cognitive) (a : Reading .cognitive .coordinate)
+variable (f : Reading .cognitive .flow) (electrical : StorageDisplacement .electrical)
+#check (restoring s z : Reading .cognitive .effort)
+#check (storedWork s z : Reading .cognitive .work)
+#check (resisting r f : Reading .cognitive .effort)
 #check_failure restoring s a
 #check_failure restoring s electrical
-#check_failure (storedWork s z : Reading .mental .power)
+#check_failure (storedWork s z : Reading .cognitive .power)
 #check_failure resisting r a
 end

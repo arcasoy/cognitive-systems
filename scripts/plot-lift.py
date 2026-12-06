@@ -9,7 +9,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfgen.canvas import Canvas
 
 root = Path(__file__).resolve().parents[1]
-paper = root / "papers/mental-systems"
+paper = root / "papers/cognitive-systems"
 # Use the same input values that the equation concordance checks against
 # GoverningLaws.paired_rates and Manuscript.liftTransfer.
 rows = (paper / "proof-notes.tex").read_text().splitlines()

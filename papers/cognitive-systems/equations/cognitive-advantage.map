@@ -1,0 +1,274 @@
+# Savings per correct result.
+
+@definition CognitiveAdvantage.advantage
+R
+C_0
+C_1
+
+@definition Manuscript.namedSaving
+\namedSaving
+
+@notation Manuscript.commonAdvanceGain
+\Delta a
+
+@deduction Manuscript.commonAdvanceGain
+\commonAdvanceGain.
+
+# A common joules-per-work-unit conversion preserves budget ratios only under the stated premise.
+@premise Manuscript.inputAccounting GoverningLaws.capacity_under_common_conversion
+N>0
+T>0
+
+@definition Manuscript.latencyDefinition
+\latencyDefinition
+
+@definition Manuscript.throughputDefinition
+\throughputDefinition
+
+@definition Manuscript.inputAccounting
+E_{\rm phys,in}
+
+@definition Manuscript.energyPerOutput
+\energyPerOutput
+
+@deduction Manuscript.inputAccounting
+\inputAccounting.
+
+@deduction Manuscript.reciprocalLatency
+\reciprocalLatency
+
+@deduction Manuscript.energyFromLatency
+\energyFromLatency
+
+@deduction Manuscript.timeEnergyGains
+\timeEnergyGains.
+
+@deduction Manuscript.sortingTimeGain
+\sortingTimeGain
+
+@deduction Manuscript.sortingEnergyGain
+\sortingEnergyGain
+
+@premise CognitiveAdvantage.conditional_advantages_compose
+t_0,t_A,t_B,t_{AB}>0
+
+@deduction Manuscript.sequentialGains
+\sequentialGains.
+
+@deduction CognitiveAdvantage.joint_advantage_eq_product CognitiveAdvantage.overlap_example
+t_0/t_A
+t_0/t_B
+
+@deduction Manuscript.jointBalance
+\jointBalance
+
+@deduction CognitiveAdvantage.joint_advantage_eq_product CognitiveAdvantage.overlap_example
+1.5
+2.25
+
+@deduction GoverningLaws.successive_savings
+C_0,C_1,\ldots,C_k
+C_{j-1}-C_j
+C_0-C_k
+
+@deduction Amortization.use_threshold GoverningLaws.first_profitable_use
+s
+A
+n
+
+@deduction Manuscript.strictRecovery
+\strictRecovery
+
+# Math in manuscript order. Each header identifies its status and basis.
+
+@notation ElectricalChain.sourceCurrent
+r
+K
+
+@premise CognitiveAdvantage.transmission_time_from_ports
+u
+v
+F,J,r>0
+L<rF
+
+@premise Manuscript.linearSourcePremise
+\linearSourcePremise
+
+@premise Manuscript.reciprocalFlow
+\reciprocalFlow
+
+@deduction Manuscript.solvedSourceFlow
+\solvedSourceFlow
+
+@deduction Manuscript.forwardFlow
+\forwardFlow
+
+@premise CognitiveAdvantage.transmission_time_from_ports
+Q>0
+
+@deduction CognitiveAdvantage.transmission_time_from_ports
+(Q/J)r^2/(r-L/F)
+
+@deduction Manuscript.loadWorkMechanical
+\loadWorkMechanical
+
+@deduction Manuscript.loadWorkElectrical
+\loadWorkElectrical
+
+@notation GoverningLaws.gear_work
+r
+
+@definition Manuscript.drumRate
+\drumRate.
+
+@premise GoverningLaws.fastest_gear
+\omega_0
+r\geq1
+
+@deduction Manuscript.transmissionTime ElectricalChain.physical_optimum GoverningLaws.fastest_gear
+\transmissionTime.
+
+@deduction Manuscript.bestGear GoverningLaws.fastest_gear GoverningLaws.best_gear_moves
+\bestGear
+
+@deduction Manuscript.motorPeak
+\motorPeak.
+
+@deduction Manuscript.transmissionGap GoverningLaws.transmission_crossing GoverningLaws.lift_crossing_values
+\transmissionGap.
+
+@deduction Manuscript.costFactor
+\costFactor
+
+@premise CognitiveAdvantage.advantage_per_unit CognitiveAdvantage.advantage_iff_saving
+W>0
+
+@deduction CognitiveAdvantage.advantage_per_unit CognitiveAdvantage.advantage_iff_saving
+A
+
+@deduction Manuscript.savingAboveOne
+\savingAboveOne
+
+@deduction Manuscript.lowerCost
+\lowerCost
+
+@deduction CognitiveAdvantage.conditional_advantages_compose
+I
+
+@deduction Manuscript.costChain
+\costChain
+
+@premise CognitiveAdvantage.time_advantage_eq_rate_gain
+N>0
+
+@deduction Manuscript.throughputGain
+\throughputGain
+
+@deduction Manuscript.serialDefinition
+\serialDefinition
+
+@premise CognitiveAdvantage.inherited_gap
+x,y
+d
+e>0
+
+@deduction Manuscript.serialDifference
+\serialDifference
+
+@deduction Manuscript.positiveRateProduct
+\positiveRateProduct
+
+@deduction CognitiveAdvantage.inherited_rankings
+ec-db
+
+@deduction Manuscript.positiveTrafficProduct
+\positiveTrafficProduct
+
+@deduction CognitiveAdvantage.inherited_rankings
+c/b
+d/e
+
+@deduction Manuscript.belowThresholdGain
+\belowThresholdGain
+
+@deduction Manuscript.aboveThresholdGain
+\aboveThresholdGain
+
+@deduction Manuscript.equalInitialTime
+\equalInitialTime
+
+@example CognitiveAdvantage.overlap_reverses_ranking
+(6,2)
+(8,1)
+4
+11/3
+2
+8/3
+
+@notation GoverningLaws.serial_from_rates
+x
+c
+y
+b
+
+@deduction Manuscript.serialStageTime
+\serialStageTime.
+
+@example GoverningLaws.example_transfer_times
+table | Reference & 8 & 1 & 9 s & 3 s
+table | Look up results & 2 & 4 & 6 s & 4.5 s
+table | Skip redundant comparisons & 5 & 1 & 6 s & 2.25 s
+
+@premise GoverningLaws.serial_difference
+d>0
+e>0
+
+@deduction Manuscript.serialTimeGap
+\serialTimeGap.
+
+@deduction Manuscript.transferTie
+\transferTie
+
+@deduction Manuscript.oldTimeGain
+\oldTimeGain
+
+@deduction Manuscript.inheritedTimeGain
+\inheritedTimeGain
+
+@deduction Manuscript.retunedTimeGain
+\retunedTimeGain
+
+@premise GoverningLaws.budget_floor
+\varepsilon_{\min}
+B
+n_{\rm op}
+m
+P_{\max}
+c
+b
+T
+N>0
+
+@premise Manuscript.resourceBudgets
+\resourceBudgets.
+
+@definition Manuscript.latencyDefinition
+\latencyDefinition
+
+@deduction Manuscript.serviceTimeFloor
+\boxed{\serviceTimeFloor}.
+
+@premise CognitiveAdvantage.average_power_from_task_flow
+T>0
+
+@deduction Manuscript.meanPowerIdentity
+\meanPowerIdentity
+
+@premise GoverningLaws.event_mean_power
+P_0
+i
+n_i
+e_i
+
+@deduction Manuscript.eventPowerBudget
+\eventPowerBudget.
